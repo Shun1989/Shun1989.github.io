@@ -169,10 +169,10 @@ const activePath = Astro.url.pathname;
       <div class="contact-pane" data-pane="personal">
         <p>微信号：<button class="copy-btn" type="button" data-copy={SITE.contacts.wechatId}>{SITE.contacts.wechatId}</button></p>
         <div class="qr-row">
-          <div class="qr-card"><img src="/images/wechat-personal.jpg" alt="个人微信二维码" width="150" height="192" /><span>个人微信</span></div>
-          <div class="qr-card"><img src="/images/wechat-gzh.png" alt="Eric的数字花园公众号二维码" width="150" height="150" /><span>公众号 · Eric的数字花园</span></div>
+          <div class="qr-card"><img src="/images/wechat-personal.jpg" alt="个人微信二维码" width="152" height="195" /><span>个人微信</span></div>
+          <div class="qr-card"><img src="/images/wechat-gzh.png" alt="Eric的数字花园公众号二维码" width="152" height="152" /><span>公众号 · Eric的数字花园</span></div>
         </div>
-        <p class="small muted" style="margin-top:14px">个人联系：<a href={`mailto:${SITE.contacts.personalEmail}`}>{SITE.contacts.personalEmail}</a></p>
+        <p class="small muted" style="margin-top:var(--space-5)">个人联系：<a href={`mailto:${SITE.contacts.personalEmail}`}>{SITE.contacts.personalEmail}</a></p>
       </div>
       <div class="contact-pane" data-pane="link">
         <p>友链互换请发邮件到 <a href={`mailto:${SITE.contacts.personalEmail}`}>{SITE.contacts.personalEmail}</a>，附上站点名称、地址与一句话介绍。</p>

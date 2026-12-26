@@ -7,7 +7,7 @@
     "dev": "astro dev",
     "build": "astro build && node scripts/postbuild.mjs",
     "preview": "astro preview",
-    "check": "node scripts/check-redlines.mjs && node scripts/check-links.mjs"
+    "check": "node scripts/check-tokens.mjs && node scripts/check-redlines.mjs && node scripts/check-links.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.11",

@@ -32,7 +32,7 @@ const otherBooks = books.filter(b => b.group === '其他探索');
         <img src="/images/eric-portrait.webp" alt="郭玉铜（Eric）本人照片" width="900" height="1200" fetchpriority="high" />
         <div class="hero-qr">
           <img src="/images/wechat-gzh.png" alt="公众号二维码" width="120" height="120" loading="lazy" />
-          <span>公众号 · Eric的数字花园</span>
+          <span>Eric的数字花园</span>
         </div>
       </div>
     </div>
@@ -43,7 +43,7 @@ const otherBooks = books.filter(b => b.group === '其他探索');
     <div class="wrap">
       <span class="tag-pill">快照</span>
       <span class="small muted">统计日期 {SITE.snapshotDate} · 来源 {SITE.snapshotSource}</span>
-      <div class="snapshot-grid" style="margin-top:18px">
+      <div class="snapshot-grid" style="margin-top:var(--space-5)">
         {SITE.snapshot.map(s => (
           <div class="stat"><b>{s.value}</b><span>{s.label}</span></div>
         ))}
@@ -58,8 +58,8 @@ const otherBooks = books.filter(b => b.group === '其他探索');
       <div>
         <span class="eyebrow">03 · 代表案例</span>
         <h2>从一场公开演讲说起</h2>
-        <p class="lead" style="margin-top:16px">2026 年 12 月 26 日，第四届研发降本峰会，深圳。两个讲题：AI Coding 与汽车零部件研发工作台、AI 赋能电机与执行器研发。现场演示了从需求文档到 3D 建模、2D 出图、CAE 检查的完整链路。</p>
-        <div class="btn-row" style="margin-top:20px">
+        <p class="lead" style="margin-top:var(--space-5)">2026 年 12 月 26 日，第四届研发降本峰会，深圳。两个讲题：AI Coding 与汽车零部件研发工作台、AI 赋能电机与执行器研发。现场演示了从需求文档到 3D 建模、2D 出图、CAE 检查的完整链路。</p>
+        <div class="btn-row" style="margin-top:var(--space-6)">
           <a class="btn btn-primary" href="/talks/2026-12-26-cost-reduction-summit/">进入演讲详情</a>
           <a class="btn btn-ghost" href={SITE.evidenceUrl} rel="noopener" target="_blank">第三方图片直播 ↗</a>
         </div>
@@ -86,7 +86,7 @@ const otherBooks = books.filter(b => b.group === '其他探索');
         <div class="step"><span class="num">03</span><h3>固化成模板与 Skill</h3><p>把跑通的流程固化成 Skill 与模板。</p></div>
         <div class="step"><span class="num">04</span><h3>留下可追溯证据</h3><p>在真实项目里复测，留下可追溯的证据。</p></div>
       </div>
-      <p class="small muted" style="margin-top:18px">不写无法核验的百分比或节省时长。</p>
+      <p class="small muted" style="margin-top:var(--space-5)">不写无法核验的百分比或节省时长。</p>
     </div>
   </section>
 
@@ -115,7 +115,7 @@ const otherBooks = books.filter(b => b.group === '其他探索');
           </tbody>
         </table>
       </div>
-      <div class="evidence-strip" style="margin-top:22px">
+      <div class="evidence-strip" style="margin-top:var(--space-6)">
         <span class="evidence-chip"><b>第三方证据</b> <a href={SITE.evidenceUrl} rel="noopener" target="_blank">第四届研发降本峰会图片直播 ↗</a></span>
         <span class="evidence-chip"><b>口径核验</b> <a href="/evidence/">证据与来源核验</a></span>
       </div>
@@ -132,7 +132,7 @@ const otherBooks = books.filter(b => b.group === '其他探索');
       <div class="card-grid">
         {articles.map(a => (
           <article class="card">
-            <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+            <div style="display:flex;justify-content:space-between;gap:var(--space-4);flex-wrap:wrap">
               <span class="kicker">{a.category}</span>
               <span class="small muted">{a.date}</span>
             </div>
@@ -155,18 +155,18 @@ const otherBooks = books.filter(b => b.group === '其他探索');
           <a class="more-link" href="/books/">进入橙皮书</a>
         </div>
       </div>
-      <h3 style="margin-bottom:14px">橙皮书 · 主线 5 本</h3>
-      <div class="card-grid-3" style="margin-bottom:16px">
+      <h3 style="margin-bottom:var(--space-5)">橙皮书 · 主线 5 本</h3>
+      <div class="card-grid-3" style="margin-bottom:var(--space-5)">
         {mainBooks.map(b => <EntryCard entry={b} href={entryUrl(b)} />)}
       </div>
-      <p class="small muted" style="margin-bottom:28px">其他探索：{otherBooks.map(b => <a href={entryUrl(b)} style="margin-right:14px">{b.title}</a>)}</p>
-      <h3 style="margin-bottom:14px">开源项目 · 8 个原创仓库</h3>
-      <div class="card-grid-3" style="margin-bottom:34px">
+      <p class="small muted" style="margin-bottom:var(--space-7)">其他探索：{otherBooks.map(b => <a href={entryUrl(b)} style="margin-right:var(--space-5)">{b.title}</a>)}</p>
+      <h3 style="margin-bottom:var(--space-5)">开源项目 · 8 个原创仓库</h3>
+      <div class="card-grid-3" style="margin-bottom:var(--space-7)">
         {projects.map(p => <EntryCard entry={p} href={entryUrl(p)} />)}
       </div>
-      <h3 style="margin-bottom:14px">现场与演示视频</h3>
+      <h3 style="margin-bottom:var(--space-5)">现场与演示视频</h3>
       <VideoShowcase />
-      <p class="small muted" style="margin-top:18px">其他资料：<a href="/links/">GitHub 仓库直达（8 本橙皮书 + 8 个项目）、脱敏验收清单与演示视频下载</a> · <a href="/rss.xml">RSS 订阅</a></p>
+      <p class="small muted" style="margin-top:var(--space-5)">其他资料：<a href="/links/">GitHub 仓库直达（8 本橙皮书 + 8 个项目）、脱敏验收清单与演示视频下载</a> · <a href="/rss.xml">RSS 订阅</a></p>
     </div>
   </section>
 
@@ -179,27 +179,27 @@ const otherBooks = books.filter(b => b.group === '其他探索');
           <img class="about-portrait" src="/images/eric-portrait.webp" alt="郭玉铜（Eric）本人照片" width="340" height="453" loading="lazy" />
         </div>
         <div>
-          <h3 style="font-size:1.4rem;margin-bottom:10px">{SITE.person}｜{SITE.identity}</h3>
+          <h3 style="font-size:var(--text-h3);margin-bottom:var(--space-4)">{SITE.person}｜{SITE.identity}</h3>
           <p>郭玉铜（Eric），研发 AI 探路者，常驻上海。把 AI 用进汽车零部件研发一线，把验证过的流程做成可复用的资产。这里收录文章、演讲、课堂、脱敏案例、课程、橙皮书与三座独立站。</p>
-          <div class="contact-block" style="margin-top:20px">
+          <div class="contact-block" style="margin-top:var(--space-6)">
             <h3>联系方式</h3>
             <p>微信号：<button class="copy-btn" type="button" data-copy={SITE.contacts.wechatId}>{SITE.contacts.wechatId}</button></p>
-            <div class="qr-row" style="margin-bottom:14px">
-              <div class="qr-card"><img src="/images/wechat-personal.jpg" alt="个人微信二维码" width="134" height="172" loading="lazy" /><span>个人微信</span></div>
-              <div class="qr-card"><img src="/images/wechat-gzh.png" alt="公众号二维码" width="134" height="134" loading="lazy" /><span>公众号 · Eric的数字花园</span></div>
+            <div class="qr-row" style="margin-bottom:var(--space-5)">
+              <div class="qr-card"><img src="/images/wechat-personal.jpg" alt="个人微信二维码" width="152" height="195" loading="lazy" /><span>个人微信</span></div>
+              <div class="qr-card"><img src="/images/wechat-gzh.png" alt="公众号二维码" width="152" height="152" loading="lazy" /><span>公众号 · Eric的数字花园</span></div>
             </div>
             <p class="small">商务合作：<a href={`mailto:${SITE.contacts.businessEmail}`}>{SITE.contacts.businessEmail}</a><br />
               个人联系：<a href={`mailto:${SITE.contacts.personalEmail}`}>{SITE.contacts.personalEmail}</a><br />
               <a href={SITE.contacts.github} rel="noopener" target="_blank">GitHub ↗</a> · <a href={SITE.contacts.x} rel="noopener" target="_blank">X ↗</a>
             </p>
-            <p class="small muted" style="margin:12px 0 0"><strong>沟通前准备</strong>：带上公开的业务场景、想验证的问题与时间安排；初次沟通请勿发送客户资料、产品几何、账号密码或生产环境密钥。</p>
+            <p class="small muted" style="margin:var(--space-4) 0 0"><strong>沟通前准备</strong>：带上公开的业务场景、想验证的问题与时间安排；初次沟通请勿发送客户资料、产品几何、账号密码或生产环境密钥。</p>
           </div>
-          <div style="margin-top:20px">
-            <h3 style="font-size:1.05rem;margin-bottom:8px">友链 · 三座独立站</h3>
+          <div style="margin-top:var(--space-6)">
+            <h3 style="font-size:var(--text-h4);margin-bottom:var(--space-3)">友链 · 三座独立站</h3>
             <ul class="cross-list">
               {SITE.links.map(l => <li><a href={l.url} rel="noopener" target="_blank">{l.name} ↗</a></li>)}
             </ul>
-            <p class="small muted" style="margin-top:10px">更多说明见 <a href="/about/">关于我</a> 与 <a href="/links/">友链</a>。</p>
+            <p class="small muted" style="margin-top:var(--space-4)">更多说明见 <a href="/about/">关于我</a> 与 <a href="/links/">友链</a>。</p>
           </div>
         </div>
       </div>

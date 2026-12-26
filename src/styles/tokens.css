@@ -1,0 +1,100 @@
+/* DESIGN TOKENS — 唯一权威来源，参见 DESIGN.md
+   主体系：IBM Carbon 2x Grid + Expressive Type Set
+   补充：Atlassian 布局原则 / Apple HIG 层级与自适应 / Fluent 2 阴影与触控下限 */
+
+:root {
+  /* 1. Carbon spacing scale ($spacing-01 .. $spacing-13) */
+  --space-1: 2px;
+  --space-2: 4px;
+  --space-3: 8px;
+  --space-4: 12px;
+  --space-5: 16px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --space-9: 48px;
+  --space-10: 64px;
+  --space-11: 80px;
+  --space-12: 96px;
+  --space-13: 160px;
+
+  /* 2. Grid & component dimensions (8px mini unit) */
+  --unit: 8px;
+  --wrap: 1312px;
+  --page-margin: 16px;
+  --gutter: 32px;
+  --border-width: 1px;
+  --size-control-sm: 32px;
+  --size-control: 40px;
+  --size-touch: 48px;
+  --size-control-lg: 48px;
+  --size-header: 64px;
+  --size-toc: 192px;
+  --size-qr-card: 152px;
+  --size-hero-qr: 120px;
+  --size-detail: 864px;
+  --size-faq: 784px;
+  --size-fact-label: 160px;
+  --size-portrait: 340px;
+  --size-overlay: 624px;
+  --size-overlay-height: 88vh;
+  --size-offscreen: 9999px;
+  --measure: 68ch;
+  --measure-hero: 42ch;
+  --blur-backdrop: 8px;
+  --transition-fast: .15s;
+
+  /* 3. Typography (Carbon expressive scale subset, px -> rem) */
+  --text-display: 3rem;
+  --text-h1: 2.25rem;
+  --text-h2: 1.75rem;
+  --text-h3: 1.25rem;
+  --text-h4: 1.125rem;
+  --text-metric: 2.25rem;
+  --text-body-lg: 1.125rem;
+  --text-body: 1rem;
+  --text-body-sm: 0.875rem;
+  --text-caption: 0.75rem;
+  --leading-tight: 1.2;
+  --leading-snug: 1.35;
+  --leading-body: 1.75;
+  --leading-relaxed: 1.9;
+
+  --font-display: 'LXGW WenKai ZJ', 'Kaiti SC', 'STKaiti', 'KaiTi', 'Songti SC', serif;
+  --font-body: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', Consolas, monospace;
+
+  /* 4. Color (brand locked) */
+  --paper: #f5f4ed;
+  --paper-2: #ebe8dc;
+  --card: #fffdf8;
+  --ink: #1b365d;
+  --ink-soft: #26303c;
+  --clay: #b85235;
+  --clay-soft: #f3e4dd;
+  --ink-tint: #e4eaf2;
+  --green-tint: #e4efe7;
+  --green-ink: #2e6b46;
+  --border: #d8d4c5;
+  --muted: #6b6b63;
+  --on-ink: #fffdf8;
+  --on-ink-muted: #b9c2d0;
+  --on-ink-hover: #f0b49f;
+  --header-bg: rgba(245, 244, 237, 0.94);
+  --overlay-bg: rgba(27, 54, 93, 0.45);
+
+  /* 5. Radius (half mini unit increments only) */
+  --radius-0: 0;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+
+  /* 6. Elevation (Carbon flat + Fluent shadow ramp) */
+  --elevation-0: none;
+  --elevation-1: 8px 8px 0 var(--paper-2);
+  --elevation-2: 0 4px 16px rgba(27, 54, 93, 0.12);
+  --elevation-3: 0 16px 48px rgba(27, 54, 93, 0.22);
+}
+
+@media (min-width: 1056px) {
+  :root { --page-margin: 24px; }
+}

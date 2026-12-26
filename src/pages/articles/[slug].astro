@@ -27,7 +27,7 @@ const related = [...(relatedByCategory[entry.data.category] || []), '/articles/'
       <nav class="crumbs" aria-label="面包屑"><a href="/">首页</a><span>/</span><a href="/articles/">文章</a><span>/</span><span aria-current="page">{entry.data.title}</span></nav>
       <span class="eyebrow">{entry.data.category}</span>
       <h1>{entry.data.title}</h1>
-      <p class="lead" style="margin-top:12px">{entry.data.summary}</p>
+      <p class="lead" style="margin-top:var(--space-4)">{entry.data.summary}</p>
       <div class="article-meta">
         <span>Eric</span><i class="sep"></i>
         <time datetime={entry.data.date}>{entry.data.date}</time><i class="sep"></i>

@@ -4,7 +4,7 @@ interface Props { entry: Entry; href: string; }
 const { entry, href } = Astro.props;
 ---
 <article class="card">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-4);flex-wrap:wrap">
     <span class="kicker">{entry.eyebrow}</span>
     <span class={`badge ${entry.statusTone || 'clay'}`}>{entry.status}</span>
   </div>
@@ -13,7 +13,7 @@ const { entry, href } = Astro.props;
   <p class="practice-line">{entry.practice}</p>
   <div class="card-foot">
     <span>{entry.date}</span>
-    <span style="display:flex;gap:12px;flex-wrap:wrap">
+    <span style="display:flex;gap:var(--space-4);flex-wrap:wrap">
       {entry.repo && <a href={entry.repo} rel="noopener" target="_blank">GitHub ↗</a>}
       <a href={href}>查看详情 →</a>
     </span>
