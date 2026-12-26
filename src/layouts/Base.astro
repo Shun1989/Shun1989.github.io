@@ -99,8 +99,8 @@ const activePath = Astro.url.pathname;
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="/" aria-label="返回首页">
-        <strong>{SITE.name}</strong>
-        <span>{SITE.nameEn}</span>
+        <span class="brand-mark" aria-hidden="true">E/</span>
+        <span class="brand-text"><strong>{SITE.name}</strong><span>{SITE.nameEn}</span></span>
       </a>
       <nav class="nav" id="primary-nav" aria-label="主导航">
         {SITE.nav.map(item => (
@@ -108,7 +108,7 @@ const activePath = Astro.url.pathname;
         ))}
       </nav>
       <div class="nav-actions">
-        <button class="icon-btn" id="open-search" type="button" aria-label="站内搜索">搜索</button>
+        <button class="icon-btn" id="open-search" type="button" aria-label="站内搜索" aria-keyshortcuts="Control+K Meta+K Slash" title="站内搜索（Ctrl/⌘ + K 或 /）">搜索</button>
         <button class="icon-btn desktop-only" id="open-contact" type="button">建联</button>
         <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="展开菜单">菜单</button>
       </div>
@@ -190,6 +190,7 @@ const activePath = Astro.url.pathname;
       <button class="overlay-close" type="button" data-close aria-label="关闭">×</button>
       <span class="eyebrow">SEARCH</span>
       <h2>站内搜索</h2>
+      <p class="small muted">快捷键 Ctrl/⌘ + K 或 /，共 47 个页面可检索。</p>
       <div id="search"></div>
     </div>
   </div>
@@ -205,6 +206,14 @@ const activePath = Astro.url.pathname;
       ov.addEventListener('click', e => { if (e.target === ov || (e.target as HTMLElement).hasAttribute('data-close')) ov.classList.remove('open'); });
     });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.overlay.open').forEach(o => o.classList.remove('open')); });
+    document.addEventListener('keydown', e => {
+      const tag = (e.target as HTMLElement)?.tagName;
+      const typing = tag === 'INPUT' || tag === 'TEXTAREA' || (e.target as HTMLElement)?.isContentEditable;
+      if (((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing)) {
+        e.preventDefault();
+        document.getElementById('open-search')?.click();
+      }
+    });
     document.querySelectorAll('[role="tab"]').forEach(tab => tab.addEventListener('click', () => {
       const key = (tab as HTMLElement).dataset.tab;
       document.querySelectorAll('[role="tab"]').forEach(t => t.setAttribute('aria-selected', String(t === tab)));

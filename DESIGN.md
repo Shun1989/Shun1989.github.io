@@ -2,7 +2,7 @@
 
 > 本文件是本站视觉与布局的唯一权威来源。任何新建或修改前端页面的动作，必须先读取本文件与 `~/.workbuddy/skills/frontend-design-guard/SKILL.md`，完成后实际渲染并截图验收。
 >
-> 版本：1.0 · 生效日期：2026-12-27 · 站点：`https://shun1989.github.io/` · 技术栈：Astro 5 静态站 + 原生 CSS
+> 版本：1.1 · 生效日期：2026-12-27 · 站点：`https://shun1989.github.io/` · 技术栈：Astro 5 静态站 + 原生 CSS
 
 ---
 
@@ -152,7 +152,9 @@ Carbon 用 1px 描边和留白分层，不滥用阴影；本站保留纸感「�
 `--space-1: 2px` · `--space-2: 4px` · `--space-3: 8px` · `--space-4: 12px` · `--space-5: 16px` · `--space-6: 24px` · `--space-7: 32px` · `--space-8: 40px` · `--space-9: 48px` · `--space-10: 64px` · `--space-11: 80px` · `--space-12: 96px` · `--space-13: 160px`
 
 ### 3.2 栅格与尺寸（8px mini unit）
-`--unit: 8px` · `--wrap: 1312px` · `--gutter: 32px` · `--page-margin: 16px`（≥1056px 时 24px）· `--border-width: 1px` · `--size-control-sm: 32px` · `--size-control: 40px` · `--size-touch: 48px`（Carbon 6×8，高于 Fluent 44px 触控下限）· `--size-control-lg: 48px` · `--size-header: 64px` · `--size-toc: 192px` · `--size-qr-card: 152px` · `--size-hero-qr: 120px` · `--size-detail: 864px` · `--size-faq: 784px` · `--size-fact-label: 160px` · `--size-overlay: 624px` · `--size-portrait: 340px`
+`--unit: 8px` · `--wrap: 1312px` · `--gutter: 32px` · `--page-margin: 16px`（≥1056px 时 24px）· `--border-width: 1px` · `--size-control-sm: 32px` · `--size-control: 40px` · `--size-touch: 48px`（Carbon 6×8，高于 Fluent 44px 触控下限）· `--size-control-lg: 48px` · `--size-header: 64px` · `--size-brand-mark: 32px` · `--size-toc: 192px` · `--size-qr-card: 152px` · `--size-hero-qr: 144px` · `--size-reg-mark: 16px` · `--size-signal: 8px` · `--size-figure-max: 560px` · `--size-detail: 864px` · `--size-faq: 784px` · `--size-fact-label: 160px` · `--size-overlay: 624px` · `--size-portrait: 340px`
+
+v1.1 新增语义 token：`--grid-line`（工程栅格线色）、`--transition-base`（.25s）、`--duration-signal`（6s）。
 
 ### 3.3 排版、圆角、阴影、颜色
 见 §2.4 四张表。字体栈：`--font-display: 'LXGW WenKai ZJ', ... serif`；`--font-body: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif`；`--font-mono: ui-monospace, ... monospace`。
@@ -182,7 +184,19 @@ Carbon 用 1px 描边和留白分层，不滥用阴影；本站保留纸感「�
 
 ---
 
-## 6. 官方出处清单（2026-12-27 实抓）
+## 6. v1.1 工程档案表现层（2026-12-27）
+
+目标：专业感、阅读牵引、友好交互、AI 技术感、个人品牌，且不得引入紫蓝渐变、并排图标卡、打字机/canvas 星座/count-up 等通用 AI 审美。
+
+1. **Hero 身份条取代浮动贴片**：删除 `.hero-qr` 绝对定位白卡与 `--elevation-2` 阴影。肖像改为 4:3 编辑式裁切，四角注册角标（`--size-reg-mark`，`mix-blend-mode: difference` 保证任意底色可见）；下方 `.identity-plate` 为 `border-top: 4px var(--ink)` 的图注条，左侧人物身份、右侧 144px 方形二维码与 mono 标签，全部落在 Carbon 关键线上。整组用 `--elevation-1` 纸感硬偏移，`--size-figure-max: 560px` 约束单列视口。
+2. **工程栅格底纹**：`.hero::before` 以 `--space-10`（64px = 8×mini unit）为单元、`--grid-line` 为线色，向底部线性 mask 淡出；不使用渐变色块。
+3. **章节编号统一**：首页 8 段统一 `NN / 08 · 标题`，`.eyebrow` 改 mono 并加 4px 陶土方标，形成阅读阶梯。
+4. **现场演示链路**：`.pipeline` 以 4 节点 mono 轨道可视化「需求文档 → 3D 建模 → 2D 出图 → CAE 检查」真实链路，`--duration-signal` 驱动 8px 陶土信号点沿线移动；`prefers-reduced-motion` 全局停播。移动端转 2×2 网格并移除轨道线。
+5. **交互与品牌**：全局 `:focus-visible` 陶土描边；按钮/卡片/图标按钮统一 `--transition-fast` / `--transition-base` 反馈；Ctrl/⌘+K 与 `/` 唤起站内搜索（按钮带 `aria-keyshortcuts`）；页头 `E/` 方章与页脚 4px 陶土顶线作为品牌签名。
+
+---
+
+## 7. 官方出处清单（2026-12-27 实抓）
 
 - Apple HIG Layout: https://developer.apple.com/design/human-interface-guidelines/layout
 - Material Design 3 Breakpoints: https://m3.material.io/foundations/layout/breakpoints/overview

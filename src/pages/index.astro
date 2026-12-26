@@ -17,30 +17,50 @@ const otherBooks = books.filter(b => b.group === '其他探索');
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <span class="eyebrow">01 · 创造档案</span>
+        <span class="eyebrow">01 / 08 · 创造档案</span>
         <h1>{SITE.name}</h1>
         <div class="hero-lock">{SITE.nameEn}</div>
+        <div class="hero-rule" aria-hidden="true"></div>
         <div class="hero-sub">{SITE.subtitle}</div>
         <p class="hero-position">{SITE.position}</p>
         <p class="hero-byline">{SITE.person}｜{SITE.identity}</p>
+        <div class="hero-meta">
+          <span><b>ARCHIVE</b>47 PAGES</span>
+          <span><b>SNAPSHOT</b>{SITE.snapshotDate}</span>
+          <span><b>MODE</b>HUMAN × AI</span>
+        </div>
         <div class="btn-row">
           <a class="btn btn-primary" href="/works/">看落地案例</a>
           <button class="btn btn-ghost" type="button" id="hero-contact">建联</button>
         </div>
       </div>
-      <div class="hero-figure">
-        <img src="/images/eric-portrait.webp" alt="郭玉铜（Eric）本人照片" width="900" height="1200" fetchpriority="high" />
-        <div class="hero-qr">
-          <img src="/images/wechat-gzh.png" alt="公众号二维码" width="120" height="120" loading="lazy" />
-          <span>Eric的数字花园</span>
+      <figure class="hero-figure">
+        <div class="figure-frame">
+          <img src="/images/eric-portrait.webp" alt="郭玉铜（Eric）本人照片" width="900" height="1200" fetchpriority="high" />
+          <i class="reg reg-tl" aria-hidden="true"></i>
+          <i class="reg reg-tr" aria-hidden="true"></i>
+          <i class="reg reg-bl" aria-hidden="true"></i>
+          <i class="reg reg-br" aria-hidden="true"></i>
         </div>
-      </div>
+        <figcaption class="identity-plate">
+          <div class="id-text">
+            <span class="id-kicker">ID / 001 · ERIC</span>
+            <strong>郭玉铜（Eric）</strong>
+            <span class="id-sub">研发 AI 探路者 · 上海</span>
+          </div>
+          <div class="id-qr">
+            <img src="/images/wechat-gzh.png" alt="公众号 Eric的数字花园 二维码" width="144" height="144" loading="lazy" />
+            <span class="id-qr-label"><b>SCAN / FOLLOW</b><em>公众号</em><em>扫码订阅</em></span>
+          </div>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
   <!-- 2. 公开资产快照 -->
   <section class="snapshot" aria-label="公开资产快照">
     <div class="wrap">
+      <div><span class="eyebrow">02 / 08 · 公开资产快照</span></div>
       <span class="tag-pill">快照</span>
       <span class="small muted">统计日期 {SITE.snapshotDate} · 来源 {SITE.snapshotSource}</span>
       <div class="snapshot-grid" style="margin-top:var(--space-5)">
@@ -56,7 +76,7 @@ const otherBooks = books.filter(b => b.group === '其他探索');
   <section class="section">
     <div class="wrap feature-grid">
       <div>
-        <span class="eyebrow">03 · 代表案例</span>
+        <span class="eyebrow">03 / 08 · 代表案例</span>
         <h2>从一场公开演讲说起</h2>
         <p class="lead" style="margin-top:var(--space-5)">2026 年 12 月 26 日，第四届研发降本峰会，深圳。两个讲题：AI Coding 与汽车零部件研发工作台、AI 赋能电机与执行器研发。现场演示了从需求文档到 3D 建模、2D 出图、CAE 检查的完整链路。</p>
         <div class="btn-row" style="margin-top:var(--space-6)">
@@ -68,6 +88,16 @@ const otherBooks = books.filter(b => b.group === '其他探索');
           <span class="evidence-chip"><b>地点</b> 深圳 · 第四届研发降本峰会</span>
           <span class="evidence-chip"><b>来源</b> 本人现场拍摄 + 第三方直播</span>
         </div>
+        <div class="pipeline">
+          <div class="pipeline-head"><b>DEMO CHAIN / 现场演示链路</b><span>2026.12.26 · 深圳 · 第四届研发降本峰会</span></div>
+          <div class="pipeline-rail">
+            <div class="pipeline-node"><span class="node-dot" aria-hidden="true"></span><span class="node-index">01</span><strong>需求文档</strong><small>输入</small></div>
+            <div class="pipeline-node"><span class="node-dot" aria-hidden="true"></span><span class="node-index">02</span><strong>3D 建模</strong><small>几何生成</small></div>
+            <div class="pipeline-node"><span class="node-dot" aria-hidden="true"></span><span class="node-index">03</span><strong>2D 出图</strong><small>工程图</small></div>
+            <div class="pipeline-node"><span class="node-dot" aria-hidden="true"></span><span class="node-index">04</span><strong>CAE 检查</strong><small>验证</small></div>
+          </div>
+          <p class="pipeline-foot">四个环节在同一次现场演示中连续跑通，完整记录见演讲详情与两段演示视频。</p>
+        </div>
       </div>
       <img src="/images/summit-stage.webp" alt="第四届研发降本峰会演讲现场，大屏显示讲题与讲者" width="1200" height="738" loading="lazy" />
     </div>
@@ -77,7 +107,7 @@ const otherBooks = books.filter(b => b.group === '其他探索');
   <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <div><span class="eyebrow">04 · 方法</span><h2>把验证过的流程留下来</h2></div>
+        <div><span class="eyebrow">04 / 08 · 方法</span><h2>把验证过的流程留下来</h2></div>
         <span class="section-index">HOW I WORK</span>
       </div>
       <div class="steps">
@@ -94,7 +124,7 @@ const otherBooks = books.filter(b => b.group === '其他探索');
   <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <div><span class="eyebrow">05 · 落地案例</span><h2>落地案例</h2><p class="lead">涉及具体企业一律脱敏，允许行业身份描述。</p></div>
+        <div><span class="eyebrow">05 / 08 · 落地案例</span><h2>落地案例</h2><p class="lead">涉及具体企业一律脱敏，允许行业身份描述。</p></div>
         <a class="more-link" href="/works/">进入全部案例</a>
       </div>
       <div class="card-grid">
@@ -126,7 +156,7 @@ const otherBooks = books.filter(b => b.group === '其他探索');
   <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <div><span class="eyebrow">06 · 文章</span><h2>文章精选</h2><p class="lead">10 篇代表作，按日期倒序。</p></div>
+        <div><span class="eyebrow">06 / 08 · 文章</span><h2>文章精选</h2><p class="lead">10 篇代表作，按日期倒序。</p></div>
         <a class="more-link" href="/articles/">进入全部文章</a>
       </div>
       <div class="card-grid">
@@ -149,7 +179,7 @@ const otherBooks = books.filter(b => b.group === '其他探索');
   <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <div><span class="eyebrow">07 · 创造与演示</span><h2>开源、橙皮书与演示</h2></div>
+        <div><span class="eyebrow">07 / 08 · 创造与演示</span><h2>开源、橙皮书与演示</h2></div>
         <div class="btn-row">
           <a class="more-link" href="/projects/">进入项目</a>
           <a class="more-link" href="/books/">进入橙皮书</a>
@@ -173,7 +203,7 @@ const otherBooks = books.filter(b => b.group === '其他探索');
   <!-- 8. 关于与建联 -->
   <section class="section">
     <div class="wrap">
-      <div class="section-head"><div><span class="eyebrow">08 · 关于与建联</span><h2>关于我</h2></div></div>
+      <div class="section-head"><div><span class="eyebrow">08 / 08 · 关于与建联</span><h2>关于我</h2></div></div>
       <div class="contact-grid">
         <div>
           <img class="about-portrait" src="/images/eric-portrait.webp" alt="郭玉铜（Eric）本人照片" width="340" height="453" loading="lazy" />
