@@ -217,6 +217,24 @@ th { background: var(--paper-2); color: var(--ink); font-weight: 700; white-spac
 .copy-btn:hover { border-color: var(--clay); color: var(--clay); }
 .copy-btn[data-copied]::after { content: ' 已复制'; color: var(--clay); }
 
+/* 免费资源 — 编辑型资料条，与页面栅格对齐，非浮层贴片 */
+.free-resource { background: var(--card); border: var(--border-width) solid var(--border); border-top: var(--space-2) solid var(--clay); padding: var(--space-7); margin-bottom: var(--space-9); box-shadow: var(--elevation-1); scroll-margin-top: var(--space-12); }
+.free-head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); flex-wrap: wrap; padding-bottom: var(--space-5); border-bottom: var(--border-width) solid var(--border); }
+.free-head .eyebrow { margin-bottom: 0; }
+.free-host-tag { font: 700 var(--text-caption) var(--font-mono); letter-spacing: .1em; color: var(--clay); }
+.free-item { display: grid; grid-template-columns: 1fr auto; gap: var(--space-8); align-items: center; padding-top: var(--space-6); }
+.free-label { font: 700 var(--text-caption) var(--font-mono); letter-spacing: .14em; color: var(--muted); }
+.free-copy h2 { font-size: var(--text-h2); margin: var(--space-3) 0 var(--space-4); }
+.free-copy p { font-size: var(--text-body-sm); color: var(--ink-soft); }
+.free-copy p.small { color: var(--muted); margin-top: var(--space-4); }
+.free-claim { display: flex; flex-direction: column; align-items: stretch; gap: var(--space-4); padding-left: var(--space-7); border-left: var(--border-width) solid var(--border); }
+.free-code { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; }
+.free-code > span { font: 600 var(--text-caption) var(--font-mono); letter-spacing: .06em; color: var(--muted); }
+.free-code .copy-btn { font: 700 var(--text-h3) var(--font-mono); letter-spacing: .18em; padding: var(--space-3) var(--space-6); background: var(--paper-2); }
+.free-code .copy-btn[data-copied]::after { font: 700 var(--text-caption) var(--font-mono); letter-spacing: 0; }
+.free-claim .btn { white-space: nowrap; }
+.free-note { font: 600 var(--text-caption) var(--font-mono); color: var(--muted); text-align: center; }
+
 /* review & cross links */
 .review-box { background: var(--paper-2); border: var(--border-width) solid var(--border); border-left: var(--space-2) solid var(--clay); padding: var(--space-6); margin-top: var(--space-8); }
 .review-box h2, .review-box h3 { font-size: var(--text-h3); margin-bottom: var(--space-4); }
@@ -314,4 +332,7 @@ th { background: var(--paper-2); color: var(--ink); font-weight: 700; white-spac
   .pipeline-rail { grid-template-columns: repeat(2, 1fr); gap: var(--space-5); padding-top: var(--space-5); }
   .pipeline-rail::before, .pipeline-rail::after { display: none; }
   .node-dot { margin-bottom: var(--space-2); }
+  .free-resource { padding: var(--space-5); }
+  .free-item { grid-template-columns: 1fr; gap: var(--space-6); }
+  .free-claim { padding-left: 0; border-left: 0; border-top: var(--border-width) solid var(--border); padding-top: var(--space-5); }
 }

@@ -42,6 +42,16 @@ export const SITE = {
       desc: '56 秒，720p 含音轨。从需求到 3D 建模、2D 出图与 CAE 检查的通用工作台流程。',
     },
   ],
+  freeResources: [
+    {
+      label: 'FREE / 001',
+      title: 'Eric的AI实战',
+      desc: '公开免费分享的 AI 实战资料。网盘链接加提取码直接领取。',
+      url: 'https://pan.baidu.com/s/1F00dp7IafkVdTfr20_RYJA?pwd=82ga',
+      code: '82ga',
+      host: '百度网盘',
+    },
+  ],
   nav: [
     { label: '文章', href: '/articles/' },
     { label: '演讲', href: '/talks/' },

@@ -2,7 +2,7 @@
 
 > 本文件是本站视觉与布局的唯一权威来源。任何新建或修改前端页面的动作，必须先读取本文件与 `~/.workbuddy/skills/frontend-design-guard/SKILL.md`，完成后实际渲染并截图验收。
 >
-> 版本：1.1 · 生效日期：2026-12-27 · 站点：`https://shun1989.github.io/` · 技术栈：Astro 5 静态站 + 原生 CSS
+> 版本：1.2 · 生效日期：2026-12-27 · 站点：`https://shun1989.github.io/` · 技术栈：Astro 5 静态站 + 原生 CSS
 
 ---
 
@@ -196,7 +196,19 @@ v1.1 新增语义 token：`--grid-line`（工程栅格线色）、`--transition-
 
 ---
 
-## 7. 官方出处清单（2026-12-27 实抓）
+## 7. v1.2 免费资源条（2026-12-27）
+
+新增对外免费分享的实战资料入口，落在 `/links/` 页顶部的 `.free-resource`，并在首页 Hero 与页脚「证据与订阅」给出入口。不新增页面，47 页快照口径与 sitemap 保持不变。
+
+1. **几何**：`border-top: var(--space-2) solid var(--clay)` 陶土顶线 + `--elevation-1` 纸感硬偏移；`.free-item` 为 `1fr auto` 双列，右侧领取区以 1px 分隔线与左侧文案分栏；`≤671px` 转单列、分隔线改到顶部。全部对齐 Carbon 关键线，不使用浮层、悬浮阴影与负边距。
+2. **层级**：`FREE RESOURCES · 免费资源` eyebrow → `FREE / 001` mono 编号 → `--text-h2` 标题 → `--text-body-sm` 说明 → `--text-caption` 托管说明；右侧 `提取码 / CODE` mono 标签 + `--text-h3` 等宽码值 + 主按钮。
+3. **交互**：提取码复用 `[data-copy]` 一键复制与 `[data-copied]` 反馈，触控目标 `--size-touch = 48px`；网盘链接 `rel="noopener" target="_blank"`，按钮 `white-space: nowrap`；`scroll-margin-top: var(--space-12)` 避免固定页头遮挡锚点。
+4. **Token**：本版未新增任何 token，完全由既有 85 个 token 组合实现；资源数据集中在 `src/data/site.ts` 的 `freeResources`，页面只负责渲染。
+5. **口径**：只描述可核验事实（资源名、托管方、提取码、领取方式），不编造文件清单、体积、有效期；文件由第三方托管，本站仅作外链引用。
+
+---
+
+## 8. 官方出处清单（2026-12-27 实抓）
 
 - Apple HIG Layout: https://developer.apple.com/design/human-interface-guidelines/layout
 - Material Design 3 Breakpoints: https://m3.material.io/foundations/layout/breakpoints/overview

@@ -4,10 +4,35 @@ import PageHead from '../components/PageHead.astro';
 import { SITE } from '../data/site';
 import { books, projects, entryUrl } from '../data/content';
 ---
-<Base title="友链与资料" description="Eric的数字花园友链、GitHub 仓库直达、橙皮书与项目源码、脱敏验收清单和演示视频。">
-  <PageHead eyebrow="LINKS & RESOURCES" title="友链与资料" lead="本站是三座独立站的母站与总入口。这里集中列出全部公开仓库、书籍与可下载资料。" />
+<Base title="友链与资料" description="Eric的数字花园免费资源「Eric的AI实战」、友链、GitHub 仓库直达、橙皮书与项目源码、脱敏验收清单和演示视频。">
+  <PageHead eyebrow="LINKS & RESOURCES" title="友链与资料" lead="本站是三座独立站的母站与总入口。这里集中列出免费分享的实战资料、全部公开仓库、书籍与可下载资料。" />
   <div class="page-body">
     <div class="wrap">
+      <section class="free-resource" id="free" aria-label="免费资源">
+        <div class="free-head">
+          <span class="eyebrow">FREE RESOURCES · 免费资源</span>
+          <span class="free-host-tag">公开分享 / 直接领取</span>
+        </div>
+        {SITE.freeResources.map(r => (
+          <article class="free-item">
+            <div class="free-copy">
+              <span class="free-label">{r.label}</span>
+              <h2>{r.title}</h2>
+              <p>{r.desc}</p>
+              <p class="small muted">文件由 {r.host} 托管，本站只做外链引用；链接有效性以网盘页面为准。</p>
+            </div>
+            <div class="free-claim">
+              <div class="free-code">
+                <span>提取码 / CODE</span>
+                <button class="copy-btn" type="button" data-copy={r.code} aria-label={`复制提取码 ${r.code}`}>{r.code}</button>
+              </div>
+              <a class="btn btn-primary" href={r.url} rel="noopener" target="_blank">前往网盘领取 ↗</a>
+              <span class="free-note">链接与文件由 {r.host} 提供</span>
+            </div>
+          </article>
+        ))}
+      </section>
+
       <h2 style="margin-bottom:var(--space-5)">自有独立站</h2>
       <div class="card-grid-3">
         {SITE.links.map(l => (
