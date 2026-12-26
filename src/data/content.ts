@@ -22,6 +22,7 @@ export interface Entry {
   checklist?: string;
   related: string[];
   group?: string;
+  repo?: string;
 }
 
 export const talks: Entry[] = [
@@ -415,7 +416,7 @@ export const courses: Entry[] = [
 export const books: Entry[] = [
   {
     slug: 'claude-code', title: 'Claude Code 橙皮书', eyebrow: '橙皮书 · 主线', date: '2026-06-01',
-    status: '已发布', statusTone: 'green', group: '主线',
+    status: '已发布', statusTone: 'green', group: '主线', repo: 'https://github.com/Shun1989/claude-code-orange-book',
     summary: '围绕 Claude Code 的动手实践手册，整理上下文组织、工具调用与工程任务的落地方法。',
     practice: '用真实工程任务做例子，每章留下可复查的操作步骤。',
     facts: [['形式', '开源橙皮书系列'], ['主线', '实践手册']],
@@ -424,7 +425,7 @@ export const books: Entry[] = [
   },
   {
     slug: 'claude-code-source-analysis', title: 'Claude Code 源码分析橙皮书', eyebrow: '橙皮书 · 主线', date: '2026-06-15',
-    status: '已发布', statusTone: 'green', group: '主线',
+    status: '已发布', statusTone: 'green', group: '主线', repo: 'https://github.com/Shun1989/claude-code-source-analysis-orange-book',
     summary: '从源码结构入手拆解 Agent 执行循环、工具调度与状态管理，解释工程实现背后的取舍。',
     practice: '先读调用链，再读提示词，避免把表面文案当成系统全貌。',
     facts: [['形式', '开源橙皮书系列'], ['主线', '源码分析']],
@@ -433,7 +434,7 @@ export const books: Entry[] = [
   },
   {
     slug: 'codex', title: 'Codex 橙皮书', eyebrow: '橙皮书 · 主线', date: '2026-07-01',
-    status: '已发布', statusTone: 'green', group: '主线',
+    status: '已发布', statusTone: 'green', group: '主线', repo: 'https://github.com/Shun1989/codex-orange-book',
     summary: '把 Codex 放进真实研发流程，覆盖任务准备、执行约束、产物检查与复用。',
     practice: '先写清验收标准再启动任务，输出回到原始材料核对。',
     facts: [['形式', '开源橙皮书系列'], ['主线', '实践手册']],
@@ -442,7 +443,7 @@ export const books: Entry[] = [
   },
   {
     slug: 'hermes-agent', title: 'Hermes Agent 橙皮书', eyebrow: '橙皮书 · 主线', date: '2026-07-15',
-    status: '已发布', statusTone: 'green', group: '主线',
+    status: '已发布', statusTone: 'green', group: '主线', repo: 'https://github.com/Shun1989/hermes-agent-orange-book',
     summary: '拆解 Hermes Agent 的架构与任务组织方式，对照真实工程场景评估适用边界。',
     practice: '先判断任务是否需要长状态与多工具，再决定是否引入 Agent 框架。',
     facts: [['形式', '开源橙皮书系列'], ['主线', '架构拆解']],
@@ -451,7 +452,7 @@ export const books: Entry[] = [
   },
   {
     slug: 'harness-engineering', title: 'Harness Engineering 橙皮书', eyebrow: '橙皮书 · 主线', date: '2026-08-01',
-    status: '已发布', statusTone: 'green', group: '主线',
+    status: '已发布', statusTone: 'green', group: '主线', repo: 'https://github.com/Shun1989/harness-engineering-orange-book',
     summary: '把模型能力装进可运行的工程边界：上下文、工具权限、失败反馈、评测与人工接管。',
     practice: '先把权限与证据两条线画清，再增加自动化程度。',
     facts: [['形式', '开源橙皮书系列'], ['主线', '工程方法']],
@@ -460,7 +461,7 @@ export const books: Entry[] = [
   },
   {
     slug: 'loop-engineering', title: 'Loop Engineering 橙皮书', eyebrow: '橙皮书 · 其他探索', date: '2026-08-20',
-    status: '已发布', statusTone: 'blue', group: '其他探索',
+    status: '已发布', statusTone: 'blue', group: '其他探索', repo: 'https://github.com/Shun1989/loop-engineering-orange-book',
     summary: '围绕任务循环与自我校正机制，整理从单次执行到可迭代闭环的工程思路。',
     practice: '循环要有明确的停止条件与人工接管入口。',
     facts: [['形式', '开源橙皮书系列'], ['分组', '其他探索']],
@@ -469,7 +470,7 @@ export const books: Entry[] = [
   },
   {
     slug: 'obsidian-claude-code', title: 'Obsidian + Claude Code 橙皮书', eyebrow: '橙皮书 · 其他探索', date: '2026-09-01',
-    status: '已发布', statusTone: 'blue', group: '其他探索',
+    status: '已发布', statusTone: 'blue', group: '其他探索', repo: 'https://github.com/Shun1989/obsidian-ai-orange-book',
     summary: '把本地笔记库与代码助手连起来，让资料和判断留在一个可检索、可追溯的地方。',
     practice: '笔记写事实与出处，判断写适用条件，两者分开存放。',
     facts: [['形式', '开源橙皮书系列'], ['分组', '其他探索']],
@@ -478,7 +479,7 @@ export const books: Entry[] = [
   },
   {
     slug: 'polymarket', title: 'Polymarket 橙皮书', eyebrow: '橙皮书 · 其他探索', date: '2026-09-20',
-    status: '已发布', statusTone: 'blue', group: '其他探索',
+    status: '已发布', statusTone: 'blue', group: '其他探索', repo: 'https://github.com/Shun1989/polymarket-orange-book',
     summary: '一次信息机制与预测市场的阅读笔记，关注价格信号怎样汇总分散判断。',
     practice: '把不同来源的判断按证据强度分开记录，不把价格当事实。',
     facts: [['形式', '开源橙皮书系列'], ['分组', '其他探索']],
@@ -490,7 +491,7 @@ export const books: Entry[] = [
 export const projects: Entry[] = [
   {
     slug: 'workbuddy-practice-guide', title: '《WorkBuddy 实战指南》', eyebrow: '开源项目 · 文档', date: '2026-09-19',
-    status: '开源', statusTone: 'green',
+    status: '开源', statusTone: 'green', repo: 'https://github.com/Shun1989/Erics-WorkBuddy-Practice',
     summary: '700 页实战手册与 165 张 SVG 图示，把入门到进阶的操作按任务整理成可直接查阅的工程文档。',
     practice: '按任务索引而不是按功能菜单索引，读者带着问题能直接翻到对应步骤。',
     facts: [['体量', '700 页 PDF + 165 张 SVG'], ['形式', 'GitHub 开源'], ['主线', '实操手册']],
@@ -499,7 +500,7 @@ export const projects: Entry[] = [
   },
   {
     slug: 'workbuddy-study-game', title: '九重登仙路', eyebrow: '开源项目 · 学习工具', date: '2026-08-10',
-    status: '开源', statusTone: 'green',
+    status: '开源', statusTone: 'green', repo: 'https://github.com/Shun1989/Erics-WorkBuddy-Study',
     summary: '把 AI 学习路径做成阶梯式任务与闯关机制，让每一步练习对应一个能交付的小成果。',
     practice: '学习进度用产物证明，不用打卡次数证明。',
     facts: [['形式', 'GitHub 开源'], ['类型', '学习路径工具']],
@@ -508,7 +509,7 @@ export const projects: Entry[] = [
   },
   {
     slug: 'autoacoustics-pro', title: 'AutoAcoustics-Pro', eyebrow: '开源项目 · 声学工具', date: '2026-07-30',
-    status: '开源', statusTone: 'green',
+    status: '开源', statusTone: 'green', repo: 'https://github.com/Shun1989/AutoAcoustics-Pro',
     summary: '面向声学测试数据的整理与分析工具，把频谱、试验记录与异常标记放进同一套可追溯流程。',
     practice: '异常峰必须能指回原始频谱与试验条件，不做无出处的自动结论。',
     facts: [['形式', 'GitHub 开源'], ['方向', '声学数据分析']],
@@ -517,7 +518,7 @@ export const projects: Entry[] = [
   },
   {
     slug: 'ai-trainer-skill', title: 'ai-trainer-skill', eyebrow: '开源项目 · Skill', date: '2026-08-25',
-    status: '开源', statusTone: 'green',
+    status: '开源', statusTone: 'green', repo: 'https://github.com/Shun1989/ai-trainer-skill',
     summary: '把企业内训的调研、课程设计、练习编排与 RunBook 写成可复用的 Skill，减少重复备课。',
     practice: 'Skill 里写清输入材料与验收标准，输出仍需人工按现场条件调整。',
     facts: [['形式', 'GitHub 开源'], ['类型', '培训流程 Skill']],
@@ -526,7 +527,7 @@ export const projects: Entry[] = [
   },
   {
     slug: 'book-video-maker', title: 'book-video-maker', eyebrow: '开源项目 · 内容工具', date: '2026-07-25',
-    status: '开源', statusTone: 'green',
+    status: '开源', statusTone: 'green', repo: 'https://github.com/Shun1989/book-video-maker',
     summary: '拆书成视频的自动化流水线，90 秒产出一条成片，从脚本、分镜到合成可逐段复用。',
     practice: '先定脚本结构与画面节奏，再让工具负责重复渲染。',
     facts: [['形式', 'GitHub 开源'], ['产出', '90 秒成片流水线']],
@@ -535,7 +536,7 @@ export const projects: Entry[] = [
   },
   {
     slug: 'miora-cardforge-video', title: 'Miora CardForge', eyebrow: '开源项目 · 创作工具', date: '2026-09-10',
-    status: '开源', statusTone: 'green',
+    status: '开源', statusTone: 'green', repo: 'https://github.com/Shun1989/miora-cardforge-video',
     summary: '卡片与视频素材生成工具，把结构化内容批量转成统一版式的视觉资产。',
     practice: '先固定版式与字号规范，再批量生成，避免每张都要手工修。',
     facts: [['形式', 'GitHub 开源'], ['类型', '视觉素材工具']],
@@ -544,7 +545,7 @@ export const projects: Entry[] = [
   },
   {
     slug: 'ai-manga-drama-guide', title: 'AI 漫剧一点通', eyebrow: '开源项目 · 教程', date: '2026-09-28',
-    status: '开源', statusTone: 'green',
+    status: '开源', statusTone: 'green', repo: 'https://github.com/Shun1989/ai-manga-drama-guide',
     summary: '把 AI 漫剧从脚本到成片拆成可执行步骤，整理角色一致性、分镜与合成的检查方法。',
     practice: '角色设定先定型再批量出图，减少返工。',
     facts: [['形式', 'GitHub 开源'], ['类型', '流程教程']],
@@ -553,7 +554,7 @@ export const projects: Entry[] = [
   },
   {
     slug: 'xingchao-agent', title: '星潮航局', eyebrow: '开源项目 · 实验', date: '2026-10-05',
-    status: '开源', statusTone: 'green',
+    status: '开源', statusTone: 'green', repo: 'https://github.com/Shun1989/xingchao-agent',
     summary: '一个围绕 Agent 协作与任务编排的独立实验项目，探索多角色分工下的状态与边界设计。',
     practice: '先把角色权限写死，再谈协作效率。',
     facts: [['形式', 'GitHub 开源'], ['类型', 'Agent 实验']],
@@ -576,4 +577,4 @@ export const urlTitles = new Map<string, string>();
 for (const e of allEntries) urlTitles.set(entryUrl(e), e.title);
 urlTitles.set('/evidence/', '证据与来源核验');
 urlTitles.set('/about/', '关于我');
-urlTitles.set('/links/', '友链');
+urlTitles.set('/links/', '友链与资料');

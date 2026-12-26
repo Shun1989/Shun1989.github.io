@@ -2,11 +2,13 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import { SITE } from '../data/site';
+import { books, projects, entryUrl } from '../data/content';
 ---
-<Base title="友链" description="Eric的数字花园友链：随机转盘、AI 工具导航、汽研 Agent 社区三座自有独立站。">
-  <PageHead eyebrow="LINKS" title="友链" lead="本站是三座独立站的母站与总入口。首期友链仅收录自有三站。" />
+<Base title="友链与资料" description="Eric的数字花园友链、GitHub 仓库直达、橙皮书与项目源码、脱敏验收清单和演示视频。">
+  <PageHead eyebrow="LINKS & RESOURCES" title="友链与资料" lead="本站是三座独立站的母站与总入口。这里集中列出全部公开仓库、书籍与可下载资料。" />
   <div class="page-body">
     <div class="wrap">
+      <h2 style="margin-bottom:16px">自有独立站</h2>
       <div class="card-grid-3">
         {SITE.links.map(l => (
           <div class="card">
@@ -17,6 +19,102 @@ import { SITE } from '../data/site';
           </div>
         ))}
       </div>
+
+      <h2 style="margin:46px 0 14px">GitHub 仓库直达</h2>
+      <p class="small muted" style="margin-bottom:18px">账号主页：<a href={SITE.contacts.github} rel="noopener" target="_blank">github.com/Shun1989 ↗</a>。统计快照 {SITE.snapshotDate}：14 个原创仓库 + 8 本橙皮书系列。</p>
+
+      <h3 style="margin-bottom:12px">橙皮书 · 8 本</h3>
+      <div class="table-wrap" style="margin-bottom:26px">
+        <table>
+          <thead><tr><th>书籍</th><th>分组</th><th>站内详情</th><th>仓库链接</th></tr></thead>
+          <tbody>
+            {books.map(b => (
+              <tr>
+                <td>{b.title}</td>
+                <td>{b.group}</td>
+                <td><a href={entryUrl(b)}>查看详情</a></td>
+                <td><a href={b.repo} rel="noopener" target="_blank">{b.repo!.replace('https://github.com/Shun1989/', '')} ↗</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin-bottom:12px">原创项目 · 8 个</h3>
+      <div class="table-wrap" style="margin-bottom:26px">
+        <table>
+          <thead><tr><th>项目</th><th>说明</th><th>站内详情</th><th>仓库链接</th></tr></thead>
+          <tbody>
+            {projects.map(p => (
+              <tr>
+                <td>{p.title}</td>
+                <td>{p.eyebrow.replace('开源项目 · ', '')}</td>
+                <td><a href={entryUrl(p)}>查看详情</a></td>
+                <td><a href={p.repo} rel="noopener" target="_blank">{p.repo!.replace('https://github.com/Shun1989/', '')} ↗</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2 style="margin:46px 0 14px">其他资料</h2>
+      <div class="card-grid">
+        <div class="card">
+          <span class="kicker">脱敏验收清单 · TXT</span>
+          <a class="card-title" href="/checklists/summit-practice.txt">峰会现场实践清单</a>
+          <p>按流程复跑的脱敏步骤，不含客户资料与产品几何。</p>
+          <div class="card-foot"><span>纯文本</span><a href="/checklists/summit-practice.txt">下载 ↗</a></div>
+        </div>
+        <div class="card">
+          <span class="kicker">脱敏验收清单 · TXT</span>
+          <a class="card-title" href="/checklists/ai-modeling-training.txt">AI 建模培训清单</a>
+          <p>需求澄清、培训、建模验证与交付复盘的通用流程。</p>
+          <div class="card-foot"><span>纯文本</span><a href="/checklists/ai-modeling-training.txt">下载 ↗</a></div>
+        </div>
+        <div class="card">
+          <span class="kicker">脱敏验收清单 · TXT</span>
+          <a class="card-title" href="/checklists/two-tier-training.txt">双层 AI 内训清单</a>
+          <p>面向不同岗位的课程设计与验收步骤。</p>
+          <div class="card-foot"><span>纯文本</span><a href="/checklists/two-tier-training.txt">下载 ↗</a></div>
+        </div>
+        <div class="card">
+          <span class="kicker">脱敏验收清单 · TXT</span>
+          <a class="card-title" href="/checklists/agent-template.txt">AI Agent 模板包清单</a>
+          <p>模板交付与复核流程。</p>
+          <div class="card-foot"><span>纯文本</span><a href="/checklists/agent-template.txt">下载 ↗</a></div>
+        </div>
+        <div class="card">
+          <span class="kicker">脱敏验收清单 · TXT</span>
+          <a class="card-title" href="/checklists/enterprise-coaching.txt">企业实战陪跑清单</a>
+          <p>公开场景下的陪跑与交付检查点。</p>
+          <div class="card-foot"><span>纯文本</span><a href="/checklists/enterprise-coaching.txt">下载 ↗</a></div>
+        </div>
+        <div class="card">
+          <span class="kicker">演示视频 · MP4</span>
+          <a class="card-title" href="/videos/solidworks-compilation.mp4">AI 驱动 SolidWorks 真实操作合辑</a>
+          <p>195 秒，通用安装板原生建模演示，无客户几何。</p>
+          <div class="card-foot"><span>12 MB</span><a href="/videos/solidworks-compilation.mp4">播放 / 下载 ↗</a></div>
+        </div>
+        <div class="card">
+          <span class="kicker">演示视频 · MP4</span>
+          <a class="card-title" href="/videos/workbench-launch-720p.mp4">汽车零部件研发工作台 · 产品发布会</a>
+          <p>56 秒，720p 含音轨，通用工作台流程。</p>
+          <div class="card-foot"><span>720p</span><a href="/videos/workbench-launch-720p.mp4">播放 / 下载 ↗</a></div>
+        </div>
+        <div class="card">
+          <span class="kicker">机器可读与订阅</span>
+          <a class="card-title" href="/llms.txt">llms.txt · 全站索引</a>
+          <p>给 AI 与引用者看的纯文本目录，含数字口径与出处。</p>
+          <div class="card-foot"><span>RSS：<a href="/rss.xml">rss.xml</a></span><a href="/sitemap.xml">sitemap.xml ↗</a></div>
+        </div>
+        <div class="card">
+          <span class="kicker">第三方证据外链</span>
+          <a class="card-title" href={SITE.evidenceUrl} rel="noopener" target="_blank">第四届研发降本峰会图片直播 ↗</a>
+          <p>2026.12.26 深圳，主办方图片直播页。本站仅作外链引用。</p>
+          <div class="card-foot"><span>2026-12-26</span><a href="/evidence/">口径核验</a></div>
+        </div>
+      </div>
+
       <div class="review-box" style="margin-top:32px">
         <span class="eyebrow">EXCHANGE</span>
         <h2>友链互换</h2>

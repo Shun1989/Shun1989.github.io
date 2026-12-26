@@ -91,8 +91,8 @@ blockquote { border-left: 3px solid var(--clay); margin: 1.4em 0; padding: .2em 
 .btn-ghost:hover { border-color: var(--clay); color: var(--clay); }
 .hero-figure { position: relative; }
 .hero-figure img { width: 100%; border-radius: var(--radius); border: 1px solid var(--border); box-shadow: 12px 14px 0 var(--paper-2); }
-.hero-qr { position: absolute; right: -18px; bottom: -22px; background: var(--card); border: 1px solid var(--border); padding: 10px; width: 104px; box-shadow: 0 6px 20px rgba(27,54,93,.08); }
-.hero-qr img { width: 100%; border: 0; box-shadow: none; }
+.hero-qr { position: absolute; right: -18px; bottom: -22px; background: var(--card); border: 1px solid var(--border); padding: 10px; width: 120px; box-shadow: 0 6px 20px rgba(27,54,93,.08); }
+.hero-qr img { width: 100%; height: auto; border: 0; border-radius: 0; box-shadow: none; }
 .hero-qr span { display: block; font-size: .68rem; color: var(--muted); text-align: center; margin-top: 6px; }
 
 /* snapshot */
@@ -193,10 +193,10 @@ th { background: var(--paper-2); color: var(--ink); font-weight: 700; white-spac
 .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
 .contact-block { background: var(--card); border: 1px solid var(--border); padding: 24px; }
 .contact-block h3 { margin-bottom: 12px; font-size: 1.1rem; }
-.qr-row { display: flex; gap: 20px; flex-wrap: wrap; }
-.qr-card { width: 150px; background: #fff; border: 1px solid var(--border); padding: 8px; text-align: center; }
-.qr-card img { width: 100%; }
-.qr-card span { display: block; font-size: .75rem; color: var(--muted); margin-top: 6px; }
+.qr-row { display: flex; gap: 20px; flex-wrap: wrap; align-items: stretch; }
+.qr-card { width: 150px; background: #fff; border: 1px solid var(--border); padding: 8px; text-align: center; display: flex; flex-direction: column; }
+.qr-card img { width: 100%; height: auto; }
+.qr-card span { display: block; font-size: .75rem; color: var(--muted); margin-top: auto; padding-top: 6px; }
 .faq-item { border-bottom: 1px solid var(--border); padding: 14px 0; }
 .faq-item:last-child { border-bottom: 0; }
 .faq-item h3 { font-size: 1rem; margin-bottom: 6px; }

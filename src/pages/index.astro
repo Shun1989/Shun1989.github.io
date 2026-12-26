@@ -31,7 +31,7 @@ const otherBooks = books.filter(b => b.group === '其他探索');
       <div class="hero-figure">
         <img src="/images/eric-portrait.webp" alt="郭玉铜（Eric）本人照片" width="900" height="1200" fetchpriority="high" />
         <div class="hero-qr">
-          <img src="/images/wechat-gzh.jpg" alt="公众号二维码" width="104" height="33" loading="lazy" />
+          <img src="/images/wechat-gzh.png" alt="公众号二维码" width="120" height="120" loading="lazy" />
           <span>公众号 · Eric的数字花园</span>
         </div>
       </div>
@@ -166,6 +166,7 @@ const otherBooks = books.filter(b => b.group === '其他探索');
       </div>
       <h3 style="margin-bottom:14px">现场与演示视频</h3>
       <VideoShowcase />
+      <p class="small muted" style="margin-top:18px">其他资料：<a href="/links/">GitHub 仓库直达（8 本橙皮书 + 8 个项目）、脱敏验收清单与演示视频下载</a> · <a href="/rss.xml">RSS 订阅</a></p>
     </div>
   </section>
 
@@ -185,7 +186,7 @@ const otherBooks = books.filter(b => b.group === '其他探索');
             <p>微信号：<button class="copy-btn" type="button" data-copy={SITE.contacts.wechatId}>{SITE.contacts.wechatId}</button></p>
             <div class="qr-row" style="margin-bottom:14px">
               <div class="qr-card"><img src="/images/wechat-personal.jpg" alt="个人微信二维码" width="134" height="172" loading="lazy" /><span>个人微信</span></div>
-              <div class="qr-card"><img src="/images/wechat-gzh.jpg" alt="公众号二维码" width="134" height="43" loading="lazy" /><span>公众号 · Eric的数字花园</span></div>
+              <div class="qr-card"><img src="/images/wechat-gzh.png" alt="公众号二维码" width="134" height="134" loading="lazy" /><span>公众号 · Eric的数字花园</span></div>
             </div>
             <p class="small">商务合作：<a href={`mailto:${SITE.contacts.businessEmail}`}>{SITE.contacts.businessEmail}</a><br />
               个人联系：<a href={`mailto:${SITE.contacts.personalEmail}`}>{SITE.contacts.personalEmail}</a><br />

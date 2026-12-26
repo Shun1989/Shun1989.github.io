@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import ReviewBox from './ReviewBox.astro';
 import CrossLinks from './CrossLinks.astro';
 import type { Entry } from '../data/content';
+import { SITE } from '../data/site';
 
 interface Props { entry: Entry; section: string; sectionUrl: string; sectionName: string; }
 const { entry, section, sectionUrl, sectionName } = Astro.props;
@@ -18,6 +19,12 @@ const { entry, section, sectionUrl, sectionName } = Astro.props;
       <h1>{entry.title}</h1>
       <p class="lead" style="margin-top:12px">{entry.summary}</p>
       <p class="practice-line" style="margin-top:16px;max-width:70ch">{entry.practice}</p>
+      {entry.repo && (
+        <div class="btn-row" style="margin-top:20px">
+          <a class="btn btn-primary" href={entry.repo} rel="noopener" target="_blank">GitHub 仓库 ↗</a>
+          <a class="btn btn-ghost" href={SITE.contacts.github} rel="noopener" target="_blank">全部仓库 ↗</a>
+        </div>
+      )}
     </div>
   </section>
   <div class="page-body">
