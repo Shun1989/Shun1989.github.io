@@ -2,7 +2,7 @@
 
 > 本文件是本站视觉与布局的唯一权威来源。任何新建或修改前端页面的动作，必须先读取本文件与 `~/.workbuddy/skills/frontend-design-guard/SKILL.md`，完成后实际渲染并截图验收。
 >
-> 版本：1.2 · 生效日期：2026-12-27 · 站点：`https://shun1989.github.io/` · 技术栈：Astro 5 静态站 + 原生 CSS
+> 版本：1.3 · 生效日期：2026-12-27 · 站点：`https://shun1989.github.io/` · 技术栈：Astro 5 静态站 + 原生 CSS
 
 ---
 
@@ -208,7 +208,18 @@ v1.1 新增语义 token：`--grid-line`（工程栅格线色）、`--transition-
 
 ---
 
-## 8. 官方出处清单（2026-12-27 实抓）
+## 8. v1.3 证据图与案例口径（2026-12-27）
+
+新增第 6 个脱敏落地案例（AI 业务场景提效挑战赛冠军辅导），并由此固化两条规则。
+
+1. **证据图脱敏流水线**：原图 8000×6000 → 编辑式裁切（裁去画面左侧其他人员、共享屏幕提示条、显示器品牌字样与右侧墙面开关）→ 对可能反查主办方的文字与系统水印做局部高斯模糊 → 缩到 1600px 宽 WebP（quality 84，约 133 KB）。人脸由原图贴纸遮挡，不二次生成人脸、不做 AI 修复。**保留**大屏赛名与名次原文作为可核验证据；模糊只落在文字本身，不越界破坏人物轮廓与奖牌。复核手段是带坐标网格的放大图，不靠缩放后的目测坐标。
+2. **三层口径**：图像证据 / 本人陈述（未附第三方旁证）/ 本站已公开方法框架，三层必须分开写，不把陈述包装成事实，不把框架说成企业内部工具清单，不写效率百分比、前后对比条、参赛人数与报价。冠军只记为一次外部评审结果，不换算成可推广收益。
+3. **快照纪律**：47 页是 2026-12-27 快照基线，按统计日期记录、不随日常改动推算。新增案例页计入 sitemap 与全文检索，但 `site.ts` 快照、`ARCHIVE 47 PAGES`、证据页与 llms.txt 关键数字均不回改；`check-links.mjs` 与 `postbuild.mjs` 的 47 由等值断言改为**下限断言**，保留「每个 sitemap URL 必须构建」的硬校验。证据页与搜索提示改不含页面数的表述。
+4. **Token**：本版未新增 token，新案例页复用 `DetailPage` / `EntryCard` / `cover-img` / `ReviewBox` / `CrossLinks` 既有组件与 token。
+
+---
+
+## 9. 官方出处清单（2026-12-27 实抓）
 
 - Apple HIG Layout: https://developer.apple.com/design/human-interface-guidelines/layout
 - Material Design 3 Breakpoints: https://m3.material.io/foundations/layout/breakpoints/overview

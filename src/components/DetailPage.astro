@@ -29,7 +29,7 @@ const { entry, section, sectionUrl, sectionName } = Astro.props;
   </section>
   <div class="page-body">
     <div class="wrap" style="max-width:var(--size-detail)">
-      {entry.image && <img class="cover-img" src={entry.image} alt={entry.title} loading="lazy" />}
+      {entry.image && <img class={entry.imageFull ? 'detail-img' : 'cover-img'} src={entry.image} alt={entry.imageFull ? 'AI业务场景提效挑战赛冠军颁奖现场（脱敏）' : entry.title} width={entry.imageFull ? 1600 : undefined} height={entry.imageFull ? 977 : undefined} loading="lazy" />}
       {entry.video && (
         <div class="video-card" style="margin-bottom:var(--space-7)">
           <video controls preload="metadata" poster={entry.poster} aria-label={entry.title + ' 演示视频'}>

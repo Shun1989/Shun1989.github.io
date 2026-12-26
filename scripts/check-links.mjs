@@ -40,9 +40,11 @@ for (const p of pages) {
 
 const sitemap = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8');
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].replace('https://shun1989.github.io', ''));
-if (urls.length !== 47) { console.error(`Expected 47 sitemap URLs, got ${urls.length}`); broken++; }
+// 2026-12-27 快照基线是 47 页。快照之后新增的案例页计入 sitemap，但快照数字按统计日期记录不回改。
+const EXPECTED_MIN_URLS = 47;
+if (urls.length < EXPECTED_MIN_URLS) { console.error(`Expected at least ${EXPECTED_MIN_URLS} sitemap URLs, got ${urls.length}`); broken++; }
 for (const u of urls) {
   if (!htmlSet.has(u + 'index.html')) { console.error(`SITEMAP URL NOT BUILT: ${u}`); broken++; }
 }
 if (broken > 0) { console.error(`CI failed: ${broken} link issues`); process.exit(1); }
-console.log(`link check passed: ${pages.length} HTML pages, 47 sitemap URLs, zero broken internal links`);
+console.log(`link check passed: ${pages.length} HTML pages, ${urls.length} sitemap URLs, zero broken internal links`);

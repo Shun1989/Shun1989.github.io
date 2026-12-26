@@ -12,7 +12,9 @@ if (r.status !== 0) throw new Error('pagefind failed');
 // 2. llms.txt (machine-readable index from sitemap)
 const sitemap = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8');
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].replace('https://shun1989.github.io', ''));
-if (urls.length !== 47) throw new Error(`Expected 47 URLs, got ${urls.length}`);
+// 47 是 2026-12-27 快照基线，只作下限；快照后新增页面不回改快照数字。
+const EXPECTED_MIN_URLS = 47;
+if (urls.length < EXPECTED_MIN_URLS) throw new Error(`Expected at least ${EXPECTED_MIN_URLS} URLs, got ${urls.length}`);
 
 const groups = [
   ['首页与栏目', urls.filter(u => u === '/' || /^\/([^/]+)\/$/.test(u))],
@@ -96,4 +98,4 @@ rss = rss.replace(/<item>([\s\S]*?)<\/item>/g, (block) => {
 });
 fs.writeFileSync(rssPath, rss, 'utf8');
 
-console.log('postbuild done: 47 URLs, llms.txt, 10 index.md, full RSS, Pagefind');
+console.log(`postbuild done: ${urls.length} URLs, llms.txt, 10 index.md, full RSS, Pagefind`);

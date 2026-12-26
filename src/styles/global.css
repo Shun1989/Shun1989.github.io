@@ -211,6 +211,8 @@ th { background: var(--paper-2); color: var(--ink); font-weight: 700; white-spac
 .article-meta a { color: var(--ink); }
 .sep { width: var(--space-2); height: var(--space-2); background: var(--border); border-radius: 50%; display: inline-block; }
 .cover-img { width: 100%; max-height: var(--space-13); object-fit: cover; border: var(--border-width) solid var(--border); }
+/* 证据图完整显示：不裁切大屏原文，避免把可核验信息切掉 */
+.detail-img { width: 100%; height: auto; border: var(--border-width) solid var(--border); }
 .reading-progress { position: fixed; top: 0; left: 0; right: 0; height: var(--space-2); z-index: 80; background: transparent; }
 .reading-progress i { display: block; height: 100%; background: var(--clay); transform: scaleX(0); transform-origin: left; }
 .copy-btn { background: none; border: var(--border-width) solid var(--border); color: var(--ink); font: 500 var(--text-caption) var(--font-body); padding: var(--space-1) var(--space-4); min-height: var(--size-touch); border-radius: var(--radius-xs); cursor: pointer; }

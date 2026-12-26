@@ -20,7 +20,7 @@ import { SITE } from '../data/site';
           </tbody>
         </table>
       </div>
-      <p class="small muted" style="margin-top:var(--space-5)">快照数字按统计日期记录，不随日常改动推算。口径定义与规则来自对 immilesma.com「HOW WE COUNT」制度的借鉴。</p>
+      <p class="small muted" style="margin-top:var(--space-5)">快照数字按统计日期记录，不随日常改动推算。2026-12-27 快照之后新增的案例页计入 sitemap 与全文检索，快照数字仍按统计日期记录，不回改。口径定义与规则来自对 immilesma.com「HOW WE COUNT」制度的借鉴。</p>
 
       <h2 style="margin:var(--space-9) 0 var(--space-5)">五条硬规则</h2>
       <ol>
@@ -58,6 +58,7 @@ import { SITE } from '../data/site';
         <li>文章：从 276 篇零红线命中稿中精选 10 篇，命中雇主红线词或对外形象负面词的旧文一律排除，不改写。</li>
         <li>案例：涉及具体企业一律脱敏。不出现企业真名、客户产品型号与几何画面、客户会议录制链接、报价、人数与客户称呼；允许「汽车零部件企业」「研发 AI 负责人」等行业身份描述。</li>
         <li>视频：仅收录 2 段逐帧核验为通用演示的片子。客户产品建模与爆炸视频一律不上站。</li>
+        <li>现场图：冠军辅导案例的颁奖照经编辑式裁切，裁去其他人员、共享屏幕提示与显示器品牌字样，对可能反查主办方的文字与系统水印做局部模糊；人脸由原图贴纸遮挡。只保留赛名与「冠军」原文作为证据。</li>
         <li>机器可读层：<a href="/llms.txt">llms.txt</a> 与文章 Markdown 版本只覆盖白名单内容，同样受红线词 CI 阻断。</li>
       </ul>
       <p class="small muted">静态站不设表单与统计脚本，无留言数据。搜索在浏览器本地完成。</p>
