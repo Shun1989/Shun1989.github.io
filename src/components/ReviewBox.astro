@@ -1,0 +1,12 @@
+---
+interface Props { steps: string[]; checklist?: string; }
+const { steps, checklist } = Astro.props;
+---
+<section class="review-box" aria-label="怎样复核">
+  <span class="eyebrow">REVIEW</span>
+  <h2>怎样复核</h2>
+  <ol>
+    {steps.map(s => <li>{s}</li>)}
+  </ol>
+  {checklist && <a class="checklist-link" href={checklist} download>下载脱敏验收清单（TXT） →</a>}
+</section>

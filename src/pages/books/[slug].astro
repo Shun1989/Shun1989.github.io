@@ -1,0 +1,9 @@
+---
+import DetailPage from '../../components/DetailPage.astro';
+import { books } from '../../data/content';
+export function getStaticPaths() {
+  return books.map(entry => ({ params: { slug: entry.slug }, props: { entry } }));
+}
+const { entry } = Astro.props;
+---
+<DetailPage entry={entry} section="橙皮书" sectionUrl="/books/" sectionName="橙皮书" />

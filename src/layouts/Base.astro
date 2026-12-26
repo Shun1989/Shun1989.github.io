@@ -1,0 +1,252 @@
+---
+import '../styles/global.css';
+import { SITE } from '../data/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+  type?: 'website' | 'article';
+  publishedTime?: string;
+  section?: string;
+  article?: boolean;
+}
+const {
+  title,
+  description = SITE.description,
+  ogImage = '/images/og-cover.jpg',
+  type = 'website',
+  publishedTime,
+  section,
+  article = false,
+} = Astro.props;
+
+const fullTitle = `${title}｜${SITE.name}`;
+const canonical = new URL(Astro.url.pathname, SITE.url).toString();
+const ogUrl = canonical;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': SITE.url + '/#website',
+      url: SITE.url + '/',
+      name: SITE.name,
+      alternateName: SITE.nameEn,
+      description: SITE.description,
+      inLanguage: 'zh-CN',
+    },
+    {
+      '@type': 'Person',
+      '@id': SITE.url + '/#person',
+      name: SITE.person,
+      alternateName: 'Eric',
+      jobTitle: '研发 AI 探路者',
+      address: { '@type': 'PostalAddress', addressLocality: '上海', addressCountry: 'CN' },
+      url: SITE.url + '/about/',
+      image: SITE.url + '/images/eric-portrait.webp',
+      sameAs: [SITE.contacts.github, SITE.contacts.x],
+    },
+    ...(Astro.url.pathname === '/about/'
+      ? [{ '@type': 'ProfilePage', '@id': canonical + '#profile', url: canonical, mainEntity: { '@id': SITE.url + '/#person' }, dateModified: SITE.snapshotDate }]
+      : []),
+  ],
+};
+const activePath = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+  <meta name="author" content="Eric" />
+  <meta name="theme-color" content="#f5f4ed" />
+  <meta name="color-scheme" content="light" />
+  <link rel="canonical" href={canonical} />
+  <link rel="alternate" hreflang="zh-CN" href={canonical} />
+  <link rel="me" href={SITE.contacts.github} />
+  <link rel="me" href={SITE.contacts.x} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="Eric的数字花园 RSS" href="/rss.xml" />
+  <meta property="og:site_name" content={SITE.name} />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:type" content={type} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={ogUrl} />
+  <meta property="og:image" content={new URL(ogImage, SITE.url).toString()} />
+  <meta property="og:image:alt" content={title} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@Eric_201505" />
+  <meta name="twitter:creator" content="@Eric_201505" />
+  <meta name="twitter:title" content={fullTitle} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={new URL(ogImage, SITE.url).toString()} />
+  {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+  {publishedTime && <meta property="article:modified_time" content={publishedTime} />}
+  <meta property="article:author" content={SITE.url + '/about/'} />
+  {section && <meta property="article:section" content={section} />}
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
+  <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  {article && <div class="reading-progress" aria-hidden="true"><i></i></div>}
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="返回首页">
+        <strong>{SITE.name}</strong>
+        <span>{SITE.nameEn}</span>
+      </a>
+      <nav class="nav" id="primary-nav" aria-label="主导航">
+        {SITE.nav.map(item => (
+          <a href={item.href} aria-current={activePath.startsWith(item.href) ? 'page' : undefined}>{item.label}</a>
+        ))}
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="open-search" type="button" aria-label="站内搜索">搜索</button>
+        <button class="icon-btn desktop-only" id="open-contact" type="button">建联</button>
+        <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="展开菜单">菜单</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main"><slot /></main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h3>{SITE.name}</h3>
+          <p class="small" style="color:#c8d0dc">{SITE.subtitle}。{SITE.position}</p>
+          <p class="small" style="color:#c8d0dc">{SITE.person}｜{SITE.identity}</p>
+        </div>
+        <div>
+          <h3>栏目</h3>
+          <ul>
+            {SITE.nav.map(item => <li><a href={item.href}>{item.label}</a></li>)}
+          </ul>
+        </div>
+        <div>
+          <h3>证据与订阅</h3>
+          <ul>
+            <li><a href="/evidence/">证据与来源核验</a></li>
+            <li><a href="/llms.txt">llms.txt</a></li>
+            <li><a href="/rss.xml">RSS</a></li>
+            <li><a href="/sitemap.xml">Sitemap</a></li>
+            <li><a href={SITE.contacts.github} rel="noopener" target="_blank">GitHub ↗</a></li>
+            <li><a href={SITE.contacts.x} rel="noopener" target="_blank">X ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>快照口径：{SITE.snapshotDate}，来源 {SITE.snapshotSource}。引用本站数字请一并注明口径与出处。</span>
+        <span>© 2026 {SITE.person}</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="overlay" id="contact-overlay" role="dialog" aria-modal="true" aria-label="建联方式">
+    <div class="overlay-panel">
+      <button class="overlay-close" type="button" data-close aria-label="关闭">×</button>
+      <span class="eyebrow">CONTACT</span>
+      <h2>建联方式</h2>
+      <div class="contact-tabs" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-tab="biz">商务合作</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="personal">个人联系与扫码</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="link">友链互换</button>
+      </div>
+      <div class="contact-pane active" data-pane="biz">
+        <p>企业内训、研发 AI 咨询、模板包与商单落地，请联系商务邮箱。<br />
+          <a href={`mailto:${SITE.contacts.businessEmail}`}>{SITE.contacts.businessEmail}</a>
+        </p>
+        <p class="small muted">初次沟通请附上公开的业务场景描述、想验证的问题与时间安排。<strong>请勿发送客户资料、客户产品几何、账号密码或生产环境密钥。</strong></p>
+      </div>
+      <div class="contact-pane" data-pane="personal">
+        <p>微信号：<button class="copy-btn" type="button" data-copy={SITE.contacts.wechatId}>{SITE.contacts.wechatId}</button></p>
+        <div class="qr-row">
+          <div class="qr-card"><img src="/images/wechat-personal.jpg" alt="个人微信二维码" width="150" height="192" /><span>个人微信</span></div>
+          <div class="qr-card"><img src="/images/wechat-gzh.jpg" alt="Eric的数字花园公众号二维码" width="150" height="48" /><span>公众号 · Eric的数字花园</span></div>
+        </div>
+        <p class="small muted" style="margin-top:14px">个人联系：<a href={`mailto:${SITE.contacts.personalEmail}`}>{SITE.contacts.personalEmail}</a></p>
+      </div>
+      <div class="contact-pane" data-pane="link">
+        <p>友链互换请发邮件到 <a href={`mailto:${SITE.contacts.personalEmail}`}>{SITE.contacts.personalEmail}</a>，附上站点名称、地址与一句话介绍。</p>
+        <p class="small muted">当前友链为自有三座独立站：<a href="https://qiyanagent.org.cn" target="_blank" rel="noopener">随机转盘</a> · <a href="https://qiyanagent.cn" target="_blank" rel="noopener">AI 工具导航</a> · <a href="https://autodevai.cn" target="_blank" rel="noopener">汽研 Agent 社区</a>。</p>
+      </div>
+      <hr class="rule" />
+      <div class="small muted">
+        <strong>沟通前准备</strong>：你们做什么业务，谁会使用这个系统，现在流程卡在哪里，手头有哪些可以脱敏的样本，希望什么时候完成，部署环境有哪些限制。
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="站内搜索">
+    <div class="overlay-panel">
+      <button class="overlay-close" type="button" data-close aria-label="关闭">×</button>
+      <span class="eyebrow">SEARCH</span>
+      <h2>站内搜索</h2>
+      <div id="search"></div>
+    </div>
+  </div>
+
+  <script>
+    const toggleOverlay = (id: string, open: boolean) => {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('open', open);
+    };
+    document.getElementById('open-contact')?.addEventListener('click', () => toggleOverlay('contact-overlay', true));
+    document.getElementById('menu-toggle')?.addEventListener('click', () => document.getElementById('primary-nav')?.classList.toggle('open'));
+    document.querySelectorAll('.overlay').forEach(ov => {
+      ov.addEventListener('click', e => { if (e.target === ov || (e.target as HTMLElement).hasAttribute('data-close')) ov.classList.remove('open'); });
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.overlay.open').forEach(o => o.classList.remove('open')); });
+    document.querySelectorAll('[role="tab"]').forEach(tab => tab.addEventListener('click', () => {
+      const key = (tab as HTMLElement).dataset.tab;
+      document.querySelectorAll('[role="tab"]').forEach(t => t.setAttribute('aria-selected', String(t === tab)));
+      document.querySelectorAll('[data-pane]').forEach(p => (p as HTMLElement).classList.toggle('active', (p as HTMLElement).dataset.pane === key));
+    }));
+    document.querySelectorAll('[data-copy]').forEach(btn => btn.addEventListener('click', async () => {
+      const v = (btn as HTMLElement).dataset.copy === 'url' ? location.href.split('#')[0] : ((btn as HTMLElement).dataset.copy || '');
+      try { await navigator.clipboard.writeText(v); }
+      catch { const t = document.createElement('textarea'); t.value = v; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+      btn.setAttribute('data-copied', '');
+      setTimeout(() => btn.removeAttribute('data-copied'), 1800);
+    }));
+    let searchLoaded = false;
+    document.getElementById('open-search')?.addEventListener('click', async () => {
+      toggleOverlay('search-overlay', true);
+      if (!searchLoaded) {
+        searchLoaded = true;
+        try {
+          const path = '/pagefind/pagefind-ui.js';
+          const mod = await import(/* @vite-ignore */ path);
+          new mod.PagefindUI({ element: '#search', showSubResults: true, showImages: false, bundlePath: '/pagefind/' });
+        } catch { document.getElementById('search')!.innerHTML = '<p class="muted">搜索索引尚未生成。</p>'; }
+      }
+    });
+    const bar = document.querySelector('.reading-progress i');
+    const body = document.querySelector('.article-body');
+    if (bar && body) {
+      const upd = () => {
+        const r = body.getBoundingClientRect();
+        const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight * .6)));
+        (bar as HTMLElement).style.transform = `scaleX(${p})`;
+      };
+      addEventListener('scroll', upd, { passive: true }); upd();
+    }
+    const toc = Array.from(document.querySelectorAll('.toc a'));
+    if (toc.length && 'IntersectionObserver' in window) {
+      const map = new Map(toc.map(a => [decodeURIComponent((a as HTMLAnchorElement).hash.slice(1)), a]));
+      const o = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) { toc.forEach(a => a.classList.remove('active')); map.get(e.target.id)?.classList.add('active'); }
+      }), { rootMargin: '-15% 0px -70% 0px' });
+      map.forEach((_, id) => { const h = document.getElementById(id); if (h) o.observe(h); });
+    }
+  </script>
+</body>
+</html>

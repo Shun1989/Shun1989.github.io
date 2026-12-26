@@ -1,0 +1,15 @@
+---
+import { SITE } from '../data/site';
+---
+<div class="video-grid">
+  {SITE.videos.map(v => (
+    <div class="video-card">
+      <video controls preload="metadata" poster={v.poster} aria-label={v.title}>
+        <source src={v.src} type="video/mp4" />
+        浏览器不支持视频播放。
+      </video>
+      <h3>{v.title}</h3>
+      <p>{v.desc}</p>
+    </div>
+  ))}
+</div>

@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import ReviewBox from './ReviewBox.astro';
+import CrossLinks from './CrossLinks.astro';
+import type { Entry } from '../data/content';
+
+interface Props { entry: Entry; section: string; sectionUrl: string; sectionName: string; }
+const { entry, section, sectionUrl, sectionName } = Astro.props;
+---
+<Base title={entry.title} description={entry.summary} section={section} publishedTime={entry.date}>
+  <section class="page-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="面包屑"><a href="/">首页</a><span>/</span><a href={sectionUrl}>{sectionName}</a><span>/</span><span aria-current="page">{entry.title}</span></nav>
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px">
+        <span class="eyebrow" style="margin:0">{entry.eyebrow}</span>
+        <span class={`badge ${entry.statusTone || 'clay'}`}>{entry.status}</span>
+      </div>
+      <h1>{entry.title}</h1>
+      <p class="lead" style="margin-top:12px">{entry.summary}</p>
+      <p class="practice-line" style="margin-top:16px;max-width:70ch">{entry.practice}</p>
+    </div>
+  </section>
+  <div class="page-body">
+    <div class="wrap" style="max-width:860px">
+      {entry.image && <img class="cover-img" src={entry.image} alt={entry.title} loading="lazy" />}
+      {entry.video && (
+        <div class="video-card" style="margin-bottom:30px">
+          <video controls preload="metadata" poster={entry.poster} aria-label={entry.title + ' 演示视频'}>
+            <source src={entry.video} type="video/mp4" />
+            浏览器不支持视频播放。
+          </video>
+          <p style="margin-top:8px">演示视频为通用场景，与客户产品无关。</p>
+        </div>
+      )}
+      {entry.facts && entry.facts.length > 0 && (
+        <div class="table-wrap" style="margin-bottom:30px">
+          <table><tbody>
+            {entry.facts.map(([k, v]) => <tr><th style="width:160px">{k}</th><td>{v}</td></tr>)}
+          </tbody></table>
+        </div>
+      )}
+      <div class="article-body">
+        {entry.sections.map((s, idx) => (
+          <section>
+            <h2 id={`section-${idx + 1}`}>{s.title}<a class="heading-anchor" href={`#section-${idx + 1}`} aria-label="链接到本节">#</a></h2>
+            {s.paragraphs?.map(p => <p>{p}</p>)}
+            {s.bullets && <ul>{s.bullets.map(b => <li>{b}</li>)}</ul>}
+          </section>
+        ))}
+      </div>
+      {entry.review && <ReviewBox steps={entry.review} checklist={entry.checklist} />}
+      <CrossLinks urls={entry.related} />
+    </div>
+  </div>
+</Base>

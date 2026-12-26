@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { SITE } from '../data/site';
+const faqs = [
+  { q: '你是谁？', a: '郭玉铜（Eric），研发 AI 探路者，常驻上海。把 AI 用进汽车零部件研发一线，把验证过的流程做成可复用的资产。' },
+  { q: '这个站点收录什么？', a: '公众号文章、公开演讲、高校课堂、脱敏落地案例、自研课程、橙皮书、开源项目，以及三座独立站的总入口。涉及具体企业的内容一律脱敏。' },
+  { q: '为什么不写现任公司？', a: '当前任职单位不对外公开。公开材料统一使用「某汽车零部件企业研发 AI 负责人」这类行业身份表述，第三方海报原文仅作证据引用。' },
+  { q: '怎样联系与合作？', a: '企业内训、咨询与商单走商务邮箱 eric8947@agent.qq.com；个人联系走微信号 562642125 或个人邮箱 guoyutong1989@gmail.com。初次沟通请勿发送客户资料、产品几何、账号密码或生产环境密钥。' },
+];
+---
+<Base title="关于我" description="郭玉铜（Eric）｜研发 AI 探路者 · 上海。关于、联系方式与本站公开口径。">
+  <PageHead eyebrow="ABOUT ERIC" title="关于我" lead="把 AI 用进研发一线，把验证过的流程做成资产。" />
+  <div class="page-body">
+    <div class="wrap">
+      <div class="summary-card">
+        <div class="summary-label">ARCHIVE SUMMARY / 档案摘要</div>
+        <div class="summary-grid">
+          <div><b>姓名</b>{SITE.person}</div>
+          <div><b>身份</b>研发 AI 探路者</div>
+          <div><b>城市</b>上海</div>
+          <div><b>原创仓库</b>14 个</div>
+          <div><b>橙皮书</b>8 本</div>
+          <div><b>独立站</b>3 座</div>
+          <div><b>本站点页面</b>47 个</div>
+          <div><b>快照日期</b>{SITE.snapshotDate}</div>
+          <div><b>统计来源</b>GitHub API + 本地盘点</div>
+        </div>
+      </div>
+
+      <div class="contact-grid" style="margin-bottom:48px">
+        <div>
+          <img class="about-portrait" src="/images/eric-portrait.webp" alt="郭玉铜（Eric）本人照片" width="340" height="453" />
+        </div>
+        <div>
+          <h2 style="font-size:1.6rem;margin-bottom:12px">{SITE.person}｜{SITE.identity}</h2>
+          <p>郭玉铜（Eric），研发 AI 探路者，常驻上海。把 AI 用进汽车零部件研发一线，把验证过的流程做成可复用的资产。</p>
+          <p>这里收录文章、演讲、课堂、脱敏案例、课程、橙皮书与三座独立站。写下来的每一条流程都尽量带着输入、输出、检查点和出处，方便对照复核。</p>
+          <p>现任公司与前雇主均不对外公开。公开材料中的行业身份表述与第三方海报原文，见 <a href="/evidence/">证据与来源核验</a>。</p>
+          <div class="btn-row" style="margin-top:20px">
+            <a class="btn btn-primary" href="/works/">看落地案例</a>
+            <a class="btn btn-ghost" href="/articles/">看文章</a>
+          </div>
+        </div>
+      </div>
+
+      <h2 style="margin-bottom:18px">联系方式</h2>
+      <div class="contact-grid" style="margin-bottom:48px">
+        <div class="contact-block">
+          <h3>扫码与微信号</h3>
+          <p>微信号：<button class="copy-btn" type="button" data-copy={SITE.contacts.wechatId}>{SITE.contacts.wechatId}</button></p>
+          <div class="qr-row">
+            <div class="qr-card"><img src="/images/wechat-personal.jpg" alt="个人微信二维码" width="134" height="172" loading="lazy" /><span>个人微信</span></div>
+            <div class="qr-card"><img src="/images/wechat-gzh.jpg" alt="Eric的数字花园公众号二维码" width="134" height="43" loading="lazy" /><span>公众号 · Eric的数字花园</span></div>
+          </div>
+        </div>
+        <div class="contact-block">
+          <h3>邮箱与社交</h3>
+          <p class="small">商务合作（企业内训 / 咨询 / 商单）<br /><a href={`mailto:${SITE.contacts.businessEmail}`}>{SITE.contacts.businessEmail}</a></p>
+          <p class="small">个人联系与友链互换<br /><a href={`mailto:${SITE.contacts.personalEmail}`}>{SITE.contacts.personalEmail}</a></p>
+          <p class="small"><a href={SITE.contacts.github} rel="noopener" target="_blank">GitHub · Shun1989 ↗</a><br /><a href={SITE.contacts.x} rel="noopener" target="_blank">X · @Eric_201505 ↗</a></p>
+          <hr class="rule" />
+          <p class="small muted"><strong>沟通前准备</strong>：公开的业务场景描述、谁会使用这个系统、流程卡在哪里、可脱敏的样本、时间安排与部署限制。初次沟通请勿发送客户资料、客户产品几何、账号密码或生产环境密钥。</p>
+        </div>
+      </div>
+
+      <h2 style="margin-bottom:14px">常见问题</h2>
+      <div style="max-width:780px">
+        {faqs.map(f => (
+          <div class="faq-item"><h3>{f.q}</h3><p>{f.a}</p></div>
+        ))}
+      </div>
+    </div>
+  </div>
+</Base>

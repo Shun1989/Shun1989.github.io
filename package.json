@@ -1,0 +1,19 @@
+{
+  "name": "erics-digital-garden",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/postbuild.mjs",
+    "preview": "astro preview",
+    "check": "node scripts/check-redlines.mjs && node scripts/check-links.mjs"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.11",
+    "astro": "^5.13.0"
+  },
+  "devDependencies": {
+    "pagefind": "^1.3.0"
+  }
+}

@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { getCollection } from 'astro:content';
+const articles = (await getCollection('articles')).map(a => ({ ...a.data, slug: a.id })).sort((a, b) => b.date.localeCompare(a.date));
+const cats = ['全部', ...Array.from(new Set(articles.map(a => a.category)))];
+---
+<Base title="文章" description="郭玉铜（Eric）的 10 篇精选代表作：工程实战、流程资产、团队落地、声学专长与开源创造。">
+  <PageHead eyebrow="ARTICLES" title="文章" lead="10 篇精选代表作。全部来自公开内容，含红线词的旧文已排除，不改写。" />
+  <div class="page-body">
+    <div class="wrap">
+      <div class="filters" role="group" aria-label="按分类筛选">
+        {cats.map((c, i) => <button type="button" data-filter={i === 0 ? 'all' : c} aria-pressed={i === 0 ? 'true' : 'false'}>{c}</button>)}
+      </div>
+      <div class="card-grid">
+        {articles.map(a => (
+          <article class="card" data-topic={a.category}>
+            <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+              <span class="kicker">{a.category}</span>
+              <span class="small muted">{a.date}</span>
+            </div>
+            <a class="card-title" href={`/articles/${a.slug}/`}>{a.title}</a>
+            <p>{a.summary}</p>
+            <div class="card-foot"><span>{a.words.toLocaleString('en-US')} 字 · 约 {a.minutes} 分钟</span><a href={`/articles/${a.slug}/`}>阅读 →</a></div>
+          </article>
+        ))}
+      </div>
+      <p class="small muted" style="margin-top:24px">新文进站采用手动白名单，按需更新。RSS 订阅见 <a href="/rss.xml">feed</a>。</p>
+    </div>
+  </div>
+  <script>
+    const btns = Array.from(document.querySelectorAll('[data-filter]'));
+    const rows = Array.from(document.querySelectorAll('[data-topic]'));
+    const apply = (t: string) => {
+      btns.forEach(b => b.setAttribute('aria-pressed', String((b as HTMLElement).dataset.filter === t)));
+      rows.forEach(r => (r as HTMLElement).hidden = t !== 'all' && (r as HTMLElement).dataset.topic !== t);
+    };
+    btns.forEach(b => b.addEventListener('click', () => {
+      const t = (b as HTMLElement).dataset.filter || 'all';
+      apply(t);
+      history.replaceState(null, '', t === 'all' ? location.pathname : '#' + encodeURIComponent(t));
+    }));
+    const h = decodeURIComponent(location.hash.slice(1));
+    if (h && btns.some(b => (b as HTMLElement).dataset.filter === h)) apply(h);
+  </script>
+</Base>

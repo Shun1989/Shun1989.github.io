@@ -1,0 +1,40 @@
+# Content signals for Eric的数字花园
+# search=yes: 允许搜索索引与结果展示
+# ai-train=no: 禁止用于模型训练或微调
+# use=reference: 允许作为参考资料引用，引用时请注明口径与出处
+
+User-agent: *
+Content-Signal: search=yes,ai-train=no,use=reference
+Allow: /
+
+# Training crawlers
+User-agent: GPTBot
+Disallow: /
+User-agent: ClaudeBot
+Disallow: /
+User-agent: anthropic-ai
+Disallow: /
+User-agent: Claude-Web
+Disallow: /
+User-agent: CCBot
+Disallow: /
+User-agent: Google-Extended
+Disallow: /
+User-agent: Bytespider
+Disallow: /
+User-agent: Amazonbot
+Disallow: /
+User-agent: Applebot-Extended
+Disallow: /
+User-agent: Diffbot
+Disallow: /
+User-agent: cohere-ai
+Disallow: /
+User-agent: MistralAI-Training
+Disallow: /
+User-agent: meta-externalagent
+Disallow: /
+
+# Baiduspider is allowed: keep domestic search discoverability.
+
+Sitemap: https://shun1989.github.io/sitemap.xml

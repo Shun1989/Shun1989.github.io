@@ -1,0 +1,102 @@
+[
+  {
+    "slug": "8d-report-tracking-table",
+    "title": "10 份 8D 报告 10 分钟抽出一张跟踪表",
+    "date": "2026-09-23",
+    "category": "工程实战",
+    "summary": "这是《WorkBuddy 项目实战》系列第 5 篇。前面四篇讲竞品参数抓取、EMC 报告批处理、DVP&R 问题归类、供应商数据横向对比，今天这篇回到质量线：客户投诉攒下来的 10 份 8D 报告，格式还不一样，怎么一次拖进 WorkBud",
+    "words": 5454,
+    "minutes": 16,
+    "imgs": 0
+  },
+  {
+    "slug": "dvpr-issue-classification",
+    "title": "50 条 DVP&R 问题 10 分钟归好类",
+    "date": "2026-09-05",
+    "category": "工程实战",
+    "summary": "这是《WorkBuddy 项目实战》系列第 3 篇。前面两篇讲竞品参数抓取、EMC 报告批处理，今天这篇解决汽车研发里另一个高频脏活：试制或验证阶段攒出来的几十行 DVP&R 问题清单，怎么一次性按系统、严重度、责任部门归好类，直接能拿去开",
+    "words": 4663,
+    "minutes": 14,
+    "imgs": 0
+  },
+  {
+    "slug": "competitor-motor-spec-compare",
+    "title": "3 款竞品电机 15 分钟抓成参数对比表",
+    "date": "2026-09-01",
+    "category": "工程实战",
+    "summary": "这是《WorkBuddy 项目实战》系列第 1 篇。刚刷到不用回翻，前面 30 讲入门和 6 个进阶模块你没看也不影响，今天这篇解决的是汽车研发里一个反复出现的脏活：把几家竞品的电机参数扒下来，拼成一张能直接拿去开评审会的对比表。",
+    "words": 3172,
+    "minutes": 10,
+    "imgs": 0
+  },
+  {
+    "slug": "team-of-five-ai-workstation",
+    "title": "14 天带 5 人团队上线 AI 工位",
+    "date": "2026-08-31",
+    "category": "团队落地",
+    "summary": "这是 WorkBuddy 进阶系列 M6（团队协作与规模化）的收尾篇。前面 5 篇我们讲了把一条 AI 流程共享给同事、设三层权限防泄密、一天铺到全部门、算清团队月账单、把数据锁在域内。今天把这几招收成一份 14 天清单，带你把一个 5 人",
+    "words": 4548,
+    "minutes": 13,
+    "imgs": 0
+  },
+  {
+    "slug": "nvh-spectrum-peak-detection",
+    "title": "NVH 频谱截图 3 分钟让 AI 标出异常峰",
+    "date": "2026-08-21",
+    "category": "声学专长",
+    "summary": "这是 WorkBuddy 进阶系列 M5「多模态与创作」的第 2 篇。第 1 篇你学会了一句话出图、出 PPT。今天往前走一步，把一张图丢给 WorkBuddy，让它替你把图里的信息读出来。刚刷到这篇不用回翻前面。",
+    "words": 2870,
+    "minutes": 9,
+    "imgs": 0
+  },
+  {
+    "slug": "department-knowledge-base",
+    "title": "7 天把部门知识库搬进 WorkBuddy",
+    "date": "2026-08-19",
+    "category": "流程资产",
+    "summary": "这是 WorkBuddy 进阶系列 M4（Skill 与知识库）的收尾篇。前面 5 篇我们分别讲了打包提示词成 Skill、装现成技能、把规范喂进知识库、让 AI 只认你的资料、以及喂之前先分清哪些能喂。今天把这几招串成一条线，用 7 天给",
+    "words": 3951,
+    "minutes": 12,
+    "imgs": 0
+  },
+  {
+    "slug": "test-report-auto-archive",
+    "title": "14 天搭一条检测报告自动归档流水线",
+    "date": "2026-08-06",
+    "category": "流程资产",
+    "summary": "这是《WorkBuddy进阶》M2 自动化与工作流模块的收尾篇。前面 5 篇分别讲了定时任务、连接器、脚本调用、多步骤流水线和失败恢复，今天把 5 个能力串成一条能天天自己跑的检测报告自动归档流水线。前面没看的可以先回翻，不影响本篇照做。",
+    "words": 5239,
+    "minutes": 15,
+    "imgs": 0
+  },
+  {
+    "slug": "book-to-video-open-source",
+    "title": "拆书成视频：90 秒出片，已开源",
+    "date": "2026-07-25",
+    "category": "开源创造",
+    "summary": "适合谁：做过书单号的人、想把书本内容做成短视频的人、对AI自动化流水线感兴趣的人",
+    "words": 4433,
+    "minutes": 13,
+    "imgs": 1
+  },
+  {
+    "slug": "mic-array-noise-source",
+    "title": "麦克风阵列 5 步锁噪声源",
+    "date": "2026-07-23",
+    "category": "声学专长",
+    "summary": "这篇解决什么问题？ 车门/尾门/天窗/A柱漏风或者异响，单麦克风测了三天找不出源头。麦克风阵列能直接画出声场热力图，但阵列数据拿到手怎么分析、怎么把热力图变成整改清单？这篇教你把 WorkBuddy 当声学分析助手用。",
+    "words": 3783,
+    "minutes": 11,
+    "imgs": 0
+  },
+  {
+    "slug": "autosar-module-map",
+    "title": "陌生 AUTOSAR 工程 3 步画出模块地图",
+    "date": "2026-07-21",
+    "category": "工程实战",
+    "summary": "这是 WorkBuddy 进阶 M3（数据处理与分析）的一篇。刚刷到不用回翻，每篇独立成课。",
+    "words": 2556,
+    "minutes": 8,
+    "imgs": 0
+  }
+]

@@ -1,0 +1,9 @@
+---
+import DetailPage from '../../components/DetailPage.astro';
+import { courses } from '../../data/content';
+export function getStaticPaths() {
+  return courses.map(entry => ({ params: { slug: entry.slug }, props: { entry } }));
+}
+const { entry } = Astro.props;
+---
+<DetailPage entry={entry} section="自研课程" sectionUrl="/courses/" sectionName="课程" />

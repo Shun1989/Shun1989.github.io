@@ -1,0 +1,15 @@
+---
+import type { Entry } from '../data/content';
+interface Props { entry: Entry; href: string; }
+const { entry, href } = Astro.props;
+---
+<article class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+    <span class="kicker">{entry.eyebrow}</span>
+    <span class={`badge ${entry.statusTone || 'clay'}`}>{entry.status}</span>
+  </div>
+  <a class="card-title" href={href}>{entry.title}</a>
+  <p>{entry.summary}</p>
+  <p class="practice-line">{entry.practice}</p>
+  <div class="card-foot"><span>{entry.date}</span><a href={href}>查看详情 →</a></div>
+</article>

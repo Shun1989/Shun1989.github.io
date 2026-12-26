@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import EntryCard from '../../components/EntryCard.astro';
+import { talks, entryUrl } from '../../data/content';
+---
+<Base title="演讲" description="公开演讲与课堂记录：第四届研发降本峰会、上海交大课堂与线上研发分享。">
+  <PageHead eyebrow="TALKS" title="演讲" lead="公开演讲与课堂的日期、地点、讲题与现场证据。照片附日期、地点、来源与外链四字段。" />
+  <div class="page-body">
+    <div class="wrap">
+      <div class="card-grid">{talks.map(t => <EntryCard entry={t} href={entryUrl(t)} />)}</div>
+    </div>
+  </div>
+</Base>

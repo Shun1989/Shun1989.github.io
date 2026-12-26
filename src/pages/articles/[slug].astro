@@ -1,0 +1,66 @@
+---
+import Base from '../../layouts/Base.astro';
+import CrossLinks from '../../components/CrossLinks.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('articles');
+  return entries.map(entry => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const toc = headings.filter(h => h.depth === 2 || h.depth === 3);
+
+const relatedByCategory: Record<string, string[]> = {
+  '工程实战': ['/works/ai-modeling-training-desensitized/', '/articles/autosar-module-map/', '/talks/2026-12-26-cost-reduction-summit/'],
+  '流程资产': ['/works/workbuddy-enterprise-coaching-desensitized/', '/courses/workbuddy-advanced-m2-m6/', '/articles/team-of-five-ai-workstation/'],
+  '团队落地': ['/works/workbuddy-enterprise-coaching-desensitized/', '/courses/enterprise-and-campus-training/', '/articles/department-knowledge-base/'],
+  '声学专长': ['/projects/autoacoustics-pro/', '/talks/2026-12-26-cost-reduction-summit/', '/works/summit-live-practice/'],
+  '开源创造': ['/projects/book-video-maker/', '/projects/miora-cardforge-video/', '/articles/book-to-video-open-source/'],
+};
+const related = [...(relatedByCategory[entry.data.category] || []), '/articles/'].filter(u => u !== `/articles/${entry.id}/`);
+---
+<Base title={entry.data.title} description={entry.data.summary} type="article" publishedTime={entry.data.date} section={entry.data.category} article>
+  <link rel="alternate" type="text/markdown" href={`/articles/${entry.id}/index.md`} />
+  <section class="page-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="面包屑"><a href="/">首页</a><span>/</span><a href="/articles/">文章</a><span>/</span><span aria-current="page">{entry.data.title}</span></nav>
+      <span class="eyebrow">{entry.data.category}</span>
+      <h1>{entry.data.title}</h1>
+      <p class="lead" style="margin-top:12px">{entry.data.summary}</p>
+      <div class="article-meta">
+        <span>Eric</span><i class="sep"></i>
+        <time datetime={entry.data.date}>{entry.data.date}</time><i class="sep"></i>
+        <span>约 {entry.data.minutes} 分钟阅读</span><i class="sep"></i>
+        <span>{entry.data.words.toLocaleString('en-US')} 字</span><i class="sep"></i>
+        <a href={`/articles/${entry.id}/index.md`}>Markdown</a><i class="sep"></i>
+        <button class="copy-btn" type="button" data-copy="url">复制本文链接</button>
+      </div>
+    </div>
+  </section>
+  <div class="page-body">
+    <div class="wrap article-layout">
+      {toc.length > 0 && (
+        <aside class="toc" aria-label="目录">
+          <b>CONTENTS</b>
+          {toc.map(h => <a href={`#${h.slug}`}>{h.text}</a>)}
+        </aside>
+      )}
+      <div>
+        <div class="article-body"><Content /></div>
+        <CrossLinks urls={related} heading="这些方法用在了哪里" />
+      </div>
+    </div>
+  </div>
+  <script>
+    document.querySelectorAll('.article-body h2, .article-body h3').forEach(h => {
+      if (!h.id || h.querySelector('.heading-anchor')) return;
+      const a = document.createElement('a');
+      a.className = 'heading-anchor';
+      a.href = '#' + h.id;
+      a.textContent = '#';
+      a.setAttribute('aria-label', '链接到本节');
+      h.appendChild(a);
+    });
+  </script>
+</Base>

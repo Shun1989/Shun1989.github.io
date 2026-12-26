@@ -1,0 +1,14 @@
+---
+import { urlTitles } from '../data/content';
+interface Props { urls: string[]; heading?: string; }
+const { urls, heading = '相关创造' } = Astro.props;
+const items = urls.map(u => ({ url: u, title: urlTitles.get(u) || u })).filter(x => urlTitles.has(x.url));
+---
+{items.length > 0 && (
+  <section class="cross-box" aria-label={heading}>
+    <h2>{heading}</h2>
+    <ul class="cross-list">
+      {items.map(i => <li><a href={i.url}>{i.title}</a></li>)}
+    </ul>
+  </section>
+)}
