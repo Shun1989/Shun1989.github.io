@@ -1,12 +1,16 @@
 ---
-interface Props { steps: string[]; checklist?: string; }
-const { steps, checklist } = Astro.props;
+import { asset } from '../lib/url';
+import type { Lang } from '../lib/url';
+import { t } from '../data/i18n';
+interface Props { steps: string[]; checklist?: string; lang?: Lang; }
+const { steps, checklist, lang = 'zh' } = Astro.props;
+const u = t(lang);
 ---
-<section class="review-box" aria-label="怎样复核">
-  <span class="eyebrow">REVIEW</span>
-  <h2>怎样复核</h2>
+<section class="review-box" aria-label={u.reviewTitle}>
+  <span class="eyebrow">{u.reviewEyebrow}</span>
+  <h2>{u.reviewTitle}</h2>
   <ol>
     {steps.map(s => <li>{s}</li>)}
   </ol>
-  {checklist && <a class="checklist-link" href={checklist} download>下载脱敏验收清单（TXT） →</a>}
+  {checklist && <a class="checklist-link" href={asset(checklist)} download>{u.downloadChecklist} →</a>}
 </section>

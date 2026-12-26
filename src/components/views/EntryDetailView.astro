@@ -1,0 +1,73 @@
+---
+import Base from '../../layouts/Base.astro';
+import ReviewBox from '../ReviewBox.astro';
+import CrossLinks from '../CrossLinks.astro';
+import type { Entry } from '../../data/content';
+import { pickEntry } from '../../data/content';
+import { SITE } from '../../data/site';
+import { t } from '../../data/i18n';
+import { L, asset } from '../../lib/url';
+import type { Lang } from '../../lib/url';
+
+interface Props { entry: Entry; sectionName: string; sectionUrl: string; lang?: Lang; }
+const { entry, sectionName, sectionUrl, lang = 'zh' } = Astro.props;
+const e = pickEntry(entry, lang);
+const u = t(lang);
+const isEn = lang === 'en';
+---
+<Base title={e.title} description={e.summary} section={sectionName} publishedTime={entry.date} lang={lang}>
+  <section class="page-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label={isEn ? 'Breadcrumb' : '面包屑'}>
+        <a href={L('/', lang)}>{u.homeCrumb}</a><span aria-hidden="true">/</span><a href={L(sectionUrl, lang)}>{sectionName}</a><span aria-hidden="true">/</span><span aria-current="page">{e.title}</span>
+      </nav>
+      <div style="display:flex;align-items:center;gap:var(--space-4);flex-wrap:wrap;margin-bottom:var(--space-4)">
+        <span class="eyebrow" style="margin:0">{e.eyebrow}</span>
+        <span class={`badge ${entry.statusTone || 'clay'}`}>{e.status}</span>
+      </div>
+      <h1>{e.title}</h1>
+      <p class="lead" style="margin-top:var(--space-4)">{e.summary}</p>
+      <p class="practice-line" style="margin-top:var(--space-5);max-width:var(--measure)">{e.practice}</p>
+      {entry.repo && (
+        <div class="btn-row" style="margin-top:var(--space-6)">
+          <a class="btn btn-primary" href={entry.repo} rel="noopener" target="_blank">{u.repo} ↗</a>
+          <a class="btn btn-ghost" href={SITE.contacts.github} rel="noopener" target="_blank">{u.allRepos} ↗</a>
+        </div>
+      )}
+    </div>
+  </section>
+  <div class="page-body">
+    <div class="wrap" style="max-width:var(--size-detail)">
+      {entry.image && (
+        <img class={entry.imageFull ? 'detail-img' : 'cover-img'} src={asset(entry.image)} alt={isEn ? e.title : (entry.imageFull ? 'AI业务场景提效挑战赛冠军颁奖现场（脱敏）' : e.title)} width={entry.imageFull ? 1600 : undefined} height={entry.imageFull ? 977 : undefined} loading="lazy" />
+      )}
+      {entry.video && (
+        <div class="video-card" style="margin-bottom:var(--space-7)">
+          <video controls preload="metadata" poster={entry.poster ? asset(entry.poster) : undefined} aria-label={e.title}>
+            <source src={asset(entry.video)} type="video/mp4" />
+            {isEn ? 'Your browser does not support video playback.' : '浏览器不支持视频播放。'}
+          </video>
+          <p style="margin-top:var(--space-3)">{isEn ? 'This demo uses generic geometry and is unrelated to any client product.' : '演示视频为通用场景，与客户产品无关。'}</p>
+        </div>
+      )}
+      {e.facts && e.facts.length > 0 && (
+        <div class="table-wrap" style="margin-bottom:var(--space-7)">
+          <table><tbody>
+            {e.facts.map(([k, v]: [string, string]) => <tr><th style="width:var(--size-fact-label)">{k}</th><td>{v}</td></tr>)}
+          </tbody></table>
+        </div>
+      )}
+      <div class="article-body">
+        {e.sections.map((s, idx) => (
+          <section>
+            <h2 id={`section-${idx + 1}`}>{s.title}<a class="heading-anchor" href={`#section-${idx + 1}`} aria-label={u.linkToSection}>#</a></h2>
+            {s.paragraphs?.map(p => <p>{p}</p>)}
+            {s.bullets && <ul>{s.bullets.map(b => <li>{b}</li>)}</ul>}
+          </section>
+        ))}
+      </div>
+      {e.review && <ReviewBox steps={e.review} checklist={entry.checklist} lang={lang} />}
+      <CrossLinks urls={entry.related} lang={lang} />
+    </div>
+  </div>
+</Base>

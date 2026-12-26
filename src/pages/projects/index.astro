@@ -1,26 +1,4 @@
 ---
-import Base from '../../layouts/Base.astro';
-import PageHead from '../../components/PageHead.astro';
-import EntryCard from '../../components/EntryCard.astro';
-import { projects, entryUrl } from '../../data/content';
-import { SITE } from '../../data/site';
+import EntriesView from '../../components/views/EntriesView.astro';
 ---
-<Base title="项目" description="8 个原创开源项目与三座独立站：WorkBuddy 实战指南、九重登仙路、AutoAcoustics-Pro 等。">
-  <PageHead eyebrow="PROJECTS" title="项目" lead="从 14 个原创 GitHub 仓库中精选 8 个代表项目，另附三座独立站入口。" />
-  <div class="page-body">
-    <div class="wrap">
-      <div class="card-grid">{projects.map(p => <EntryCard entry={p} href={entryUrl(p)} />)}</div>
-      <h2 style="margin:var(--space-9) 0 var(--space-5)">三座独立站</h2>
-      <div class="card-grid-3">
-        {SITE.links.map(l => (
-          <div class="card">
-            <span class="kicker">独立站</span>
-            <a class="card-title" href={l.url} rel="noopener" target="_blank">{l.name} ↗</a>
-            <p>{l.desc}</p>
-            <div class="card-foot"><span>{l.url.replace('https://', '')}</span><span>外部链接</span></div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </div>
-</Base>
+<EntriesView lang="zh" kind="projects" />

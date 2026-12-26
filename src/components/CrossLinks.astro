@@ -1,14 +1,19 @@
 ---
-import { urlTitles } from '../data/content';
-interface Props { urls: string[]; heading?: string; }
-const { urls, heading = '相关创造' } = Astro.props;
-const items = urls.map(u => ({ url: u, title: urlTitles.get(u) || u })).filter(x => urlTitles.has(x.url));
+import { titleForUrl } from '../data/content';
+import { L } from '../lib/url';
+import type { Lang } from '../lib/url';
+import { t } from '../data/i18n';
+interface Props { urls: string[]; heading?: string; lang?: Lang; }
+const { urls, heading, lang = 'zh' } = Astro.props;
+const u = t(lang);
+const h = heading || u.relatedTitle;
+const items = urls.map(url => ({ url, title: titleForUrl(url, lang) })).filter(x => x.title !== x.url);
 ---
 {items.length > 0 && (
-  <section class="cross-box" aria-label={heading}>
-    <h2>{heading}</h2>
+  <section class="cross-box" aria-label={h}>
+    <h2>{h}</h2>
     <ul class="cross-list">
-      {items.map(i => <li><a href={i.url}>{i.title}</a></li>)}
+      {items.map(i => <li><a href={L(i.url, lang)}>{i.title}</a></li>)}
     </ul>
   </section>
 )}

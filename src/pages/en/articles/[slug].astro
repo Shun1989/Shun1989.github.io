@@ -1,0 +1,10 @@
+---
+import ArticleView from '../../../components/views/ArticleView.astro';
+import { getCollection } from 'astro:content';
+export async function getStaticPaths() {
+  const entries = await getCollection('articlesEn');
+  return entries.map(entry => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+---
+<ArticleView entry={entry} lang="en" />

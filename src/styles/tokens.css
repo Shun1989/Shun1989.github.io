@@ -1,9 +1,9 @@
-/* DESIGN TOKENS — 唯一权威来源，参见 DESIGN.md
-   主体系：IBM Carbon 2x Grid + Expressive Type Set
-   补充：Atlassian 布局原则 / Apple HIG 层级与自适应 / Fluent 2 阴影与触控下限 */
+/* DESIGN TOKENS v2.0 — 唯一权威来源，参见 DESIGN.md
+   视觉语言：深色工程舱 / 测量仪器风（克制赛博），而非霓虹或紫蓝渐变
+   几何：IBM Carbon 2x Grid（8px mini unit）+ Carbon Expressive 字阶裁切 */
 
 :root {
-  /* 1. Carbon spacing scale ($spacing-01 .. $spacing-13) */
+  /* 1. Spacing (Carbon spacing scale) */
   --space-1: 2px;
   --space-2: 4px;
   --space-3: 8px;
@@ -28,30 +28,49 @@
   --size-control: 40px;
   --size-touch: 48px;
   --size-control-lg: 48px;
-  --size-header: 64px;
-  --size-brand-mark: 32px;
-  --size-toc: 192px;
+  --size-header: 72px;
+  --size-brand-mark: 36px;
+  --size-toc: 208px;
   --size-qr-card: 152px;
-  --size-hero-qr: 144px;
+  --size-hero-qr: 96px;
   --size-reg-mark: 16px;
   --size-signal: 8px;
   --size-figure-max: 560px;
-  --size-detail: 864px;
-  --size-faq: 784px;
-  --size-fact-label: 160px;
-  --size-portrait: 340px;
-  --size-overlay: 624px;
+  --size-detail: 888px;
+  --size-faq: 800px;
+  --size-fact-label: 168px;
+  --size-portrait: 360px;
+  --size-overlay: 640px;
   --size-overlay-height: 88vh;
   --size-offscreen: 9999px;
+  --size-avatar: 88px;
+  --size-avatar-sm: 48px;
+  --size-node-dot: 12px;
+  --size-badge-h: 24px;
   --measure: 68ch;
-  --measure-hero: 42ch;
-  --blur-backdrop: 8px;
-  --transition-fast: .15s;
-  --transition-base: .25s;
-  --duration-signal: 6s;
+  --measure-hero: 38ch;
+  --measure-wide: 56ch;
+  --blur-backdrop: 14px;
 
-  /* 3. Typography (Carbon expressive scale subset, px -> rem) */
-  --text-display: 3rem;
+  /* 3. Motion (transform / opacity only; globally disabled under reduced-motion) */
+  --transition-fast: .18s;
+  --transition-base: .3s;
+  --transition-slow: .45s;
+  --duration-signal: 6s;
+  --duration-scan: 12s;
+  --duration-orbit: 90s;
+  --duration-pulse: 3.2s;
+  --duration-marquee: 44s;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --lift-card: -4px;
+  --lift-btn: -2px;
+  --reveal-shift: 24px;
+  --mx: 50%;
+  --my: 0%;
+
+  /* 4. Typography (Carbon scale subset, rem) */
+  --text-display: 3.75rem;
+  --text-display-alt: 3rem;
   --text-h1: 2.25rem;
   --text-h2: 1.75rem;
   --text-h3: 1.25rem;
@@ -61,45 +80,71 @@
   --text-body: 1rem;
   --text-body-sm: 0.875rem;
   --text-caption: 0.75rem;
-  --leading-tight: 1.2;
-  --leading-snug: 1.35;
-  --leading-body: 1.75;
-  --leading-relaxed: 1.9;
+  --leading-tight: 1.12;
+  --leading-snug: 1.3;
+  --leading-body: 1.7;
+  --leading-relaxed: 1.85;
 
-  --font-display: 'LXGW WenKai ZJ', 'Kaiti SC', 'STKaiti', 'KaiTi', 'Songti SC', serif;
-  --font-body: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
-  --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', Consolas, monospace;
+  --font-display: 'Inter', 'SF Pro Display', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', 'Cascadia Mono', Consolas, monospace;
 
-  /* 4. Color (brand locked) */
-  --paper: #f5f4ed;
-  --paper-2: #ebe8dc;
-  --card: #fffdf8;
-  --ink: #1b365d;
-  --ink-soft: #26303c;
-  --clay: #b85235;
-  --clay-soft: #f3e4dd;
-  --ink-tint: #e4eaf2;
-  --green-tint: #e4efe7;
-  --green-ink: #2e6b46;
-  --border: #d8d4c5;
-  --muted: #6b6b63;
-  --on-ink: #fffdf8;
-  --on-ink-muted: #b9c2d0;
-  --on-ink-hover: #f0b49f;
-  --header-bg: rgba(245, 244, 237, 0.94);
-  --overlay-bg: rgba(27, 54, 93, 0.45);
-  --grid-line: rgba(27, 54, 93, 0.055);
+  /* 5. Surface & text palette (dark instrument panel) */
+  --bg-0: #070c14;
+  --bg-1: #0b1320;
+  --bg-2: #101b2c;
+  --bg-3: #152338;
+  --bg-elev: #0d1624;
+  --text-1: #edf3fa;
+  --text-2: #b4c4d8;
+  --text-3: #8b9fb7;
+  --text-dim: #6f8199;
+  --on-accent: #081320;
+  --accent: #e8734a;
+  --accent-hover: #f28a64;
+  --accent-dim: rgba(232, 115, 74, .14);
+  --cyan: #62c8cf;
+  --cyan-dim: rgba(98, 200, 207, .13);
+  --cyan-line: rgba(98, 200, 207, .34);
+  --line: rgba(146, 186, 228, .14);
+  --line-strong: rgba(146, 186, 228, .28);
+  --grid-minor: rgba(120, 165, 215, .045);
+  --grid-major: rgba(120, 165, 215, .1);
+  --green-bg: rgba(104, 205, 150, .14);
+  --green-fg: #78d6a3;
+  --header-bg: rgba(7, 12, 20, .82);
+  --overlay-bg: rgba(4, 8, 15, .78);
 
-  /* 5. Radius (half mini unit increments only) */
+  /* Legacy aliases (kept mapped so nothing references an undefined token) */
+  --paper: #070c14;
+  --paper-2: #0b1320;
+  --card: #101b2c;
+  --ink: #edf3fa;
+  --ink-soft: #b4c4d8;
+  --clay: #e8734a;
+  --clay-soft: #231816;
+  --ink-tint: #122735;
+  --green-tint: #122b20;
+  --green-ink: #78d6a3;
+  --border: rgba(146, 186, 228, .14);
+  --muted: #8b9fb7;
+  --on-ink: #081320;
+  --on-ink-muted: #8b9fb7;
+  --on-ink-hover: #f28a64;
+  --grid-line: rgba(120, 165, 215, .06);
+
+  /* 6. Radius (restrained: 2-4px; 8px only for large media frames) */
   --radius-0: 0;
   --radius-xs: 2px;
   --radius-sm: 4px;
+  --radius-md: 8px;
 
-  /* 6. Elevation (Carbon flat + Fluent shadow ramp) */
+  /* 7. Elevation (ambient depth + hairline, not colored glow spam) */
   --elevation-0: none;
-  --elevation-1: 8px 8px 0 var(--paper-2);
-  --elevation-2: 0 4px 16px rgba(27, 54, 93, 0.12);
-  --elevation-3: 0 16px 48px rgba(27, 54, 93, 0.22);
+  --elevation-1: 0 16px 40px rgba(0, 0, 0, .32);
+  --elevation-2: 0 24px 64px rgba(0, 0, 0, .42);
+  --elevation-3: 0 32px 96px rgba(0, 0, 0, .62);
+  --shadow-accent: 0 0 0 1px rgba(232, 115, 74, .38), 0 12px 32px rgba(232, 115, 74, .12);
 }
 
 @media (min-width: 1056px) {

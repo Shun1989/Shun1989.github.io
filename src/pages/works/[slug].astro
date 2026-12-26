@@ -1,9 +1,9 @@
 ---
-import DetailPage from '../../components/DetailPage.astro';
+import EntryDetailView from '../../components/views/EntryDetailView.astro';
 import { works } from '../../data/content';
 export function getStaticPaths() {
   return works.map(entry => ({ params: { slug: entry.slug }, props: { entry } }));
 }
 const { entry } = Astro.props;
 ---
-<DetailPage entry={entry} section="落地案例" sectionUrl="/works/" sectionName="落地案例" />
+<EntryDetailView entry={entry} sectionName="落地案例" sectionUrl="/works/" lang="zh" />

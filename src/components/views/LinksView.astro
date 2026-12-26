@@ -1,0 +1,136 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../PageHead.astro';
+import { SITE } from '../../data/site';
+import { books, projects, entryUrl } from '../../data/content';
+import { SECTION_TEXT, LINKS_TEXT } from '../../data/pages-text';
+import { t } from '../../data/i18n';
+import { L, asset } from '../../lib/url';
+import type { Lang } from '../../lib/url';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const S: any = (SECTION_TEXT as any)[lang].links;
+const LT: any = (LINKS_TEXT as any)[lang];
+const u = t(lang);
+const isEn = lang === 'en';
+const free = SITE.freeResources[0];
+const freeTitle = isEn ? free.titleEn : free.title;
+const freeHost = isEn ? free.hostEn : free.host;
+---
+<Base title={S.title} description={lang === 'zh' ? '免费实战资料、GitHub 仓库直达、8 本橙皮书与项目源码、脱敏清单和演示视频。' : 'Free AI practice pack, direct GitHub links, Orange Books, desensitization checklists and demo videos.'} lang={lang}>
+  <PageHead eyebrow={S.eyebrow} title={S.title} lead={S.lead} lang={lang} />
+  <div class="page-body">
+    <div class="wrap">
+      <section class="free-resource" id="free" aria-label={freeTitle}>
+        <div class="free-head">
+          <span class="eyebrow">{LT.freeEyebrow}</span>
+          <span class="free-host-tag">{LT.freeTag}</span>
+        </div>
+        <div class="free-item">
+          <div class="free-copy">
+            <span class="free-label">{free.label}</span>
+            <h2>{freeTitle}</h2>
+            <p>{isEn ? free.descEn : free.desc}</p>
+            <p class="small muted">{LT.hostNote(freeHost)}</p>
+          </div>
+          <div class="free-claim">
+            <div class="free-code">
+              <span>{LT.codeLabel}</span>
+              <button class="copy-btn" type="button" data-copy={free.code} aria-label={`${u.copyCode} ${free.code}`}>{free.code}</button>
+            </div>
+            <a class="btn btn-primary" href={free.url} rel="noopener noreferrer" target="_blank">{LT.goGet}</a>
+            <span class="free-note">{LT.claimNote(freeHost)}</span>
+          </div>
+        </div>
+      </section>
+
+      <h2 style="margin-bottom:var(--space-5)">{LT.sitesH}</h2>
+      <div class="card-grid-3">
+        {SITE.links.map(l => (
+          <div class="card">
+            <span class="kicker">{LT.sitesKicker}</span>
+            <a class="card-title" href={l.url} rel="noopener" target="_blank">{isEn ? l.nameEn : l.name} ↗</a>
+            <p>{isEn ? l.descEn : l.desc}</p>
+            <div class="card-foot"><span>{l.url.replace('https://', '')}</span><a href={l.url} rel="noopener" target="_blank">{LT.visit}</a></div>
+          </div>
+        ))}
+      </div>
+
+      <h2 style="margin:var(--space-9) 0 var(--space-5)">{LT.repoH}</h2>
+      <p class="small muted" style="margin-bottom:var(--space-5)">{LT.repoNoteA}<a href={SITE.contacts.github} rel="noopener" target="_blank" style="color:var(--cyan)">github.com/Shun1989 ↗</a>{LT.repoNoteB}</p>
+
+      <h3 style="margin-bottom:var(--space-4)">{LT.booksH}</h3>
+      <div class="table-wrap" style="margin-bottom:var(--space-7)">
+        <table>
+          <thead><tr>{LT.bookTh.map((h: string) => <th>{h}</th>)}</tr></thead>
+          <tbody>
+            {books.map(b => (
+              <tr>
+                <td>{isEn ? b.en?.title || b.title : b.title}</td>
+                <td>{isEn ? (b.group === '主线' ? 'Core' : 'Exploration') : b.group}</td>
+                <td><a href={L(entryUrl(b), lang)}>{LT.view}</a></td>
+                <td><a href={b.repo} rel="noopener" target="_blank">{b.repo!.replace('https://github.com/Shun1989/', '')} ↗</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin-bottom:var(--space-4)">{LT.projH}</h3>
+      <div class="table-wrap" style="margin-bottom:var(--space-7)">
+        <table>
+          <thead><tr>{LT.projTh.map((h: string) => <th>{h}</th>)}</tr></thead>
+          <tbody>
+            {projects.map(p => (
+              <tr>
+                <td>{isEn ? p.en?.title || p.title : p.title}</td>
+                <td>{isEn ? (p.en?.eyebrow.replace('Open source · ', '') || '') : p.eyebrow.replace('开源项目 · ', '')}</td>
+                <td><a href={L(entryUrl(p), lang)}>{LT.view}</a></td>
+                <td><a href={p.repo} rel="noopener" target="_blank">{p.repo!.replace('https://github.com/Shun1989/', '')} ↗</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2 style="margin:var(--space-9) 0 var(--space-5)">{LT.otherH}</h2>
+      <div class="card-grid">
+        {LT.checklists.map((c: string[]) => (
+          <div class="card">
+            <span class="kicker">{c[3]}</span>
+            <a class="card-title" href={asset(c[0])}>{c[1]}</a>
+            <p>{c[2]}</p>
+            <div class="card-foot"><span>{LT.txtLabel}</span><a href={asset(c[0])} download>{LT.download}</a></div>
+          </div>
+        ))}
+        {SITE.videos.map(v => (
+          <div class="card">
+            <span class="kicker">{LT.videoKicker}</span>
+            <a class="card-title" href={asset(v.src)}>{isEn ? v.titleEn : v.title}</a>
+            <p>{isEn ? v.descEn : v.desc}</p>
+            <div class="card-foot"><span>MP4</span><a href={asset(v.src)}>{LT.play}</a></div>
+          </div>
+        ))}
+        <div class="card">
+          <span class="kicker">{LT.machineKicker}</span>
+          <a class="card-title" href={asset('/llms.txt')}>llms.txt</a>
+          <p>{LT.machineDesc}</p>
+          <div class="card-foot"><span><a href={asset('/rss.xml')}>RSS</a></span><a href={asset('/sitemap.xml')}>sitemap.xml ↗</a></div>
+        </div>
+        <div class="card">
+          <span class="kicker">{LT.liveKicker}</span>
+          <a class="card-title" href={SITE.evidenceUrl} rel="noopener" target="_blank">{LT.liveTitle}</a>
+          <p>{LT.liveDesc}</p>
+          <div class="card-foot"><span>2026-12-26</span><a href={L('/evidence/', lang)}>{LT.verifyLink}</a></div>
+        </div>
+      </div>
+
+      <div class="review-box" style="margin-top:var(--space-7)">
+        <span class="eyebrow">{LT.exchangeKicker}</span>
+        <h2>{LT.exchangeTitle}</h2>
+        <p>{LT.exchangeBody}<a href={`mailto:${SITE.contacts.personalEmail}`}>{SITE.contacts.personalEmail}</a>{LT.exchangeTail}</p>
+      </div>
+    </div>
+  </div>
+</Base>

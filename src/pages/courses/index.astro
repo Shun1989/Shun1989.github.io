@@ -1,12 +1,4 @@
 ---
-import Base from '../../layouts/Base.astro';
-import PageHead from '../../components/PageHead.astro';
-import EntryCard from '../../components/EntryCard.astro';
-import { courses, entryUrl } from '../../data/content';
+import EntriesView from '../../components/views/EntriesView.astro';
 ---
-<Base title="课程" description="自研课程与对外课堂：WorkBuddy 实用入门、进阶 M2–M6 体系、企业内训与高校课堂。">
-  <PageHead eyebrow="COURSES" title="课程" lead="自己开发的课程与对外课堂，按真实任务组织，附可复用的操作清单。" />
-  <div class="page-body">
-    <div class="wrap"><div class="card-grid">{courses.map(c => <EntryCard entry={c} href={entryUrl(c)} />)}</div></div>
-  </div>
-</Base>
+<EntriesView lang="zh" kind="courses" />

@@ -1,21 +1,28 @@
 ---
+import { asset, L } from '../lib/url';
+import type { Lang } from '../lib/url';
 import type { Entry } from '../data/content';
-interface Props { entry: Entry; href: string; }
-const { entry, href } = Astro.props;
+import { pickEntry } from '../data/content';
+import { t } from '../data/i18n';
+interface Props { entry: Entry; href: string; lang?: Lang; thumb?: boolean; reveal?: boolean; }
+const { entry, href, lang = 'zh', thumb = false, reveal = false } = Astro.props;
+const e = pickEntry(entry, lang);
+const u = t(lang);
 ---
-<article class="card">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-4);flex-wrap:wrap">
-    <span class="kicker">{entry.eyebrow}</span>
-    <span class={`badge ${entry.statusTone || 'clay'}`}>{entry.status}</span>
+<article class:list={['card', { reveal }]}>
+  {thumb && entry.image && <img class="card-thumb" src={asset(entry.image)} alt={e.title} loading="lazy" />}
+  <div class="card-top">
+    <span class="kicker">{e.eyebrow}</span>
+    <span class={`badge ${entry.statusTone || 'clay'}`}>{e.status}</span>
   </div>
-  <a class="card-title" href={href}>{entry.title}</a>
-  <p>{entry.summary}</p>
-  <p class="practice-line">{entry.practice}</p>
+  <a class="card-title" href={href.startsWith('http') ? href : L(href, lang)}>{e.title}</a>
+  <p>{e.summary}</p>
+  <p class="practice-line">{e.practice}</p>
   <div class="card-foot">
     <span>{entry.date}</span>
     <span style="display:flex;gap:var(--space-4);flex-wrap:wrap">
-      {entry.repo && <a href={entry.repo} rel="noopener" target="_blank">GitHub ↗</a>}
-      <a href={href}>查看详情 →</a>
+      {entry.repo && <a href={entry.repo} rel="noopener" target="_blank">{u.repo} ↗</a>}
+      <a href={href.startsWith('http') ? href : L(href, lang)}>{u.viewDetails} →</a>
     </span>
   </div>
 </article>

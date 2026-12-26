@@ -1,0 +1,61 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../PageHead.astro';
+import { SECTION_TEXT } from '../../data/pages-text';
+import { t, catLabel } from '../../data/i18n';
+import { L, asset } from '../../lib/url';
+import type { Lang } from '../../lib/url';
+import { getCollection } from 'astro:content';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const S: any = (SECTION_TEXT as any)[lang].articles;
+const u = t(lang);
+const isEn = lang === 'en';
+const raw = await getCollection(isEn ? 'articlesEn' : 'articles');
+const articles = raw.map(a => ({ ...a.data, slug: a.id })).sort((a, b) => b.date.localeCompare(a.date));
+const cats = Array.from(new Set(articles.map(a => a.category)));
+---
+<Base title={S.title} description={S.lead} lang={lang}>
+  <PageHead eyebrow={S.eyebrow} title={S.title} lead={S.lead} lang={lang} />
+  <div class="page-body">
+    <div class="wrap">
+      <div class="filters" role="group" aria-label={u.filterAria}>
+        <button type="button" data-filter="all" aria-pressed="true">{catLabel('全部', lang)}</button>
+        {cats.map(c => <button type="button" data-filter={c} aria-pressed="false">{catLabel(c, lang)}</button>)}
+      </div>
+      <div class="card-grid">
+        {articles.map(a => (
+          <article class="card" data-topic={a.category}>
+            <div class="card-top">
+              <span class="kicker">{catLabel(a.category, lang)}</span>
+              <span class="small muted">{a.date}</span>
+            </div>
+            <a class="card-title" href={L(`/articles/${a.slug}/`, lang)}>{a.title}</a>
+            <p>{a.summary}</p>
+            <div class="card-foot">
+              <span>{isEn ? `${a.minutes} ${u.minutesRead}` : `${a.words.toLocaleString('en-US')} ${u.wordsUnit} · 约 ${a.minutes} 分钟`}</span>
+              <a href={L(`/articles/${a.slug}/`, lang)}>{u.readMore} →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+      <p class="small muted" style="margin-top:var(--space-6)">{u.rssNoteA} <a href={asset('/rss.xml')} style="color:var(--cyan)">RSS feed</a></p>
+    </div>
+  </div>
+  <script>
+    const btns = Array.from(document.querySelectorAll('[data-filter]'));
+    const rows = Array.from(document.querySelectorAll('[data-topic]'));
+    const apply = (t: string) => {
+      btns.forEach(b => b.setAttribute('aria-pressed', String((b as HTMLElement).dataset.filter === t)));
+      rows.forEach(r => ((r as HTMLElement).hidden = t !== 'all' && (r as HTMLElement).dataset.topic !== t));
+    };
+    btns.forEach(b => b.addEventListener('click', () => {
+      const t = (b as HTMLElement).dataset.filter || 'all';
+      apply(t);
+      history.replaceState(null, '', t === 'all' ? location.pathname : '#' + encodeURIComponent(t));
+    }));
+    const h = decodeURIComponent(location.hash.slice(1));
+    if (h && btns.some(b => (b as HTMLElement).dataset.filter === h)) apply(h);
+  </script>
+</Base>

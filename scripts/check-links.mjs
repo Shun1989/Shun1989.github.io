@@ -3,6 +3,14 @@ import path from 'node:path';
 
 const root = process.cwd();
 const dist = path.join(root, 'dist');
+const rawBase = process.env.BASE_PATH || '/';
+const basePrefix = rawBase === '/' ? '' : rawBase.replace(/\/+$/, '');
+const origin = (process.env.SITE_ORIGIN || 'https://shun1989.github.io').replace(/\/+$/, '');
+
+function stripBase(p) {
+  if (basePrefix && p.startsWith(basePrefix)) return p.slice(basePrefix.length) || '/';
+  return p;
+}
 
 function walk(dir, out = []) {
   for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -28,23 +36,23 @@ let broken = 0;
 for (const p of pages) {
   const html = fs.readFileSync(p, 'utf8');
   const refs = [...html.matchAll(/(?:href|src)="(\/[^"#?]*)"/g)].map(m => m[1]);
-  for (const ref of new Set(refs)) {
+  for (const raw of new Set(refs)) {
+    const ref = stripBase(raw);
     if (ref.startsWith('/pagefind/')) continue;
     const candidates = [ref, ref + 'index.html', ref + '/index.html', ref.replace(/\/$/, '') + '/index.html'];
     if (!candidates.some(c => files.has(c) || htmlSet.has(c))) {
-      console.error(`BROKEN LINK in ${path.relative(dist, p)}: ${ref}`);
+      console.error(`BROKEN LINK in ${path.relative(dist, p)}: ${raw}`);
       broken++;
     }
   }
 }
 
 const sitemap = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8');
-const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].replace('https://shun1989.github.io', ''));
-// 2026-12-27 快照基线是 47 页。快照之后新增的案例页计入 sitemap，但快照数字按统计日期记录不回改。
+const sitemapPaths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => stripBase(m[1].replace(origin, '')));
 const EXPECTED_MIN_URLS = 47;
-if (urls.length < EXPECTED_MIN_URLS) { console.error(`Expected at least ${EXPECTED_MIN_URLS} sitemap URLs, got ${urls.length}`); broken++; }
-for (const u of urls) {
+if (sitemapPaths.length < EXPECTED_MIN_URLS) { console.error(`Expected at least ${EXPECTED_MIN_URLS} sitemap URLs, got ${sitemapPaths.length}`); broken++; }
+for (const u of sitemapPaths) {
   if (!htmlSet.has(u + 'index.html')) { console.error(`SITEMAP URL NOT BUILT: ${u}`); broken++; }
 }
 if (broken > 0) { console.error(`CI failed: ${broken} link issues`); process.exit(1); }
-console.log(`link check passed: ${pages.length} HTML pages, ${urls.length} sitemap URLs, zero broken internal links`);
+console.log(`link check passed: ${pages.length} HTML pages, ${sitemapPaths.length} sitemap URLs (zh+en), zero broken internal links`);

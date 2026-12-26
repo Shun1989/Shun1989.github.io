@@ -1,19 +1,4 @@
 ---
-import Base from '../../layouts/Base.astro';
-import PageHead from '../../components/PageHead.astro';
-import EntryCard from '../../components/EntryCard.astro';
-import { books, entryUrl } from '../../data/content';
-const main = books.filter(b => b.group === '主线');
-const other = books.filter(b => b.group === '其他探索');
+import EntriesView from '../../components/views/EntriesView.astro';
 ---
-<Base title="橙皮书" description="8 本开源橙皮书：Claude Code、Codex、Harness Engineering、Loop Engineering 等主线与其他探索。">
-  <PageHead eyebrow="ORANGE BOOKS" title="橙皮书" lead="8 本开源橙皮书，分主线与其他探索两组，逐本列出内容范围与可复用判断。" />
-  <div class="page-body">
-    <div class="wrap">
-      <h2 style="margin-bottom:var(--space-5)">主线 · 5 本</h2>
-      <div class="card-grid">{main.map(b => <EntryCard entry={b} href={entryUrl(b)} />)}</div>
-      <h2 style="margin:var(--space-8) 0 var(--space-5)">其他探索 · 3 本</h2>
-      <div class="card-grid">{other.map(b => <EntryCard entry={b} href={entryUrl(b)} />)}</div>
-    </div>
-  </div>
-</Base>
+<EntriesView lang="zh" kind="books" />

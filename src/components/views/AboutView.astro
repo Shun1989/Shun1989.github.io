@@ -1,0 +1,71 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../PageHead.astro';
+import { SITE } from '../../data/site';
+import { SECTION_TEXT, ABOUT_TEXT } from '../../data/pages-text';
+import { t } from '../../data/i18n';
+import { L, asset } from '../../lib/url';
+import type { Lang } from '../../lib/url';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const S: any = (SECTION_TEXT as any)[lang].about;
+const A: any = (ABOUT_TEXT as any)[lang];
+const u = t(lang);
+const isEn = lang === 'en';
+const sec = (SECTION_TEXT as any)[lang];
+---
+<Base title={isEn ? 'About Eric' : '关于我'} description={lang === 'zh' ? '郭玉铜（Eric）｜11 年+ 汽车研发背景，研发一线的 AI 实践者。关于、联系方式与公开口径。' : 'Guo Yutong (Eric): 11+ years in automotive R&D, applying AI in engineering workflows. Bio, contact and disclosure rules.'} lang={lang}>
+  <PageHead eyebrow={S.eyebrow} title={S.title} lead={S.lead} lang={lang} />
+  <div class="page-body">
+    <div class="wrap">
+      <div class="summary-card">
+        <div class="summary-label">{A.summaryLabel}</div>
+        <div class="summary-grid">
+          {A.summary.map(([k, v]: string[]) => <div><b>{k}</b>{v}</div>)}
+        </div>
+      </div>
+
+      <div class="contact-grid" style="margin-bottom:var(--space-9)">
+        <div>
+          <img class="about-portrait" src={asset('/images/eric-portrait.webp')} alt={A.portraitAlt} width="340" height="453" />
+        </div>
+        <div>
+          <h2 style="font-size:var(--text-h2);margin-bottom:var(--space-4)">{A.roleLine}</h2>
+          {A.paras.map((p: string) => <p>{p}</p>)}
+          <p class="small muted">{isEn ? `Industry identity wording and poster quotes: see ` : '身份表述与海报原文说明见'}<a href={L('/evidence/', lang)} style="color:var(--cyan)">{u.evidenceLink}</a>。</p>
+          <p class="small"><strong>{isEn ? 'Assets' : '其他资料'}</strong>：<a href={L('/links/', lang)} style="color:var(--cyan)">{isEn ? 'Links & downloads' : '友链与资料索引'}</a> · <a href={L('/books/', lang)} style="color:var(--cyan)">{isEn ? 'Orange Books' : '橙皮书'}</a> · <a href={L('/projects/', lang)} style="color:var(--cyan)">{isEn ? 'Projects' : '开源项目'}</a></p>
+          <div class="btn-row" style="margin-top:var(--space-6)">
+            <a class="btn btn-primary" href={L('/works/', lang)}>{isEn ? 'Case studies' : '看落地案例'}</a>
+            <a class="btn btn-ghost" href={L('/articles/', lang)}>{isEn ? 'Read articles' : '看文章'}</a>
+          </div>
+        </div>
+      </div>
+
+      <h2 style="margin-bottom:var(--space-5)">{A.contactH}</h2>
+      <div class="contact-grid" style="margin-bottom:var(--space-9)">
+        <div class="contact-block">
+          <h3>{A.qrH}</h3>
+          <p>{isEn ? 'WeChat ID' : '微信号'}：<button class="copy-btn" type="button" data-copy={SITE.contacts.wechatId} aria-label={u.copyWechat}>{SITE.contacts.wechatId}</button></p>
+          <div class="qr-row">
+            <div class="qr-card"><img src={asset('/images/wechat-personal.jpg')} alt={isEn ? 'Personal WeChat QR' : '个人微信二维码'} width="152" height="195" loading="lazy" /><span>{isEn ? 'Personal' : '个人微信'}</span></div>
+            <div class="qr-card"><img src={asset('/images/wechat-gzh.png')} alt={isEn ? 'Official Account QR' : '公众号二维码'} width="152" height="152" loading="lazy" /><span>{isEn ? 'Official Account' : '公众号'}</span></div>
+          </div>
+        </div>
+        <div class="contact-block">
+          <h3>{A.socialH}</h3>
+          <p class="small">{A.bizMailLabel}<br /><a href={`mailto:${SITE.contacts.businessEmail}`}>{SITE.contacts.businessEmail}</a></p>
+          <p class="small">{A.personalMailLabel}<br /><a href={`mailto:${SITE.contacts.personalEmail}`}>{SITE.contacts.personalEmail}</a></p>
+          <p class="small"><a href={SITE.contacts.github} rel="noopener" target="_blank">GitHub · Shun1989 ↗</a><br /><a href={SITE.contacts.x} rel="noopener" target="_blank">X · @Eric_201505 ↗</a></p>
+          <hr class="rule" />
+          <p class="small muted" style="margin-bottom:0"><strong>{A.prepLabel}</strong>{A.prepText}</p>
+        </div>
+      </div>
+
+      <h2 style="margin-bottom:var(--space-5)">{A.faqH}</h2>
+      <div style="max-width:var(--size-faq)">
+        {A.faqs.map((f: any) => <div class="faq-item"><h3>{f.q}</h3><p>{f.a}</p></div>)}
+      </div>
+    </div>
+  </div>
+</Base>

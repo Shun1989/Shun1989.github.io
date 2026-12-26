@@ -1,0 +1,79 @@
+---
+import Base from '../../layouts/Base.astro';
+import CrossLinks from '../CrossLinks.astro';
+import { t } from '../../data/i18n';
+import { L, asset } from '../../lib/url';
+import type { Lang } from '../../lib/url';
+import { render } from 'astro:content';
+
+interface Props { entry: any; lang: Lang; }
+const { entry, lang } = Astro.props;
+const { Content, headings } = await render(entry);
+const toc = headings.filter((h: any) => h.depth === 2 || h.depth === 3);
+const u = t(lang);
+const isEn = lang === 'en';
+
+const relatedByCategory: Record<string, string[]> = {
+  '工程实战': ['/works/ai-modeling-training-desensitized/', '/articles/autosar-module-map/', '/talks/2026-12-26-cost-reduction-summit/'],
+  'Engineering': ['/works/ai-modeling-training-desensitized/', '/articles/autosar-module-map/', '/talks/2026-12-26-cost-reduction-summit/'],
+  '流程资产': ['/works/workbuddy-enterprise-coaching-desensitized/', '/courses/workbuddy-advanced-m2-m6/', '/articles/team-of-five-ai-workstation/'],
+  'Workflows': ['/works/workbuddy-enterprise-coaching-desensitized/', '/courses/workbuddy-advanced-m2-m6/', '/articles/team-of-five-ai-workstation/'],
+  '团队落地': ['/works/workbuddy-enterprise-coaching-desensitized/', '/courses/enterprise-and-campus-training/', '/articles/department-knowledge-base/'],
+  'Teams': ['/works/workbuddy-enterprise-coaching-desensitized/', '/courses/enterprise-and-campus-training/', '/articles/department-knowledge-base/'],
+  '声学专长': ['/projects/autoacoustics-pro/', '/talks/2026-12-26-cost-reduction-summit/', '/works/summit-live-practice/'],
+  'Acoustics': ['/projects/autoacoustics-pro/', '/talks/2026-12-26-cost-reduction-summit/', '/works/summit-live-practice/'],
+  '开源创造': ['/projects/book-video-maker/', '/projects/miora-cardforge-video/', '/articles/book-to-video-open-source/'],
+  'Open source': ['/projects/book-video-maker/', '/projects/miora-cardforge-video/', '/articles/book-to-video-open-source/'],
+};
+const related = [...(relatedByCategory[entry.data.category] || []), '/articles/'].filter(u2 => u2 !== `/articles/${entry.id}/`);
+const sectionLabel = isEn ? 'Articles' : '文章';
+---
+<Base title={entry.data.title} description={entry.data.summary} type="article" publishedTime={entry.data.date} section={entry.data.category} article lang={lang}>
+  {!isEn && <link rel="alternate" type="text/markdown" href={asset(`/articles/${entry.id}/index.md`)} />}
+  <section class="page-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label={isEn ? 'Breadcrumb' : '面包屑'}>
+        <a href={L('/', lang)}>{u.homeCrumb}</a><span aria-hidden="true">/</span><a href={L('/articles/', lang)}>{sectionLabel}</a><span aria-hidden="true">/</span><span aria-current="page">{entry.data.title}</span>
+      </nav>
+      <span class="eyebrow">{entry.data.category}</span>
+      <h1>{entry.data.title}</h1>
+      <p class="lead" style="margin-top:var(--space-4)">{entry.data.summary}</p>
+      <div class="article-meta">
+        <span>Eric</span><i class="sep"></i>
+        <time datetime={entry.data.date}>{entry.data.date}</time><i class="sep"></i>
+        <span>{isEn ? `${entry.data.minutes} ${u.minutesRead}` : `约 ${entry.data.minutes} ${u.minutesRead}`}</span><i class="sep"></i>
+        {!isEn && <span>{entry.data.words.toLocaleString('en-US')} {u.wordsUnit}</span>}
+        {!isEn && <><i class="sep"></i><a href={asset(`/articles/${entry.id}/index.md`)}>Markdown</a></>}
+        <i class="sep"></i>
+        <a href={L(`/articles/${entry.id}/`, isEn ? 'zh' : 'en')}>{isEn ? 'Chinese original' : 'English version'}</a><i class="sep"></i>
+        <button class="copy-btn" type="button" data-copy="url">{u.copyLink}</button>
+      </div>
+    </div>
+  </section>
+  <div class="page-body">
+    <div class="wrap article-layout">
+      {toc.length > 0 && (
+        <aside class="toc" aria-label={u.toc}>
+          <b>{u.toc.toUpperCase()}</b>
+          {toc.map((h: any) => <a href={`#${h.slug}`}>{h.text}</a>)}
+        </aside>
+      )}
+      <div>
+        <div class="article-body"><Content /></div>
+        <CrossLinks urls={related} heading={u.crossTitleMethods} lang={lang} />
+      </div>
+    </div>
+  </div>
+  <script>
+    const lbl = document.documentElement.dataset.lang === 'en' ? 'Link to this section' : '定位到这一节';
+    document.querySelectorAll('.article-body h2, .article-body h3').forEach(h => {
+      if (!h.id || h.querySelector('.heading-anchor')) return;
+      const a = document.createElement('a');
+      a.className = 'heading-anchor';
+      a.href = '#' + h.id;
+      a.textContent = '#';
+      a.setAttribute('aria-label', lbl);
+      h.appendChild(a);
+    });
+  </script>
+</Base>

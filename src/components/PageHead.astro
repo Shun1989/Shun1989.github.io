@@ -1,10 +1,14 @@
 ---
-interface Props { eyebrow: string; title: string; lead?: string; }
-const { eyebrow, title, lead } = Astro.props;
+import { L } from '../lib/url';
+import type { Lang } from '../lib/url';
+import { t } from '../data/i18n';
+interface Props { eyebrow: string; title: string; lead?: string; lang?: Lang; }
+const { eyebrow, title, lead, lang = 'zh' } = Astro.props;
+const u = t(lang);
 ---
 <section class="page-head">
   <div class="wrap">
-    <nav class="crumbs" aria-label="面包屑"><a href="/">首页</a><span>/</span><span aria-current="page">{title}</span></nav>
+    <nav class="crumbs" aria-label={lang === 'en' ? 'Breadcrumb' : '面包屑'}><a href={L('/', lang)}>{u.homeCrumb}</a><span aria-hidden="true">/</span><span aria-current="page">{title}</span></nav>
     <span class="eyebrow">{eyebrow}</span>
     <h1>{title}</h1>
     {lead && <p class="lead" style="margin-top:var(--space-4)">{lead}</p>}

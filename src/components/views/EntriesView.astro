@@ -1,0 +1,78 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../PageHead.astro';
+import EntryCard from '../EntryCard.astro';
+import { entriesList } from './data-helper';
+import { entryUrl } from '../../data/content';
+import { SITE } from '../../data/site';
+import { SECTION_TEXT } from '../../data/pages-text';
+import { HOME } from '../../data/i18n';
+import { L } from '../../lib/url';
+import type { Lang } from '../../lib/url';
+
+interface Props { lang: Lang; kind: 'talks' | 'works' | 'courses' | 'books' | 'projects'; }
+const { lang, kind } = Astro.props;
+const list = entriesList(kind);
+const S: any = (SECTION_TEXT as any)[lang][kind];
+const H: any = (HOME as any)[lang];
+const isEn = lang === 'en';
+const main = kind === 'books' ? list.filter((b: any) => b.group === '主线') : list;
+const other = kind === 'books' ? list.filter((b: any) => b.group !== '主线') : [];
+---
+<Base title={S.title} description={S.lead} lang={lang}>
+  <PageHead eyebrow={S.eyebrow} title={S.title} lead={S.lead} lang={lang} />
+  <div class="page-body">
+    <div class="wrap">
+      {kind === 'books' ? (
+        <>
+          <h2 style="margin-bottom:var(--space-5)">{S.mainH}</h2>
+          <div class="card-grid">{main.map((b: any) => <EntryCard entry={b} href={entryUrl(b)} lang={lang} />)}</div>
+          <h2 style="margin:var(--space-7) 0 var(--space-5)">{S.otherH}</h2>
+          <div class="card-grid">{other.map((b: any) => <EntryCard entry={b} href={entryUrl(b)} lang={lang} />)}</div>
+        </>
+      ) : (
+        <div class="card-grid">{list.map((item: any) => <EntryCard entry={item} href={entryUrl(item)} lang={lang}  />)}</div>
+      )}
+
+      {kind === 'works' && (
+        <>
+          <div class="table-wrap" style="margin-top:var(--space-7)">
+            <table>
+              <thead><tr>{H.th.map((h: string) => <th>{h}</th>)}</tr></thead>
+              <tbody>
+                {list.map((w: any) => (
+                  <tr>
+                    <td><a href={L(entryUrl(w), lang)}>{isEn ? w.en?.title || w.title : w.title}</a></td>
+                    <td>{isEn ? (w.en?.deliverable || w.en?.practice) : (w.deliverable || w.practice)}</td>
+                    <td>{isEn ? (w.en?.boundary || H.caseTableBoundary) : (w.boundary || H.caseTableBoundary)}</td>
+                    <td>{w.date}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div class="evidence-strip">
+            <span class="evidence-chip"><b>{H.thirdParty}</b> <a href={SITE.evidenceUrl} rel="noopener" target="_blank" style="color:var(--cyan)">{H.liveStream} ↗</a></span>
+            <span class="evidence-chip"><a href={L('/evidence/', lang)} style="color:var(--cyan)">{H.evidenceLink} →</a></span>
+          </div>
+        </>
+      )}
+
+      {kind === 'projects' && (
+        <>
+          <h2 style="margin:var(--space-8) 0 var(--space-5)">{S.sitesH}</h2>
+          <div class="card-grid-3">
+            {SITE.links.map(l => (
+              <div class="card">
+                <span class="kicker">{S.siteKicker}</span>
+                <a class="card-title" href={l.url} rel="noopener" target="_blank">{isEn ? l.nameEn : l.name} ↗</a>
+                <p>{isEn ? l.descEn : l.desc}</p>
+                <div class="card-foot"><span>{l.url.replace('https://', '')}</span><span>{S.siteExt}</span></div>
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  </div>
+</Base>

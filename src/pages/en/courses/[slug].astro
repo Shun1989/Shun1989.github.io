@@ -1,0 +1,9 @@
+---
+import EntryDetailView from '../../../components/views/EntryDetailView.astro';
+import { courses } from '../../../data/content';
+export function getStaticPaths() {
+  return courses.map(entry => ({ params: { slug: entry.slug }, props: { entry } }));
+}
+const { entry } = Astro.props;
+---
+<EntryDetailView entry={entry} sectionName="Courses" sectionUrl="/courses/" lang="en" />

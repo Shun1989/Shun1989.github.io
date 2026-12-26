@@ -1,15 +1,19 @@
 ---
 import { SITE } from '../data/site';
+import { asset } from '../lib/url';
+import type { Lang } from '../lib/url';
+interface Props { lang?: Lang; }
+const { lang = 'zh' } = Astro.props;
 ---
 <div class="video-grid">
   {SITE.videos.map(v => (
     <div class="video-card">
-      <video controls preload="metadata" poster={v.poster} aria-label={v.title}>
-        <source src={v.src} type="video/mp4" />
-        浏览器不支持视频播放。
+      <video controls preload="metadata" poster={asset(v.poster)} aria-label={lang === 'en' ? v.titleEn : v.title}>
+        <source src={asset(v.src)} type="video/mp4" />
+        {lang === 'en' ? 'Your browser does not support video playback.' : '浏览器不支持视频播放。'}
       </video>
-      <h3>{v.title}</h3>
-      <p>{v.desc}</p>
+      <h3>{lang === 'en' ? v.titleEn : v.title}</h3>
+      <p>{lang === 'en' ? v.descEn : v.desc}</p>
     </div>
   ))}
 </div>
