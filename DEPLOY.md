@@ -5,7 +5,7 @@
 - 仓库：`Shun1989/Shun1989.github.io`（个人用户域仓库，根路径部署），线上地址 `https://shun1989.github.io/`。
 - 分支：`main`。GitHub Actions 工作流 `.github/workflows/deploy.yml` 在 push 到 `main` 时自动构建并发布到 GitHub Pages。
 - 发布流程：`npm ci` → `npm run build`（Astro 构建 + Pagefind 索引 + 生成 `llms.txt` 与文章 Markdown 镜像）→ `npm run check`（token、红线词、内链与 sitemap 三检）→ `upload-pages-artifact` → `deploy-pages`。
-- 仓库根目录放的是源码而非静态文件，因此 GitHub 默认的 `pages-build-deployment` 若被触发会失败，这是已知现象，真正生效的是 `Build and Deploy`。
+- 通过 Pages 设置中的 GitHub Actions 发布。检查本次提交的 Build and Deploy 工作流和实际线上页面。仓库根目录是 Astro 源码，不能直接作为静态站点发布。
 
 ## 2. 路径与 base 自动适配（可 fork 到任意仓库）
 
@@ -38,7 +38,7 @@
 cd site
 npm ci
 npm run build     # 含 postbuild（Pagefind、llms.txt、文章 index.md、RSS 全文）
-npm run check     # token + 红线词 + 内链/sitemap
+npm run check     # token + 红线词 + 内链/锚点/双语/分享图/RSS/sitemap
 npm run dev       # 本地预览
 ```
 
@@ -50,8 +50,17 @@ BASE_PATH=/test-repo/ SITE_ORIGIN=https://example.github.io npm run check
 
 ## 6. 内容维护入口
 
-- 站点基础信息、联系方式、二维码、视频、免费资源：`src/data/site.ts`
+- 站点基础信息、联系方式、二维码、视频、免费资源：`src/data/site.ts`。外部友链维护在 `SITE.friends`，自有站维护在 `SITE.links`。修改后检查中英文首页和 `/links/#friends`。
 - 条目（案例、演讲、课程、橙皮书、项目）中文：`src/data/content.ts`，英文：`src/data/content-en.ts`
 - 首页、导航、页脚、按钮等固定文案中英：`src/data/i18n.ts`、`src/data/pages-text.ts`
 - 文章正文：中文 `src/content/articles/`，英文全文 `src/content/articles-en/`（两边按文件名 slug 对应）
 - 视觉规范与 Token：`DESIGN.md`、`src/styles/tokens.css`、`src/styles/global.css`
+
+
+## 7. v2.1 发布检查
+
+- Node 22 与 npm ci 沿用现有工作流。构建顺序为 Astro、Pagefind、全文 RSS 和 Markdown，最后运行 npm run check。
+- RSS 使用 content 命名空间。页面地址、canonical、语言切换、订阅、sitemap 与分享图须使用相同来源和路径前缀。
+- 公开页面只取 dist。两张分享图位于 public/images/share-zh.png 与 share-en.png。195 秒视频使用带双语步骤的版本，封面同源。
+- 修改首页信息时同步核对 src/data/i18n.ts、src/data/site.ts 和分享图。更改站点页面数时同步修订证据页的实际数量，保留 47 页的历史快照。
+- 上线后测试首页 56 秒视频、内训邮件主题、微信页签、DVP 中英文搜索以及 /links/#free 提取码。

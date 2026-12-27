@@ -39,13 +39,13 @@ const sectionLabel = isEn ? 'Articles' : '文章';
       <h1>{entry.data.title}</h1>
       <p class="lead" style="margin-top:var(--space-4)">{entry.data.summary}</p>
       <div class="article-meta">
-        <span>Eric</span><i class="sep"></i>
+        <a href={L('/about/',lang)}>{isEn ? 'Eric Guo' : '郭玉铜（Eric）'}</a><i class="sep"></i>
         <time datetime={entry.data.date}>{entry.data.date}</time><i class="sep"></i>
         <span>{isEn ? `${entry.data.minutes} ${u.minutesRead}` : `约 ${entry.data.minutes} ${u.minutesRead}`}</span><i class="sep"></i>
         {!isEn && <span>{entry.data.words.toLocaleString('en-US')} {u.wordsUnit}</span>}
         {!isEn && <><i class="sep"></i><a href={asset(`/articles/${entry.id}/index.md`)}>Markdown</a></>}
         <i class="sep"></i>
-        <a href={L(`/articles/${entry.id}/`, isEn ? 'zh' : 'en')}>{isEn ? 'Chinese original' : 'English version'}</a><i class="sep"></i>
+        <a data-lang-toggle={isEn ? 'zh' : 'en'} href={L(`/articles/${entry.id}/`, isEn ? 'zh' : 'en')}>{isEn ? 'Chinese original' : 'English version'}</a><i class="sep"></i>
         <button class="copy-btn" type="button" data-copy="url">{u.copyLink}</button>
       </div>
     </div>
@@ -60,6 +60,11 @@ const sectionLabel = isEn ? 'Articles' : '文章';
       )}
       <div>
         <div class="article-body"><Content /></div>
+        <div class="intro-links" data-pagefind-ignore>
+          <a href={L('/links/#checklists',lang)}>{isEn ? 'Download review checklists' : '下载验收清单'} →</a>
+          <a href={L('/about/#wechat',lang)} data-open-contact="personal" aria-haspopup="dialog">{isEn ? 'Follow Eric on WeChat' : '关注公众号'} →</a>
+          <a href={asset('/rss.xml')}>{u.rssLink}</a>
+        </div>
         <CrossLinks urls={related} heading={u.crossTitleMethods} lang={lang} />
       </div>
     </div>

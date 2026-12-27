@@ -1,4 +1,5 @@
 ---
+import { getCollection } from 'astro:content';
 import { titleForUrl } from '../data/content';
 import { L } from '../lib/url';
 import type { Lang } from '../lib/url';
@@ -7,7 +8,14 @@ interface Props { urls: string[]; heading?: string; lang?: Lang; }
 const { urls, heading, lang = 'zh' } = Astro.props;
 const u = t(lang);
 const h = heading || u.relatedTitle;
-const items = urls.map(url => ({ url, title: titleForUrl(url, lang) })).filter(x => x.title !== x.url);
+const articleTitles = new Map<string, string>((await getCollection(lang === 'en' ? 'articlesEn' : 'articles'))
+  .map(a => [`/articles/${a.id}/`, a.data.title] as const));
+articleTitles.set('/articles/', lang === 'en' ? 'All articles' : '全部文章');
+const items = [...new Set(urls)].map(url => {
+  const title = articleTitles.get(url) || titleForUrl(url, lang);
+  if (title === url) throw new Error(`Missing related page title for ${url}`);
+  return { url, title };
+});
 ---
 {items.length > 0 && (
   <section class="cross-box" aria-label={h}>

@@ -3,8 +3,8 @@ title: "Move a Department Knowledge Base into WorkBuddy in 7 Days"
 date: "2026-08-19"
 category: "Workflows"
 summary: "A 7-day checklist to classify and desensitize scattered department standards and reports, load them into isolated knowledge bases, and package retrieval into a shared Skill."
-words: 2100
-minutes: 12
+words: 1185
+minutes: 6
 ---
 
 Customer specifications, company standards and test reports usually live in shared drives, email attachments and personal laptops. New hires spend days digging, and when a senior engineer leaves, the knowledge walks out with them. This 7-day checklist (30 to 60 minutes a day) gets those documents into isolated knowledge bases in WorkBuddy with a team Skill on top.
@@ -142,17 +142,11 @@ The knowledge base holds the documents; the Skill holds how to call them. Day 6 
 
 Do Day 1 only: list your department's scattered documents and mark project and location. That is the foundation.
 
-## Lesson from audit week
+## Check one result end to end
 
-In my previous company, running a concealed door-handle product line for five years left over 200 customer specs, test reports and 8Ds scattered across shared drives and email threads. During an audit by a vehicle OEM customer, we needed a three-year-old controller durability standard. I spent two days searching the shared drive without finding it and pieced it together only by calling a colleague who had transferred teams.
+Pick a test requirement that still applies to an older project. Have a new teammate find the current clause and verify the edition, page and scope. If two versions conflict, ask the document owner which one applies.
 
-After we loaded current standards into an isolated knowledge base, a new hire could retrieve the right clause on day one, and audit document prep dropped from two days to half a day. Knowledge that lives only in people's heads leaves when they do; knowledge in a controlled library stays with the department.
-
-## The pit I fell into: confidential drawings in a shared space
-
-Once, moving department files in, I accidentally included a PDF containing an unreleased customer drawing when I selected "Entire team space". Information security flagged it in a routine check and asked for same-day deletion and a process fix.
-
-That lesson turned my red/yellow/green table from a suggestion into a hard gate. Red-zone documents never enter a library until desensitized, and two extra minutes splitting spaces at authorization beats cleaning up a leak a hundred times over.
+Review the attachments page by page before sharing. A file named after a public standard may contain private drawings. Only the reviewed version belongs in the shared library.
 
 ---
 

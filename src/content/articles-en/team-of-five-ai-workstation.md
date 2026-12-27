@@ -3,8 +3,8 @@ title: "Roll Out a Shared AI Workstation for a 5-Person Team in 14 Days"
 date: "2026-08-31"
 category: "Teams"
 summary: "A 14-day checklist to move a 5-person R&D group from individual AI use to shared workspaces, tiered permissions, isolated knowledge bases and common Skills."
-words: 2300
-minutes: 13
+words: 1109
+minutes: 6
 ---
 
 You have WorkBuddy working smoothly on your own machine, but five teammates are running their own setups: files dumped on desktop roots, full-access permission enabled, and the same prompt rewritten three different ways. This 14-day plan (30 to 90 minutes a day) takes a 5-person group to one shared, permissioned AI workstation with clear costs.
@@ -150,17 +150,11 @@ Match model weight to task weight and review a monthly table for outliers.
 
 Do Day 1 only: list five roles and create five empty folders named `Name_Module`. Five minutes.
 
-## Lesson from a close call on my team
+## Test access from another account
 
-On an earlier 5-person team handling test reports and NVH spectra, our problem was not tool capability but unseparated data. One member kept raw client spectra and working drafts in the same folder; under default permissions the AI nearly overwrote a colleague's older version and only got caught before saving. After that I fixed two rules: separate workspace per person plus default permissions, and all shared material inside tiered libraries.
+Use two sample files. Place a test procedure in the team library and a dummy curve in a private workspace. Ask a teammate to draft a report with sources, then check the files and references.
 
-When bringing a team onto AI, do not start by pushing everyone to run tasks. Draw space and permission boundaries first. The stronger the tool, the larger the blast radius when boundaries are loose.
-
-## The subtle leak I hit myself
-
-Once, for speed, I uploaded an unpublished client durability curve into the shared library without tagging it client-confidential. A new engineer's prompt pulled that curve into a report draft for the customer. A colleague and I caught it before sending; we deleted the asset that day and rebuilt the tiering steps.
-
-That is why Days 3 and 7 exist: shared libraries get public and internal tiers only, confidential files are locked separately, and external drafts pass a red-line check. Scaling a team on AI fails mostly on "should this be shared, and with whom", not on "does the tool work".
+If the curve appears, pause sharing and review both indexing and file permissions. Repeat the test from a different account before inviting the whole team.
 
 ---
 

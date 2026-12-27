@@ -18,7 +18,7 @@ const free = SITE.freeResources[0];
 const freeTitle = isEn ? free.titleEn : free.title;
 const freeHost = isEn ? free.hostEn : free.host;
 ---
-<Base title={S.title} description={lang === 'zh' ? '免费实战资料、GitHub 仓库直达、8 本橙皮书与项目源码、脱敏清单和演示视频。' : 'Free AI practice pack, direct GitHub links, Orange Books, desensitization checklists and demo videos.'} lang={lang}>
+<Base title={S.title} description={lang === 'zh' ? '免费实战资料、GitHub 仓库直达、8 本橙皮书与项目源码、脱敏清单和演示视频。' : 'Free AI practice pack, direct GitHub links, Orange Books, review checklists and demo videos.'} lang={lang}>
   <PageHead eyebrow={S.eyebrow} title={S.title} lead={S.lead} lang={lang} />
   <div class="page-body">
     <div class="wrap">
@@ -43,6 +43,16 @@ const freeHost = isEn ? free.hostEn : free.host;
             <span class="free-note">{LT.claimNote(freeHost)}</span>
           </div>
         </div>
+      </section>
+
+      <section id="friends" aria-labelledby="friends-title" style="margin-bottom:var(--space-9)">
+        <h2 id="friends-title" style="margin-bottom:var(--space-5)">{u.friends}</h2>
+        {SITE.friends.map(friend => (
+          <a class="note-row" href={friend.url} rel="friend noopener" target="_blank">
+            <strong>{friend.name} ↗</strong>
+            <span>{isEn ? friend.descEn : friend.desc}</span>
+          </a>
+        ))}
       </section>
 
       <h2 style="margin-bottom:var(--space-5)">{LT.sitesH}</h2>
@@ -94,7 +104,7 @@ const freeHost = isEn ? free.hostEn : free.host;
         </table>
       </div>
 
-      <h2 style="margin:var(--space-9) 0 var(--space-5)">{LT.otherH}</h2>
+      <h2 id="checklists" style="margin:var(--space-9) 0 var(--space-5)">{LT.otherH}</h2>
       <div class="card-grid">
         {LT.checklists.map((c: string[]) => (
           <div class="card">

@@ -1,23 +1,19 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { spawnSync } from 'node:child_process';
+
 
 const root = process.cwd();
 const dist = path.join(root, 'dist');
 const rawBase = process.env.BASE_PATH || '/';
 const basePrefix = rawBase === '/' ? '' : rawBase.replace(/\/+$/, '');
-const origin = (process.env.SITE_ORIGIN || 'https://shun1989.github.io').replace(/\/+$/, '');
+const origin = new URL(process.env.SITE_ORIGIN || 'https://shun1989.github.io').origin;
 
 function stripBase(p) {
   if (basePrefix && p.startsWith(basePrefix)) return p.slice(basePrefix.length) || '/';
   return p;
 }
 
-// 1. Pagefind index (indexes both Chinese and English pages)
-const r = spawnSync('npx', ['pagefind', '--site', 'dist'], { stdio: 'inherit', shell: true });
-if (r.status !== 0) throw new Error('pagefind failed');
-
-// 2. llms.txt (Chinese authoritative index; /en/ mirror excluded)
+// llms.txt (Chinese authoritative index; /en/ mirror excluded)
 const sitemap = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8');
 const rawUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].replace(origin, ''));
 const allLogical = rawUrls.map(stripBase);
@@ -37,6 +33,9 @@ const groups = [
 ];
 
 const publicBase = origin + basePrefix;
+const robotsFile = path.join(dist, 'robots.txt');
+fs.writeFileSync(robotsFile, fs.readFileSync(robotsFile, 'utf8').replace(/^Sitemap: .+$/m, 'Sitemap: ' + publicBase + '/sitemap.xml'));
+
 const lines = [
   '# Eric的数字花园',
   '',
@@ -74,10 +73,10 @@ for (const [name, list] of groups) {
     let desc = '';
     if (fs.existsSync(htmlPath)) {
       const html = fs.readFileSync(htmlPath, 'utf8');
-      title = html.match(/<title>([^<]+)<\/title>/)?.[1]?.replace(/｜Eric的数字花园$/, '') || '';
+      title = html.match(/<title>([^<]+)<\/title>/)?.[1]?.replace(/｜Eric的数字花园$/, '').replaceAll('&amp;', '&').replaceAll('&#39;', "'") || '';
       desc = html.match(/<meta name="description" content="([^"]+)"/)?.[1] || '';
     }
-    lines.push(`- [${title || u}](${publicBase}${u}): ${desc}`);
+    lines.push(`- [${title || u}](${publicBase}${u}): ${desc.replaceAll('&amp;', '&')}`);
     if (u.startsWith('/articles/') && u !== '/articles/') lines.push(`  Markdown: ${publicBase}${u}index.md`);
   }
   lines.push('');
@@ -104,10 +103,10 @@ if (fs.existsSync(rssPath)) {
     if (!link) return block;
     const rel = stripBase(link.replace(origin, '')).replace(/^\//, '');
     const htmlPath = path.join(dist, rel, 'index.html');
-    if (!fs.existsSync(htmlPath)) return block;
+    if (!fs.existsSync(htmlPath)) throw new Error('Missing RSS page ' + link);
     const html = fs.readFileSync(htmlPath, 'utf8');
     const body = html.match(/<div class="article-body">([\s\S]*?)<\/div>/)?.[1] || '';
-    if (!body) return block;
+    if (!body) throw new Error('Article body missing for ' + link);
     return block.replace('</item>', `<content:encoded><![CDATA[${body.replace(/\]\]>/g, ']]&gt;')}]]></content:encoded></item>`);
   });
   fs.writeFileSync(rssPath, rss, 'utf8');

@@ -1,281 +1,156 @@
 ---
 import Base from '../../layouts/Base.astro';
-import EntryCard from '../EntryCard.astro';
-import VideoShowcase from '../VideoShowcase.astro';
 import HeroBlueprint from '../HeroBlueprint.astro';
+import VideoShowcase from '../VideoShowcase.astro';
 import { SITE } from '../../data/site';
-import { HOME, OFFERS, t } from '../../data/i18n';
-import { works, books, projects, entryUrl } from '../../data/content';
-import { L, asset } from '../../lib/url';
-import type { Lang } from '../../lib/url';
+import { HOME, t } from '../../data/i18n';
+import { works, books, projects } from '../../data/content';
+import { L, asset, type Lang } from '../../lib/url';
 import { getCollection } from 'astro:content';
 
-interface Props { lang: Lang; }
+interface Props { lang: Lang }
 const { lang } = Astro.props;
-const H: any = (HOME as any)[lang];
+const H = HOME[lang];
 const u = t(lang);
-const isEn = lang === 'en';
-
-const rawArticles = await getCollection(isEn ? 'articlesEn' : 'articles');
-const articles = rawArticles.map(a => ({ ...a.data, slug: a.id })).sort((a, b) => b.date.localeCompare(a.date));
-const mainBooks = books.filter(b => b.group === '主线');
-const otherBooks = books.filter(b => b.group === '其他探索');
-const offers = (OFFERS as any)[lang];
+const en = lang === 'en';
+const picked = ['8d-report-tracking-table', 'dvpr-issue-classification', 'nvh-spectrum-peak-detection', 'test-report-auto-archive'];
+const articles = (await getCollection(en ? 'articlesEn' : 'articles'))
+  .filter(a => picked.includes(a.id)).sort((a,b) => picked.indexOf(a.id) - picked.indexOf(b.id));
+const resources = [
+  [books.length, H.books, '/books/', 'Claude Code · Codex · Harness Engineering'],
+  [projects.length, H.projects, '/projects/', 'AutoAcoustics-Pro · WorkBuddy · ai-trainer-skill'],
+  [works.filter(w => w.checklist).length, H.checklist, '/links/#checklists', en ? 'CAD reviews · Team training · Agent templates' : '建模验证 · 企业内训 · Agent 模板'],
+];
 ---
-<Base title={SITE.shortBrand[lang]} description={SITE.description[lang]} lang={lang}>
-  <!-- 首屏 -->
+<Base title={H.title} description={SITE.description[lang]} lang={lang}>
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <span class="eyebrow">{H.eyebrow}</span>
-        <div class="hero-lock">{H.lock}</div>
-        <h1><span class="h1-line">{H.h1a} </span><span class="h1-line"><span class="hl">{H.h1hl}</span>{H.h1b}</span></h1>
-        <p class="hero-position">{H.position}</p>
-        <p class="hero-byline">{H.byline}</p>
-        <div class="hero-meta">
-          {H.meta.map((m: string[]) => <span><b>{m[0]}</b>{m[1]}</span>)}
-        </div>
-        <div class="btn-row">
-          <a class="btn btn-primary" href={L('/works/', lang)}>{H.ctaPrimary} →</a>
-          <a class="btn btn-ghost" href={L('/links/#free', lang)}>{H.ctaFree}</a>
-          <button class="btn btn-ghost" type="button" data-open-contact>{H.ctaContact}</button>
-        </div>
-      </div>
-      <div class="hero-figure">
-        <HeroBlueprint lang={lang} head={H.stageHead} live={H.stageLive} foot={H.stageFoot} labels={H.stageLabels as unknown as string[]} />
-        <div class="hero-person">
-          <img class="person-avatar" src={asset('/images/eric-portrait.webp')} alt={SITE.person} width="88" height="88" fetchpriority="high" />
-          <div class="person-info">
-            <span class="id-kicker">ID / ERIC GUO</span>
-            <strong>{SITE.personShort[lang]}</strong>
-            <span class="id-sub">{SITE.identity[lang]}</span>
-          </div>
-          <a class="person-qr" href={L('/links/', lang)} aria-label={lang === 'en' ? 'Follow Eric' : '关注公众号'}>
-            <img src={asset('/images/wechat-gzh.png')} alt={lang === 'en' ? 'WeChat official account QR code' : '公众号二维码'} width="96" height="96" loading="lazy" />
-            <span>{isEn ? 'WECHAT / GZH' : 'SCAN / 公众号'}</span>
+        <a class="byline" href={L('/about/',lang)}>
+          <img src={asset('/images/eric-portrait.webp')} alt="" width="64" height="64" fetchpriority="high" />
+          <span><strong>{en ? 'Eric Guo' : '郭玉铜'} <small>{en ? '郭玉铜' : 'Eric Guo'}</small></strong>{H.byline}</span>
+        </a>
+        <h1>{en ? <><span>How I use <em>AI</em> in</span> <span>automotive R&amp;D</span></> : <><span>我把 <em>AI</em> 用在</span><span>汽车研发一线</span></>}</h1>
+        <p class="hero-position">{H.intro}</p>
+        <div class="btn-row hero-actions">
+          <a class="btn btn-primary" href={asset(SITE.videos[1].src)} data-demo aria-haspopup="dialog">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1.5v13L14 8z"/></svg>{H.primary}
           </a>
+          <a class="btn btn-ghost" href="#work">{H.secondary} ↓</a>
+        </div>
+        <div class="intro-links">
+          <a href={L('/links/#free',lang)}>{H.free} →</a>
+          <a href="#contact">{H.contact} →</a>
         </div>
       </div>
+      <figure class="hero-figure">
+        <HeroBlueprint lang={lang}/>
+        <figcaption><span>FIG. 01</span> {H.caption}</figcaption>
+      </figure>
     </div>
   </section>
+  <VideoShowcase lang={lang} />
 
-  <!-- 数据带 -->
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track">
-      {[...H.ticker, ...H.ticker].map((s: string) => <span><b>◆</b>{s}</span>)}
-    </div>
-  </div>
-
-  <!-- 1. 快照 -->
-  <section class="snapshot" aria-label={H.snapshotEyebrow}>
+  <section class="section" id="work">
     <div class="wrap">
       <div class="section-head">
-        <div><span class="eyebrow">{H.snapshotEyebrow}</span><h2>{lang === 'zh' ? '数字写在前面，出处也写在旁边' : 'Counts with sources next to them'}</h2></div>
-        <div><span class="tag-pill">{lang === 'zh' ? '快照' : 'Snapshot'}</span><span class="small muted">{H.snapshotNoteA} {SITE.snapshotDate}</span></div>
+        <h2>{H.work}</h2>
+        <a class="more-link" href={L('/works/',lang)}>{H.all} ({works.length}) →</a>
       </div>
-      <div class="snapshot-grid">
-        {SITE.snapshot.map(s => <div class="stat"><b>{s.value}</b><span>{lang === 'en' ? s.labelEn : s.label}</span></div>)}
-      </div>
-      <p class="snapshot-note">{H.snapshotNoteSource}：{SITE.snapshotSource[lang]} · <a href={L('/evidence/', lang)} style="color:var(--cyan)">{H.snapshotNoteLink} →</a></p>
-    </div>
-  </section>
-
-  <!-- 2. 能力与四步 -->
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <div><span class="eyebrow">{H.pillarEyebrow}</span><h2>{H.pillarTitle}</h2><p class="lead">{H.pillarLead}</p></div>
-        <span class="section-index">HOW I WORK</span>
-      </div>
-      <div class="card-grid-3">
-        {H.pillars.map((p: any) => (
-          <div class="card">
-            <div class="card-top"><span class="kicker">PILLAR {p.num}</span><span class="badge blue">CORE</span></div>
-            <h3>{p.title}</h3>
-            <p>{p.text}</p>
+      <div class="field-layout">
+        <article class="field-feature">
+          <a href={L('/talks/2026-12-26-cost-reduction-summit/',lang)}>
+            <img src={asset('/images/summit-stage.webp')} alt={H.photo} width="1200" height="738" loading="lazy" />
+            <p class="field-meta">{H.location}</p>
+            <h3>{H.talk}</h3>
+          </a>
+          <p>{H.story}</p>
+          <div class="intro-links">
+            <a href={L('/talks/2026-12-26-cost-reduction-summit/',lang)}>{H.talkLink} →</a>
+            <a href={SITE.evidenceUrl} target="_blank" rel="noopener">{H.evidence} ↗</a>
           </div>
-        ))}
-      </div>
-      <h3 style="margin:var(--space-7) 0 var(--space-5)">{H.methodTitle}</h3>
-      <div class="steps">
-        {H.steps.map((s: any, i: number) => <div class="step"><span class="num">0{i + 1}</span><h3>{s.title}</h3><p>{s.text}</p></div>)}
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. 代表案例 -->
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <div><span class="eyebrow">{H.caseEyebrow}</span><h2>{H.caseTitle}</h2><p class="lead">{H.caseLead}</p></div>
-        <a class="more-link" href={L('/works/', lang)}>{lang === 'en' ? 'All cases' : '进入全部案例'} →</a>
-      </div>
-      <div class="card-grid">
-        {works.map(w => <EntryCard entry={w} href={entryUrl(w)} lang={lang} reveal />)}
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr>{H.th.map((h: string) => <th>{h}</th>)}</tr></thead>
-          <tbody>
-            {works.map(w => {
-              const e = isEn ? w.en! : { deliverable: w.deliverable, boundary: w.boundary, title: w.title };
-              return (
-                <tr>
-                  <td><a href={L(entryUrl(w), lang)}>{isEn ? w.en?.title || w.title : w.title}</a></td>
-                  <td>{isEn ? (w.en?.deliverable || w.en?.practice) : (w.deliverable || w.practice)}</td>
-                  <td>{isEn ? (w.en?.boundary || H.caseTableBoundary) : (w.boundary || H.caseTableBoundary)}</td>
-                  <td>{w.date}</td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
-      <div class="evidence-strip">
-        <span class="evidence-chip"><b>{H.thirdParty}</b> <a href={SITE.evidenceUrl} rel="noopener" target="_blank" style="color:var(--cyan)">{H.liveStream} ↗</a></span>
-        <span class="evidence-chip"><a href={L('/evidence/', lang)} style="color:var(--cyan)">{H.evidenceLink} →</a></span>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. 现场与演示 -->
-  <section class="section">
-    <div class="wrap">
-      <span class="eyebrow">{H.summitEyebrow}</span>
-      <div class="feature-grid">
-        <div class="reveal">
-          <h2>{H.summitTitle}</h2>
-          <p class="lead" style="margin-top:var(--space-4)">{H.summitLead}</p>
-          <div class="btn-row" style="margin-top:var(--space-6)">
-            <a class="btn btn-primary" href={L('/talks/2026-12-26-cost-reduction-summit/', lang)}>{H.talkCta}</a>
-            <a class="btn btn-ghost" href={SITE.evidenceUrl} rel="noopener" target="_blank">{H.liveCta} ↗</a>
-          </div>
-          <div class="evidence-strip">
-            {H.chips.map((c: string[]) => <span class="evidence-chip"><b>{c[0]}</b> {c[1]}</span>)}
-          </div>
-        </div>
-        <img src={asset('/images/summit-stage.webp')} alt={lang === 'zh' ? '第四届研发降本峰会演讲现场，大屏显示讲题与讲者' : 'Speaker on stage at the 4th R&D Cost-Reduction Summit'} width="1200" height="738" loading="lazy" />
-      </div>
-      <div class="pipeline">
-        <div class="pipeline-head"><b>{H.pipelineTitle}</b><span>{H.pipelineMeta}</span></div>
-        <div class="pipeline-rail">
-          {H.pipelineNodes.map((n: string[], i: number) => (
-            <div class="pipeline-node"><span class="node-dot" aria-hidden="true"></span><span class="node-index">0{i + 1}</span><strong>{n[0]}</strong><small>{n[1]}</small></div>
+        </article>
+        <div class="case-list">
+          {H.cases.map(([slug,category,title,summary]) => (
+            <a class="case-row" href={L(`/works/${slug}/`,lang)}>
+              <span>{category}</span>
+              <h3>{title}</h3>
+              <p>{summary}</p>
+              <span aria-hidden="true">→</span>
+            </a>
           ))}
         </div>
-        <p class="pipeline-foot">{H.pipelineFoot}</p>
       </div>
-      <a class="champion-banner" href={L('/works/ai-scenario-efficiency-champion/', lang)}>
-        <img src={asset('/images/ai-challenge-champion.webp')} alt={isEn ? 'Award ceremony at AI business-scenario efficiency challenge (desensitized)' : 'AI 业务场景提效挑战赛冠军颁奖现场（脱敏）'} loading="lazy" />
-        <div>
-          <span class="kicker">{isEn ? 'CLIENT RESULT · CHAMPION' : '辅导成果 · 挑战赛冠军'}</span>
-          <strong>{isEn ? 'Coached company won the AI efficiency challenge' : '辅导企业在 AI 业务场景提效挑战赛夺冠'}</strong>
-          <span class="small muted">{isEn ? 'Desensitized photo and disclosure boundaries' : '脱敏现场图与口径边界说明'}</span>
-        </div>
-        <span class="arrow">→</span>
-      </a>
-      <a class="champion-banner" href={L('/works/ai-scenario-efficiency-champion/', lang)}>
-        <img src={asset('/images/ai-challenge-champion.webp')} alt={isEn ? 'Award ceremony at AI business-scenario efficiency challenge (desensitized)' : 'AI 业务场景提效挑战赛冠军颁奖现场（脱敏）'} loading="lazy" />
-        <div>
-          <span class="kicker">{isEn ? 'CLIENT RESULT · CHAMPION' : '辅导成果 · 挑战赛冠军'}</span>
-          <strong>{isEn ? 'Coached company won the AI efficiency challenge' : '辅导企业在 AI 业务场景提效挑战赛夺冠'}</strong>
-          <span class="small muted">{isEn ? 'Desensitized photo and disclosure boundaries' : '脱敏现场图与口径边界说明'}</span>
-        </div>
-        <span class="arrow">→</span>
-      </a>
-      <h3 style="margin:var(--space-9) 0 var(--space-5)">{H.videoTitle}</h3>
-      <VideoShowcase lang={lang} />
     </div>
   </section>
 
-  <!-- 5. 文章 -->
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <div><span class="eyebrow">{H.articlesEyebrow}</span><h2>{H.articlesTitle}</h2><p class="lead">{H.articlesLead}</p></div>
-        <a class="more-link" href={L('/articles/', lang)}>{H.allArticles} →</a>
-      </div>
-      <div class="card-grid">
-        {articles.slice(0, 6).map(a => (
-          <article class="card">
-            <div class="card-top"><span class="kicker">{a.category}</span><span class="small muted">{a.date}</span></div>
-            <a class="card-title" href={L(`/articles/${a.slug}/`, lang)}>{a.title}</a>
-            <p>{a.summary}</p>
-            <div class="card-foot"><span>{isEn ? `${a.minutes} ${u.minutesRead}` : `约 ${a.minutes} 分钟阅读`}</span><a href={L(`/articles/${a.slug}/`, lang)}>{H.readLink} →</a></div>
-          </article>
+  <section class="section" id="library">
+    <div class="wrap field-layout">
+      <div>
+        <h2>{H.reading}</h2>
+        {articles.map(({data, id}) => (
+          <a class="note-row" href={L(`/articles/${id}/`,lang)}>
+            <span>{data.category} · {data.minutes} {u.minutesRead}</span>
+            <strong>{data.title}</strong>
+          </a>
         ))}
+        <a class="more-link" href={L('/articles/', lang)}>{H.articles} →</a>
+      </div>
+      <div>
+        <h2>{H.open}</h2>
+        {resources.map(([count,title,href,desc]) => (
+          <a class="note-row resource-row" href={L(String(href),lang)}>
+            <strong>{count} {title} →</strong><span>{desc}</span>
+          </a>
+        ))}
+        <a class="more-link" href={L('/links/#free',lang)}>{H.free} →</a>
       </div>
     </div>
-  </section>
-
-  <!-- 6. 开源与橙皮书 -->
-  <section class="section">
     <div class="wrap">
-      <div class="section-head reveal">
-        <div><span class="eyebrow">{H.ossEyebrow}</span><h2>{H.ossTitle}</h2><p class="lead">{H.ossLead}</p></div>
-        <div class="btn-row">
-          <a class="more-link" href={L('/projects/', lang)}>{H.allProjects} →</a>
-          <a class="more-link" href={L('/books/', lang)}>{H.allBooks} →</a>
-        </div>
+      <div class="inventory">
+        <span>{SITE.snapshotDate}</span>
+        {SITE.snapshot.map(s => <span><b>{s.value}</b> {en ? s.labelEn : s.label}</span>)}
+        <a href={L('/evidence/',lang)}>{H.sources} →</a>
       </div>
-      <h3 style="margin-bottom:var(--space-5)">{H.booksMainTitle}</h3>
-      <div class="card-grid-3">
-        {mainBooks.map(b => <EntryCard entry={b} href={entryUrl(b)} lang={lang} />)}
-      </div>
-      <p class="small muted" style="margin-bottom:var(--space-8)">{H.booksOtherA}{otherBooks.map((b, i) => (<>{i > 0 ? ' · ' : ''}<a href={L(entryUrl(b), lang)} style="color:var(--cyan)">{lang === 'en' ? b.en?.title || b.title : b.title}</a></>))}</p>
-      <h3 style="margin-bottom:var(--space-5)">{H.projectsTitle}</h3>
-      <div class="card-grid-3">
-        {projects.map(p => <EntryCard entry={p} href={entryUrl(p)} lang={lang} />)}
-      </div>
-      <p class="small muted"><a href={L('/links/', lang)} style="color:var(--cyan)">{H.linksNote} →</a></p>
     </div>
   </section>
 
-  <!-- 7. 合作与联系 -->
   <section class="section" id="contact">
+    <div class="wrap field-layout">
+      <div>
+        <h2>{H.cooperate}</h2><p>{H.details}</p>
+        <div class="btn-row">
+          {[H.training,H.consulting,H.speaking].map(topic => (
+            <a href={`mailto:${SITE.contacts.businessEmail}?subject=${encodeURIComponent(topic)}`} class="btn btn-ghost" data-open-contact data-topic-label={topic} aria-haspopup="dialog">{topic} →</a>
+          ))}
+        </div>
+        <div class="intro-links">
+          <a href={L('/courses/', lang)}>{en ? 'Courses' : '查看课程'}</a>
+          <a href={L('/about/', lang)}>{H.more}</a>
+          <a href={SITE.contacts.github} target="_blank" rel="noopener">GitHub ↗</a>
+          <a href={SITE.contacts.x} target="_blank" rel="noopener">X ↗</a>
+        </div>
+      </div>
+      <div class="follow">
+        <a href={L('/about/#wechat',lang)} data-open-contact="personal" aria-haspopup="dialog">
+          <img src={asset('/images/wechat-gzh.png')} alt={H.follow} width="152" height="152" loading="lazy" />
+        </a>
+        <div>
+          <h3>{H.follow}</h3>
+          <p>{SITE.contacts.gzh}</p>
+          <a class="more-link" href={L('/about/#wechat',lang)} data-open-contact="personal" aria-haspopup="dialog">{H.wechat} →</a>
+          <a href={`mailto:${SITE.contacts.businessEmail}`}>{SITE.contacts.businessEmail}</a>
+        </div>
+      </div>
+    </div>
     <div class="wrap">
-      <div class="section-head">
-        <div><span class="eyebrow">{H.contactEyebrow}</span><h2>{H.contactTitle}</h2></div>
+      <div class="inventory">
+        <span>{u.friends}</span>
+        {SITE.friends.map(friend => <a href={friend.url} rel="friend noopener" target="_blank">{friend.name} ↗</a>)}
       </div>
-      <h3 style="margin-bottom:var(--space-5)">{H.offerTitle}</h3>
-      <div class="offer-grid" style="margin-bottom:var(--space-10)">
-        {offers.map((o: any) => (
-          <div class="offer">
-            <span class="offer-tag">{o.tag}</span>
-            <h3>{o.title}</h3>
-            <p>{o.desc}</p>
-            {o.kind === 'contact' ? <button class="btn btn-primary" type="button" data-open-contact>{o.cta}</button> : <a class="btn btn-primary" href={o.kind === 'link' ? L('/links/#free', lang) : o.href}>{o.cta} →</a>}
-          </div>
-        ))}
-      </div>
-
-      <div class="contact-grid">
-        <div class="reveal">
-          <h3 style="font-size:var(--text-h3);margin-bottom:var(--space-4)">{H.aboutTitle}</h3>
-          {H.bio.map((p: string) => <p>{p}</p>)}
-          <img class="about-portrait" src={asset('/images/eric-portrait.webp')} alt={SITE.person} width="340" height="453" loading="lazy" style="margin-top:var(--space-5)" />
-          <p class="small muted" style="margin-top:var(--space-5)"><a href={L('/about/', lang)} style="color:var(--cyan)">{H.aboutMore} →</a></p>
-        </div>
-        <div class="contact-block">
-          <h3>{lang === 'zh' ? '联系方式' : 'Contact details'}</h3>
-          <p>{H.wechatLabel}：<button class="copy-btn" type="button" data-copy={SITE.contacts.wechatId} aria-label={u.copyWechat}>{SITE.contacts.wechatId}</button></p>
-          <div class="qr-row" style="margin-bottom:var(--space-5)">
-            <div class="qr-card"><img src={asset('/images/wechat-personal.jpg')} alt={H.personalQr} width="152" height="195" loading="lazy" /><span>{H.personalQr}</span></div>
-            <div class="qr-card"><img src={asset('/images/wechat-gzh.png')} alt={H.gzhQr} width="152" height="152" loading="lazy" /><span>{H.gzhQr}</span></div>
-          </div>
-          <p class="small">{H.bizLabel}<br /><a href={`mailto:${SITE.contacts.businessEmail}`}>{SITE.contacts.businessEmail}</a></p>
-          <p class="small">{H.personalLabel}<br /><a href={`mailto:${SITE.contacts.personalEmail}`}>{SITE.contacts.personalEmail}</a></p>
-          <p class="small"><a href={SITE.contacts.github} rel="noopener" target="_blank">GitHub ↗</a> · <a href={SITE.contacts.x} rel="noopener" target="_blank">X ↗</a></p>
-          <hr class="rule" />
-          <p class="small muted" style="margin-bottom:0"><strong>{H.prepTitle}</strong>{isEn ? ': ' : '：'}{H.prep}</p>
-        </div>
-      </div>
-
-      <div style="margin-top:var(--space-9)">
-        <h3 style="font-size:var(--text-h4);margin-bottom:var(--space-3)">{H.friendTitle}</h3>
-        <ul class="cross-list">
-          {SITE.links.map(l => <li><a href={l.url} rel="noopener" target="_blank">{lang === 'en' ? l.nameEn : l.name} ↗</a></li>)}
-        </ul>
+      <div class="inventory">
+        <span>{H.sites}</span>
+        {SITE.links.map(l => <a href={l.url} rel="noopener" target="_blank">{en ? l.nameEn : l.name} ↗</a>)}
       </div>
     </div>
   </section>

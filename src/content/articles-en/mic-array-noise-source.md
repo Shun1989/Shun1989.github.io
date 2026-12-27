@@ -1,10 +1,10 @@
 ---
-title: "Pinpoint Noise Sources with a Microphone Array in 5 Steps"
+title: "Find Potential Noise Sources in Microphone Array Data"
 date: "2026-07-23"
 category: "Acoustics"
 summary: "Use WorkBuddy to compare beamforming sound-pressure CSV data against local neighbor baselines so normal airflow gradients stop hiding real air leaks."
-words: 2000
-minutes: 12
+words: 1187
+minutes: 6
 ---
 
 Wind noise or a squeak around a door, tailgate or sunroof can defeat three days of single-microphone point checks. A microphone array draws a sound-pressure heatmap, but red on the map does not automatically mean a leak: airflow itself has a pressure gradient. Here is how to use WorkBuddy to read array CSVs against local neighbors and turn a heatmap into a corrective-action list.

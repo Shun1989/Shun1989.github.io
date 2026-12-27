@@ -28,12 +28,12 @@ const sec = (SECTION_TEXT as any)[lang];
 
       <div class="contact-grid" style="margin-bottom:var(--space-9)">
         <div>
-          <img class="about-portrait" src={asset('/images/eric-portrait.webp')} alt={A.portraitAlt} width="340" height="453" />
+          <img class="about-portrait" src={asset('/images/eric-portrait.webp')} alt={A.portraitAlt} width="900" height="1200" />
         </div>
         <div>
           <h2 style="font-size:var(--text-h2);margin-bottom:var(--space-4)">{A.roleLine}</h2>
           {A.paras.map((p: string) => <p>{p}</p>)}
-          <p class="small muted">{isEn ? `Industry identity wording and poster quotes: see ` : '身份表述与海报原文说明见'}<a href={L('/evidence/', lang)} style="color:var(--cyan)">{u.evidenceLink}</a>。</p>
+          <p class="small muted">{isEn ? `Industry identity wording and poster quotes: see ` : '身份表述与海报原文说明见'}<a href={L('/evidence/', lang)} style="color:var(--cyan)">{u.evidenceLink}</a>{isEn ? '.' : '。'}</p>
           <p class="small"><strong>{isEn ? 'Assets' : '其他资料'}</strong>：<a href={L('/links/', lang)} style="color:var(--cyan)">{isEn ? 'Links & downloads' : '友链与资料索引'}</a> · <a href={L('/books/', lang)} style="color:var(--cyan)">{isEn ? 'Orange Books' : '橙皮书'}</a> · <a href={L('/projects/', lang)} style="color:var(--cyan)">{isEn ? 'Projects' : '开源项目'}</a></p>
           <div class="btn-row" style="margin-top:var(--space-6)">
             <a class="btn btn-primary" href={L('/works/', lang)}>{isEn ? 'Case studies' : '看落地案例'}</a>
@@ -42,7 +42,7 @@ const sec = (SECTION_TEXT as any)[lang];
         </div>
       </div>
 
-      <h2 style="margin-bottom:var(--space-5)">{A.contactH}</h2>
+      <h2 id="wechat" style="margin-bottom:var(--space-5)">{A.contactH}</h2>
       <div class="contact-grid" style="margin-bottom:var(--space-9)">
         <div class="contact-block">
           <h3>{A.qrH}</h3>

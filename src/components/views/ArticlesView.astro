@@ -55,7 +55,8 @@ const cats = Array.from(new Set(articles.map(a => a.category)));
       apply(t);
       history.replaceState(null, '', t === 'all' ? location.pathname : '#' + encodeURIComponent(t));
     }));
-    const h = decodeURIComponent(location.hash.slice(1));
+    let h = '';
+    try { h = decodeURIComponent(location.hash.slice(1)); } catch { /* Invalid fragment: keep all topics visible. */ }
     if (h && btns.some(b => (b as HTMLElement).dataset.filter === h)) apply(h);
   </script>
 </Base>

@@ -14,8 +14,10 @@ const { entry, sectionName, sectionUrl, lang = 'zh' } = Astro.props;
 const e = pickEntry(entry, lang);
 const u = t(lang);
 const isEn = lang === 'en';
+const isTalk = entry.slug === '2026-12-26-cost-reduction-summit';
+const needsContact = ['/works/', '/courses/', '/talks/'].includes(sectionUrl);
 ---
-<Base title={e.title} description={e.summary} section={sectionName} publishedTime={entry.date} lang={lang}>
+<Base ogImage={isTalk ? entry.image : undefined} title={e.title} description={e.summary} section={sectionName} publishedTime={entry.date} lang={lang}>
   <section class="page-head">
     <div class="wrap">
       <nav class="crumbs" aria-label={isEn ? 'Breadcrumb' : '面包屑'}>
@@ -39,11 +41,11 @@ const isEn = lang === 'en';
   <div class="page-body">
     <div class="wrap" style="max-width:var(--size-detail)">
       {entry.image && (
-        <img class={entry.imageFull ? 'detail-img' : 'cover-img'} src={asset(entry.image)} alt={isEn ? e.title : (entry.imageFull ? 'AI业务场景提效挑战赛冠军颁奖现场（脱敏）' : e.title)} width={entry.imageFull ? 1600 : undefined} height={entry.imageFull ? 977 : undefined} loading="lazy" />
+        <img class="detail-img" src={asset(entry.image)} alt={isEn ? e.title : (entry.imageFull ? 'AI业务场景提效挑战赛冠军颁奖现场（脱敏）' : e.title)} width={entry.imageFull ? 1600 : 1200} height={entry.imageFull ? 977 : isTalk ? 738 : 461} />
       )}
       {entry.video && (
         <div class="video-card" style="margin-bottom:var(--space-7)">
-          <video controls preload="metadata" poster={entry.poster ? asset(entry.poster) : undefined} aria-label={e.title}>
+          <video controls playsinline preload="none" poster={entry.poster ? asset(entry.poster) : undefined} aria-label={e.title}>
             <source src={asset(entry.video)} type="video/mp4" />
             {isEn ? 'Your browser does not support video playback.' : '浏览器不支持视频播放。'}
           </video>
@@ -66,7 +68,20 @@ const isEn = lang === 'en';
           </section>
         ))}
       </div>
+      {isTalk && (
+        <div class="intro-links">
+          <a href={L('/evidence/#photos',lang)}>{isEn ? 'All three summit photos' : '查看三张现场照片'} →</a>
+          <a href={SITE.evidenceUrl} target="_blank" rel="noopener">{isEn ? 'Event photo stream' : '主办方图片直播'} ↗</a>
+          <a href={asset(SITE.videos[1].src)}>{isEn ? 'Workbench demo · 56s' : '工作台演示 · 56 秒'} →</a>
+        </div>
+      )}
       {e.review && <ReviewBox steps={e.review} checklist={entry.checklist} lang={lang} />}
+      {needsContact && (
+        <div class="btn-row" data-pagefind-ignore>
+          <a class="btn btn-primary" data-open-contact data-topic-label={e.title} aria-haspopup="dialog" href={L('/#contact',lang)}>{isEn ? 'Discuss a similar project' : '聊聊类似需求'}</a>
+          <a class="btn btn-ghost" href={L('/links/#free',lang)}>{isEn ? 'Free resources' : '免费实战资料'}</a>
+        </div>
+      )}
       <CrossLinks urls={entry.related} lang={lang} />
     </div>
   </div>

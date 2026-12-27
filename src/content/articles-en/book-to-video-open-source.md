@@ -1,10 +1,10 @@
 ---
-title: "Book-to-Video in 90 Seconds, Open-Sourced"
+title: "From a Book Excerpt to a Narrated Video with Open-Source Tools"
 date: "2026-07-25"
 category: "Open source"
-summary: "An open-source WorkBuddy Skill that turns a book excerpt script into illustrated narration with subtitles in about 90 seconds, including five real build pitfalls and fixes."
-words: 1900
-minutes: 11
+summary: "An open-source WorkBuddy Skill that turns a book excerpt script into illustrated narration with subtitles, with five pitfalls and fixes."
+words: 1101
+minutes: 6
 ---
 
 **Who it is for**: people running book channels, turning book notes into short videos, or studying AI automation pipelines.
@@ -159,7 +159,7 @@ All five pitfalls are fixed in the code. Pitfall zero is yours: do not expect th
 3. Set key: `export ARK_API_KEY="<your key>"`
 4. Run: `python scripts/generate.py --book "被讨厌的勇气"`
 
-You should have a vertical video roughly 90 seconds later.
+Check the exported vertical video for narration, subtitle timing and missing frames.
 
 ---
 

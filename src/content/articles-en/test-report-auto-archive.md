@@ -3,11 +3,11 @@ title: "Build an Automatic Test Report Archive Pipeline in 14 Days"
 date: "2026-08-06"
 category: "Workflows"
 summary: "A 14-day build for a daily automated test-report pipeline: pull email attachments, run local peak scripts, write indexed digests and survive connector failures."
-words: 2500
-minutes: 15
+words: 1472
+minutes: 8
 ---
 
-Test reports arrive through email attachments, local CSVs and shared docs every day, and someone has to build folders, copy peak values and maintain an index by hand. That takes two or three hours a day. Over 14 days (30 to 60 minutes daily) you can build a local WorkBuddy pipeline that collects today's reports at 8 a.m., extracts key values and writes an indexed digest. You only check exceptions over coffee.
+Test reports arrive through email attachments, local CSVs and shared docs every day, and someone has to build folders, copy peak values and maintain an index by hand. Over 14 days (30 to 60 minutes daily) you can build a local WorkBuddy pipeline that collects today's reports at 8 a.m., extracts key values and writes an indexed digest. You only check exceptions over coffee.
 
 Running once is easy. Running every morning without silent failures is the actual job.
 
@@ -176,13 +176,11 @@ Do Day 1 and Day 2 now in fifteen minutes:
 2. Put a five-row CSV you made up (`id, peak_current, temperature`) in that folder.
 3. Click "立即执行一次" and confirm a digest file appears. No connector needed.
 
-## Lesson from production validation
+## A silent failure in a production report
 
-Years ago on production validation of an actuator program, I collected motor durability reports from eight suppliers every day, in CSV plus PDF. I built date folders by hand and copied peaks into an Excel index. Filing alone cost three hours a day, plus a day every month for roll-up.
+A supplier once renamed the peak current column to `Imax`. The script missed the field without flagging the failure in the daily report.
 
-Once I chained "fetch email -> save -> extract peaks -> update index" into one local pipeline, a hyperlinked digest arrived at 8 a.m. and I only checked exceptions. The only real outage happened when a supplier renamed a CSV column from the Chinese peak label to `Imax`; the script stopped matching and the whole run failed silently. Since then every pipeline I build carries Day 10's fallback rules from day one.
-
-Low-decision, high-repetition, fixed-format jobs belong to automation. People should watch exceptions, not push folders around.
+Test the workflow with a deliberately renamed column. Check that the report flags the missing field, points to the source file and avoids duplicate records after a rerun.
 
 ---
 

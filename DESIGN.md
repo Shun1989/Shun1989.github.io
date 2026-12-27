@@ -1,8 +1,51 @@
-# DESIGN.md — Eric的数字花园 设计系统（v2.0 深色仪器赛博风）
+---
+name: Eric Digital Garden
+colors:
+  primary: "#e8734a"
+  on-primary: "#081320"
+  secondary: "#62c8cf"
+  background: "#070c14"
+  on-background: "#edf3fa"
+  surface: "#101b2c"
+  on-surface: "#b4c4d8"
+  outline: "#93a8c0"
+  accent-hover: "#f28a64"
+  subtle: "#8b9fb7"
+  qr: "#ffffff"
+  on-qr: "#1b2b40"
+  positive: "#78d6a3"
+  panel: "#0b1320"
+  steel-highlight: "#e0f6ff"
+  steel-mid: "#7dabc9"
+  steel-deep: "#26445c"
+  copper-light: "#ffd2a1"
+  copper-deep: "#8d3719"
+typography:
+  display-lg:
+    fontFamily: "Inter, Segoe UI, Microsoft YaHei, sans-serif"
+    fontSize: 64px
+    fontWeight: "700"
+    lineHeight: 74px
+  body-md:
+    fontFamily: "Segoe UI, Microsoft YaHei, sans-serif"
+    fontSize: 16px
+    fontWeight: "400"
+    lineHeight: 27px
+spacing:
+  unit: 8px
+  gutter: 32px
+  touch: 48px
+rounded:
+  sm: 2px
+  md: 4px
+  lg: 8px
+---
+
+# DESIGN.md · Eric的数字花园 v2.1
 
 > 本文件是本站视觉与布局的唯一权威来源。任何新建或修改前端页面的动作，必须先读取本文件与 `~/.workbuddy/skills/frontend-design-guard/SKILL.md`，完成后实际渲染并截图验收。
 >
-> 版本：2.0 · 生效日期：2026-12-27 · 站点：`https://shun1989.github.io/` · 技术栈：Astro 5 静态站 + 原生 CSS（零第三方运行时、零外部字体/CDN）· 双语：`zh` 根路径 + `/en/` 镜像
+> 版本：2.1 · 生效日期：2026-12-27 · 站点：`https://shun1989.github.io/` · 技术栈：Astro 5 静态站 + 原生 CSS（零第三方运行时、零外部字体/CDN）· 双语：`zh` 根路径 + `/en/` 镜像
 
 v2.0 替代 v1.x 的纸白/陶土浅色「编辑档案」风格。变化的原因：品牌叙事转向「郭玉铜的工程 AI 实力」，用户明确要求成熟克制的赛博科技风与高质量动效。保留不变的部分：**IBM Carbon 2x Grid（8px mini unit）几何骨架、Carbon 间距刻度与字阶裁切、关键线对齐纪律、触控下限 48px、Token 单一来源与 CI 检查**。
 
@@ -17,8 +60,8 @@ v2.0 替代 v1.x 的纸白/陶土浅色「编辑档案」风格。变化的原�
 | 底色 | 深墨蓝黑 `--bg-0: #070c14`；交替区块 `--bg-1: #0b1320`；卡片 `--bg-2: #101b2c`；抬升面 `--bg-3: #152338` |
 | 文字 | 一级 `--text-1: #edf3fa`、正文 `--text-2: #b4c4d8`、辅助 `--text-3: #8b9fb7`；正文对底色对比度 > 10:1 |
 | 主强调（行动与品牌） | 品牌陶土信号橙 `--accent: #e8734a`；实心主按钮用橙底 + 深字 `--on-accent: #081320`（对比度约 5:1，避免橙底白字不达标）；hover 用 `--accent-hover: #f28a64` |
-| 次强调（数据、刻度、信号） | 冷青 `--cyan: #62c8cf` 及其低透明底/线；只用于 kicker、刻度标签、链路节点、徽章，不与橙色争夺同一层级 |
-| 线 | 1px `--line`（14% 蓝白）、强调线 `--line-strong`（28%）、青信号线 `--cyan-line`；卡片用细线分层，悬停抬升 `--lift-card`（-4px）并加深色环境阴影 `--elevation-1` |
+| 次强调（数据、刻度、信号） | 冷青 `--cyan: #62c8cf` 及其低透明底/线；只用于 kicker、刻度标签、工程图、徽章，不与橙色争夺同一层级 |
+| 线 | 1px `--line`（14% 蓝白）、强调线 `--line-strong`（28%）、青信号线 `--cyan-line`；卡片用细线分层，悬停强调边框 |
 | 圆角 | `--radius-xs: 2px`（按钮/标签/卡片）、`--radius-sm: 4px`（媒体框/面板）、`--radius-md: 8px`（弹窗面板）；不使用大圆角胶囊卡 |
 | 字体 | 无外部字体下载：标题 `--font-display`（Inter / SF / 系统无衬线，700，字距 -.01em~-0.02em）、正文 `--font-body`、技术与数据 `--font-mono` |
 
@@ -27,46 +70,25 @@ v2.0 替代 v1.x 的纸白/陶土浅色「编辑档案」风格。变化的原�
 ## 2. 几何、间距、字阶与断点（沿用 Carbon）
 
 - **8px mini unit**：间距全部取 `--space-1..13`（2/4/8/12/16/24/32/40/48/64/80/96/160px）；`.wrap` 最大宽 1312px（16 列 × 80 + 2×16），内边距 `--space-6`（24px）。
-- **字阶（仅使用 tokens 中的字号）**：`--text-display` 60px（首屏 H1 桌面）、`--text-display-alt` 48px（首屏 H1 平板）、`--text-h1` 36px（内页 H1 / 首屏 H1 移动）、`--text-h2` 28px、`--text-h3` 20px、`--text-h4` 18px、`--text-metric` 36px（mono 快照数字）、正文 18/16/14px、标签 12px mono。
-- **断点**：仅 Carbon 标准 `1055px`（Large 以下）与 `671px`（Small）两条媒体查询边界。`≥1056px`：首屏双列（1.12fr / .88fr）、卡片 2/3 列、TOC 显示；`672–1055px`：首屏单列、卡片 1 列（`card-grid` 在 `<1056` 变 1 列以保证移动可读，快照/步骤 2 列）、导航折叠为菜单；`<672px`：全部单列、首屏 H1 36px、页脚 1 列。
+- **字阶（仅使用 tokens 中的字号）**：`--text-display` 60px（大字）、`--text-display-alt` 48px（首屏 H1 平板）、`--text-h1` 36px（内页 H1 / 首屏 H1 移动）、`--text-h2` 28px、`--text-h3` 20px、`--text-h4` 18px、`--text-metric` 36px（mono 快照数字）、正文 18/16/14px、标签 12px mono。
+- **断点**：320–360px 仅收紧页头和按钮。主体使用 Carbon 标准 `1055px`（Large 以下）与 `671px`（Small）两条媒体查询边界。`≥1056px`：首屏双列（1fr / 1fr）、卡片 2/3 列、TOC 显示；`672–1055px`：首屏双列、卡片 1 列（`card-grid` 在 `<1056` 变 1 列以保证移动可读，摘要 2 列）、导航折叠为菜单；`<672px`：全部单列、首屏 H1 流式排版、页脚 1 列。
 - **关键线**：`h1/h2`、导语、按钮、图片左边线全部对齐 `.wrap` 的左内边线；卡片底部信息用 `margin-top: auto` 对齐。
 
 ---
 
-## 3. 动效规范（高质量但克制、性能可控）
+## 3. 动效与新变量
 
-| 动效 | 实现 | 参数 token |
-|---|---|---|
-| 首屏扫描线 | `.hero::after` 顶部细青线自上而下缓动循环（opacity 同时淡入淡出） | `--duration-scan: 12s` |
-| 工程链路蓝图 | 右侧 `stage-frame` 内 SVG：旋转外圈刻度环（`transform-origin: center`）+ `stroke-dashoffset` 流动信号线 + 脉冲节点 | `--duration-orbit: 90s`、`--duration-signal: 6s`、`--duration-pulse: 3.2s` |
-| 数据带 | `.ticker-track` 横向无缝 marquee（内容重复两份，`translateX(-50%)`），悬停暂停 | `--duration-marquee: 44s` |
-| 滚动揭示 | `html.js .reveal` 初始 `opacity:0; translateY(24px)`，IntersectionObserver 加 `.in` 后归位；**无 JS 时内容始终可见** | `--transition-slow`（.7s 内），位移 `--reveal-shift` |
-| 卡片高光 | 鼠标位置写入 `--mx/--my`（仅在 `pointer: fine` 与无 reduced-motion 时监听），`radial-gradient` 跟随，叠加边框变色与 `-4px` 位移 | `--lift-card: -4px`、`--transition-base: .3s` |
-| 导航状态 | 滚动后加 `.scrolled` 提升不透明度；`:focus-visible` 青色描边；语言按钮青色描边悬停填充 | `--transition-fast: .18s` |
+以首屏的齿轮工程图为主视觉，沿用深蓝墨色底、细网格、橙色与冷青。只保留外环刻度的缓慢旋转和控件反馈，支持减少动态效果。正文默认可见，去掉持续扫描、跑马灯和指针跟随。键盘焦点使用青色轮廓。按钮与卡片交互过渡 180–200ms。
 
-**硬规则**：
-1. 动画只改 `transform` 与 `opacity`（`stroke-dashoffset` 仅用于一条小型 SVG 路径，成本可忽略）。
-2. `prefers-reduced-motion: reduce` 下关闭全部动画与滚动平滑，`.reveal` 强制可见。
-3. 不引入第三方动效库、不跑常驻 canvas 粒子循环（GPU/CPU 开销与移动端发热风险高）、不用打字机/count-up 冒充科技感。
-4. 所有位移用 token（`vh`/`%` 比例值可用），`check-tokens.mjs` 保证 `global.css` 与 `.astro` 内联样式无硬编码 `px/rem`。
+新增绘图色为 --steel-highlight / --steel-mid / --steel-deep 与 --copper-light / --copper-deep。--text-dim 调亮为 #93a8c0。新增 --size-byline（64px 作者照）、--size-menu-icon（22px 图标）、--size-demo（960px 视频容器），首屏中文移动、英文移动、桌面字号分别使用 --hero-fluid、--hero-en、--hero-lg。具体值以 tokens.css 为准。
 
----
+## 4. 首页与转化路径
 
-## 4. 组件与转化路径结构
-
-- **首页 8 段转化叙事**（`NN / 08` 编号保留）：
-  1. Hero：H1「把 AI 做成研发一线的工程能力」+ 英文镜像 + 定位与事实 + 主 CTA「看落地案例 / Explore case studies」、次 CTA「免费实战资料 / Free toolkit」与建联入口 + 右侧工程链路蓝图仪表 + 身份条（帅照缩略 + 姓名 + 公众号二维码 96px）。
-  2. 可核验数字带（14 / 8 / 3 / 快照 47，注明快照日期与口径链接）。
-  3. 能力三支柱（研发判断、AI 工程化、现场交付）+ 方法四步。
-  4. 代表案例（6 个脱敏案例卡片 + 边界表格 + 第三方证据外链）。
-  5. 现场与演示（峰会大图 + 演示链路四节点 + 2 段视频 + 现场照片说明）。
-  6. 文章精选（10 篇）。
-  7. 开源、橙皮书与三座独立站（主线 5 本橙皮书、8 项目、其他 3 本链接）。
-  8. 合作与联系（三档转化 offer：企业内训与陪跑 / 研发流程 AI 咨询与落地 / 课程、模板与自学路径；联系卡含双邮箱、微信号复制、两张二维码、沟通前准备与安全提示；友链与资料索引入口）。
-- **证据图规则（延续 v1.3）**：证据图用 `.detail-img` 完整显示，不用限高 `object-fit: cover` 裁掉大屏文字；现场照裁去其他人员与共享屏幕 UI，模糊可反查文字。
-- **免费资源条**：`.free-resource` 深色面板版，保留提取码一键复制（`[data-copy]`）与外链 CTA。
-
----
+1. 第一屏交代作者、汽车研发经历与任务。右侧的通用轮系示意只作原理图，与客户产品无关。两个主要入口为演示与案例，资料和合作也能直接访问。
+2. 代表案例先给出深圳峰会现场与照片来源，再展示建模培训、团队内训和冠军辅导的具体问题。完整案例、交付物与公开边界保留在 /works/。
+3. 实操文章、开源工具与手册做精选索引，全部资料从栏目页进入。数字与日期保留在来源入口和证据页。底部提供课程、咨询、演讲及公众号路径。
+4. 文章页提供相关文章与订阅，案例详情提供清单和联系路径。联系与搜索使用原生 dialog。通用演示视频由用户主动播放。证据图按原始比例呈现，保留照片能证明的范围及来源。
+5. 平板使用紧凑双列首屏，小于 672px 时为单列。页头在 1055px 及以下折叠。移动端触控保留 48px。
 
 ## 5. 双语架构与状态一致性
 
@@ -80,7 +102,7 @@ v2.0 替代 v1.x 的纸白/陶土浅色「编辑档案」风格。变化的原�
 ## 6. GitHub Pages 路径与部署适配
 
 - `astro.config.mjs`：`base: process.env.BASE_PATH || '/'`，`site: process.env.SITE_ORIGIN || 'https://shun1989.github.io'`。
-- `src/lib/url.ts` 提供 `BASE`、`asset(path)`、`L(path, lang)`：用户域根部署时输出与原路径一致；项目仓库部署（`/repo/`）时，所有站内链接、图片、视频、清单、图标、Pagefind 资源（`window.__BASE__`）自动带仓库前缀。
+- `src/lib/url.ts` 提供 `BASE`、`asset(path)`、`L(path, lang)`：用户域根部署时输出与原路径一致；项目仓库部署（`/repo/`）时，所有站内链接、图片、视频、清单、图标、Pagefind 资源自动带仓库前缀。
 - `.github/workflows/deploy.yml` 根据仓库名计算 `BASE_PATH`（`<owner>.github.io` → `/`，其余 → `/<repo>/`），并注入 `SITE_ORIGIN`。
 - `sitemap.xml` 含全部 96 URL；`llms.txt` 与 `index.md` 仅按中文权威索引生成；`47` 为快照口径不回改，CI 使用 `EXPECTED_MIN_URLS = 47` 下限断言。
 

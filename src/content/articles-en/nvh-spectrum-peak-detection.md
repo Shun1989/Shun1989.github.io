@@ -1,10 +1,10 @@
 ---
-title: "Spot Anomalous Peaks in NVH Spectrum Screenshots with AI in 3 Minutes"
+title: "How to Check AI-Flagged Peaks in an NVH Spectrum"
 date: "2026-08-21"
 category: "Acoustics"
 summary: "Hand an NVH spectrum screenshot to AI to flag anomalous peaks, frequencies and dB levels, with the threshold rules that stop it from pointing at normal peaks."
-words: 1800
-minutes: 10
+words: 885
+minutes: 5
 ---
 
 Spectrum screenshots, vibration curves and bench reports pile up faster than anyone can inspect them. Counting grid squares by eye on a printout takes half an hour and still misses peaks. This walkthrough shows how to let WorkBuddy read engineering images and, more importantly, how to crop them and write thresholds so it points at the right peak.

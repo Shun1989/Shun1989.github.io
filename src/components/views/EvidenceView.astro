@@ -35,11 +35,11 @@ const linksTo = [L('/talks/2026-12-26-cost-reduction-summit/', lang), L('/works/
       <h2 style="margin:var(--space-9) 0 var(--space-5)">{E.rulesH}</h2>
       <ol>{E.rules.map((r: string) => <li>{r}</li>)}</ol>
 
-      <h2 style="margin:var(--space-9) 0 var(--space-5)">{E.photoH}</h2>
+      <h2 id="photos" style="margin:var(--space-9) 0 var(--space-5)">{E.photoH}</h2>
       <div class="card-grid-3">
         {E.cards.map((c: any, i: number) => (
           <div class="card">
-            <img src={asset(photos[i])} alt={c.alt} width="1200" height="738" loading="lazy" style="border:var(--border-width) solid var(--line);border-radius:var(--radius-xs)" />
+            <img src={asset(photos[i])} alt={c.alt} width={[1200,1200,896][i]} height={[738,461,1000][i]} loading="lazy" style="border:var(--border-width) solid var(--line);border-radius:var(--radius-xs)" />
             <span class="kicker">{c.kicker}</span>
             <a class="card-title" href={linksTo[i]}>{c.title}</a>
             {c.lines.map(([k, v]: string[]) => <p class="small" style="margin-bottom:var(--space-1)"><b style="color:var(--text-1)">{k}</b>{isEn ? ': ' : '：'}{v}</p>)}

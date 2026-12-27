@@ -1,10 +1,10 @@
 ---
-title: "Turn Three Competitor Motor Spec Sheets into a Comparison Table in 15 Minutes"
+title: "Compare Three Motor Datasheets for a Design Review"
 date: "2026-09-01"
 category: "Engineering"
 summary: "Use WorkBuddy to pull motor parameters from three official competitor datasheets, normalize units to metric and cite page numbers so the table can go straight into a design review."
-words: 1900
-minutes: 10
+words: 1197
+minutes: 6
 ---
 
 The review is tomorrow morning and you have been asked for a parameter comparison between your motor and three competitors. Copying numbers out of PDF datasheets by hand is slow, and it is easy to miss the mechanical interface specs. This walkthrough shows how to have WorkBuddy extract and normalize values from official datasheets while citing where every number came from.

@@ -3,8 +3,8 @@ title: "Map an Unfamiliar AUTOSAR Project in 3 Steps"
 date: "2026-07-21"
 category: "Engineering"
 summary: "Do not feed thousands of AUTOSAR files into a model at once. Scan directories to draw a module map first, then read code one directory at a time."
-words: 1700
-minutes: 9
+words: 908
+minutes: 5
 ---
 
 Can you load an entire AUTOSAR project into WorkBuddy and ask for a complete analysis? Short answer: not reliably today. Projects run to thousands of files with tens of thousands of lines of ARXML configuration and deep cross-file references. Dump the whole repository into a model and two things happen: the context window overflows, or the model starts inventing modules that do not exist.

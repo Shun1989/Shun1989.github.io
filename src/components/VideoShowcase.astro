@@ -1,19 +1,34 @@
 ---
 import { SITE } from '../data/site';
-import { asset } from '../lib/url';
-import type { Lang } from '../lib/url';
-interface Props { lang?: Lang; }
-const { lang = 'zh' } = Astro.props;
+import { HOME } from '../data/i18n';
+import { asset, L, type Lang } from '../lib/url';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const en = lang === 'en';
+const video = SITE.videos[1];
 ---
-<div class="video-grid">
-  {SITE.videos.map(v => (
-    <div class="video-card">
-      <video controls preload="metadata" poster={asset(v.poster)} aria-label={lang === 'en' ? v.titleEn : v.title}>
-        <source src={asset(v.src)} type="video/mp4" />
-        {lang === 'en' ? 'Your browser does not support video playback.' : '浏览器不支持视频播放。'}
-      </video>
-      <h3>{lang === 'en' ? v.titleEn : v.title}</h3>
-      <p>{lang === 'en' ? v.descEn : v.desc}</p>
-    </div>
-  ))}
-</div>
+<dialog class="overlay demo-dialog" id="demo" data-pagefind-ignore aria-labelledby="demo-title">
+  <div class="overlay-panel">
+    <button class="overlay-close" type="button" data-close aria-label={HOME[lang].close}>×</button>
+    <h2 id="demo-title">{en ? video.titleEn : video.title}</h2>
+    <video controls playsinline preload="none" width="1280" height="720" aria-labelledby="demo-title">
+      <source src={asset(video.src)} type="video/mp4"/>
+    </video>
+    <p>{en ? video.descEn : video.desc}</p>
+    <a class="more-link" href={L('/works/ai-modeling-training-desensitized/', lang)}>
+      {en ? 'Watch the SOLIDWORKS walkthrough and get the checklist' : '看 SOLIDWORKS 建模实操，下载验收清单'} →
+    </a>
+  </div>
+</dialog>
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#demo')!;
+  const player = dialog.querySelector('video')!;
+  document.querySelector('[data-demo]')?.addEventListener('click', event => {
+    if (!dialog.showModal) return;
+    event.preventDefault();
+    dialog.showModal();
+    player.play().catch(() => { player.controls = true; });
+  });
+  dialog.addEventListener('close', () => player.pause());
+  window.addEventListener('pagehide', () => player.pause());
+</script>

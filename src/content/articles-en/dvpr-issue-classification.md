@@ -1,10 +1,10 @@
 ---
-title: "Classify 50 DVP&R Issues in 10 Minutes for a Review Meeting"
+title: "Classify and Prioritize 50 Issues for a DVP&R Review"
 date: "2026-09-05"
 category: "Engineering"
 summary: "Group a prototype issue list by system, severity and owner, handle missing S/O/D honestly, and compute an RPN-sorted table you can take into a review."
-words: 2100
-minutes: 12
+words: 1372
+minutes: 7
 ---
 
 After a prototype DVP&R run, quality hands you fifty rows of issues. Systems are half filled in, S/O/D have blanks, and "motor group", "motor section" and "e-drive section" are the same team. Your boss wants a risk-ranked review list in the afternoon. Here is how to get it from WorkBuddy in ten minutes without the four classic calculation mistakes.

@@ -1,10 +1,10 @@
 ---
-title: "Pull One Tracking Table from 10 Mixed 8D Reports in 10 Minutes"
+title: "Track Corrective Actions Across 10 Mixed 8D Reports"
 date: "2026-09-23"
 category: "Engineering"
 summary: "Feed ten 8D reports in mixed formats to WorkBuddy to extract root cause, corrective action and verification status, with rules to catch empty root causes."
-words: 2400
-minutes: 14
+words: 1654
+minutes: 9
 ---
 
 Customer complaints pile up into 8D reports in mixed formats: Word and PDF together, fields labeled "Root Cause" in one file and "根本原因" in another, verification status written as closed, under customer confirmation, or left blank. This workflow turns them in one batch into a tracking table, a grouped root-cause table and a management summary that holds up to questioning.
@@ -168,12 +168,6 @@ Save the ten sample blocks as `8d_report_01.docx` through `8d_report_10.docx` an
 On a customer complaint 8D batch for a 12 V micro-motor driver board, the customer sent eight reports at once in mixed Word and PDF formats. Using this extraction method and grouping root causes, I found "equipment parameter" causes in three reports. All three listed "parameter locking" as corrective action, and all three were still "in verification". Checking further, all three came from the same production line and the same crimping station. Parameter locking had been done once and never rolled out horizontally to the other two stations, where parameters were still entered by hand. When the customer asked why defects kept coming after locking parameters, there was no answer in the 8D text: none stated how many stations the fix had been rolled out to.
 
 My rule since then: 8D batch processing must ask two questions, root-cause grouping and whether corrective action was horizontally deployed. One shows which cause repeats; the other shows whether the fix reached sibling lines.
-
-## Industry context
-
-A recall announcement from the State Administration for Market Regulation on September 18 is relevant here: BYD Qin and Tang series, 183,000 vehicles, for batch material anomalies in a brake pedal limit pad that could crack over time and detach, keeping brake lights lit without braking.
-
-Batch material anomalies usually land in 8D reports as material, tooling or process root cause. Whether the corrective action is rolled out to other models in the same batch is exactly the second question your tracking table should force.
 
 ---
 

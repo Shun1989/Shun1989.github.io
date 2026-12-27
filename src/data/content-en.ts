@@ -21,13 +21,13 @@ export const EN_TEXT: Record<string, EntryText> = {
         'Second track: engineering deliverables for micro motors and actuators, from requirements clarification to native-feature 3D modeling, 2D drawings and CAE checks. The point is traceability at each step, not visual spectacle.',
       ]},
       { title: 'Notes on the photos', paragraphs: [
-        'All three photos below were taken by me on site. The first keeps the screen wording intact. The second has the audience in front cropped out; the job title on screen is the organizer’s poster wording, quoted only as evidence. The third shows my workbench after the session with other attendees cropped out.',
+        'The event archive contains three of my photos. The first keeps the screen wording intact. The second has the audience in front cropped out; the job title on screen is the organizer’s poster wording, quoted only as evidence. The third shows my workbench after the session with other attendees cropped out.',
       ]},
     ],
     review: [
       'Open the organizer’s photo stream and verify the event name, date and photos.',
       'Check the two topics against the screen text and note that the job title comes from the poster.',
-      'Watch the embedded generic demo video and confirm only generic geometry appears.',
+      'Watch the linked workbench demo and confirm only generic geometry appears.',
     ],
   },
   'sjtu-ai-for-everyone': {
@@ -51,8 +51,8 @@ export const EN_TEXT: Record<string, EntryText> = {
     ]}],
   },
   'sjtu-speech-club-online-share': {
-    title: 'Online R&D Sharing with SJTU Speech Club',
-    eyebrow: 'Online sharing',
+    title: 'An Online Talk on Automotive R&D for the SJTU Speech Club',
+    eyebrow: 'Online talk',
     status: 'Published',
     summary: 'An online session with students on how AI enters day-to-day automotive engineering work, and what to learn before graduating.',
     practice: 'Break job requirements into concrete tasks so students can see their own gaps.',
@@ -96,10 +96,10 @@ export const EN_TEXT: Record<string, EntryText> = {
     ],
     review: ['Verify date, venue and topics against the screen photos.', 'Audit your own demo deck with the four-column layout and check each input source.'],
   },
-  'ai-modeling-training-desensitized': {
-    title: 'AI Modeling Training at an Auto Parts Company',
-    eyebrow: 'Case · Desensitized',
-    status: 'Desensitized',
+  'ai-modeling-training-anonymized': {
+    title: 'AI-Assisted CAD Training for an Automotive Supplier',
+    eyebrow: 'Case · Anonymized',
+    status: 'Anonymized',
     summary: 'Requirement scoping, modeling training, verification and wrap-up for an engineering team. Only process and method are published; company name, product models and geometry are not.',
     practice: 'Agree on the deliverable the client must sign off before choosing which tool features to teach.',
     deliverable: 'Scoping notes, training outline, modeling verification checklist and wrap-up notes',
@@ -113,14 +113,14 @@ export const EN_TEXT: Record<string, EntryText> = {
     sections: [
       { title: 'Scoping requirements', paragraphs: ['The first distinction is between "knowing the buttons" and "delivering an engineering artifact". Agreement lands on concrete outputs: what comes in, what model comes out, and who confirms it is usable.'] },
       { title: 'Training and verification', paragraphs: ['Training moves in real task segments, and participants repeat each segment in their own environment. Verification checks three things: native features editable, parameter changes rebuild cleanly, and 2D/CAE outputs connect downstream.'] },
-      { title: 'About the generic video', paragraphs: ['The compilation below uses a generic mounting plate to illustrate the workflow. It is unrelated to any client part.'] },
+      { title: 'About the generic video', paragraphs: ['The first two clips show a sample mounting plate and its drawing. The finite element example uses a separate test piece. The timer belongs to each source recording. Bilingual notes replace the terminal log.'] },
     ],
     review: ['Check whether each of the four stages in your own project has a named deliverable.', 'Play the compilation and confirm only generic geometry is shown.', 'Download the checklist and cross-check the modeling verification items.'],
   },
-  'auto-parts-ai-two-tier-training-desensitized': {
+  'auto-parts-ai-two-tier-training-anonymized': {
     title: 'Two-Tier AI Training at an Auto Parts Company',
-    eyebrow: 'Case · Desensitized',
-    status: 'Desensitized',
+    eyebrow: 'Case · Anonymized',
+    status: 'Anonymized',
     summary: 'Parallel tracks for engineers and managers. Delivered a training plan, syllabi, survey questionnaires and a RunBook; only structure and process are public here.',
     practice: 'Engineers practice document processing; managers practice scenario judgment. Both work on the same samples.',
     deliverable: 'Training plan, course syllabi, survey questionnaires and RunBook',
@@ -162,10 +162,10 @@ export const EN_TEXT: Record<string, EntryText> = {
     ]}],
     review: ['Pick a repetitive task of your own and test it against a template input spec.', 'Verify every template states where a human must check.'],
   },
-  'workbuddy-enterprise-coaching-desensitized': {
+  'workbuddy-enterprise-coaching-anonymized': {
     title: 'Hands-On AI Coaching for a Corporate Team',
-    eyebrow: 'Case · Desensitized',
-    status: 'Desensitized',
+    eyebrow: 'Case · Anonymized',
+    status: 'Anonymized',
     summary: 'Staged coaching to bring AI into a development team’s daily work, delivering named outputs and review notes each stage. Only the pacing and method are public.',
     practice: 'Advance one verifiable thing per stage rather than opening fronts you cannot close.',
     deliverable: 'Stage deliverables, operating checklists and review notes',
@@ -185,15 +185,15 @@ export const EN_TEXT: Record<string, EntryText> = {
     review: ['Check each stage produced a deliverable rather than just meeting minutes.', 'Confirm handover materials answer who maintains and who fixes.'],
   },
   'ai-scenario-efficiency-champion': {
-    title: 'Coaching an AI Efficiency Challenge Champion (Desensitized)',
-    eyebrow: 'Case · Desensitized',
-    status: 'Desensitized',
+    title: 'How I Coached a Team That Won an AI Challenge',
+    eyebrow: 'Case · Anonymized',
+    status: 'Anonymized',
     summary: 'A company I coached won its AI business-scenario efficiency challenge. This page separates photo evidence, my personal statement and the method framework already published on this site.',
     practice: 'Define business scenarios to the point of acceptance before picking tools. The trophy belongs to the company; coaching supplies method.',
     deliverable: 'Four-layer coaching method: scenario selection, workflow packaging, team training, verification',
     boundary: 'No company name, competition entry details, internal tool lists, efficiency percentages or headcounts',
     facts: [
-      ['Photo evidence', 'Screen wording "AI业务场景提效挑战赛" and "冠军" (AI business-scenario efficiency challenge, Champion), award ceremony photo (desensitized)'],
+      ['Photo evidence', 'Screen wording "AI业务场景提效挑战赛" and "冠军" (AI business-scenario efficiency challenge, Champion), award ceremony photo (anonymized)'],
       ['My statement', 'Coached by Eric; the company built numerous internal AI use cases using specific methods and tools'],
       ['External result', 'The company won the challenge (consistent with screen wording and my statement)'],
       ['Not provided', 'Event date, organizer name, entry details and tool lists were not provided; refer to the company’s public statements'],
@@ -266,11 +266,11 @@ export const EN_TEXT: Record<string, EntryText> = {
     facts: [
       ['For companies', 'Tiered training, hands-on coaching and template packs'],
       ['For universities', 'SJTU "AI for Everyone, Hands-On" and online sharing'],
-      ['Boundary', 'Clients desensitized; student assignments never published'],
+      ['Boundary', 'Client details removed; student assignments never published'],
     ],
     sections: [{ title: 'Delivery structure', bullets: [
       'Pre-class survey: gather real tasks, file types and acceptance criteria.',
-      'In-class practice: split by role and run desensitized real material live.',
+      'In-class practice: split by role and run anonymized real material live.',
       'Handover: RunBook and review checklists with documented failure handling.',
     ]}],
   },

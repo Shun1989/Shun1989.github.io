@@ -54,7 +54,7 @@
 
   /* 3. Motion (transform / opacity only; globally disabled under reduced-motion) */
   --transition-fast: .18s;
-  --transition-base: .3s;
+  --transition-base: .2s;
   --transition-slow: .45s;
   --duration-signal: 6s;
   --duration-scan: 12s;
@@ -98,7 +98,20 @@
   --text-1: #edf3fa;
   --text-2: #b4c4d8;
   --text-3: #8b9fb7;
-  --text-dim: #6f8199;
+  --text-dim: #93a8c0;
+  --steel-highlight: #e0f6ff;
+  --steel-mid: #7dabc9;
+  --steel-deep: #26445c;
+  --copper-light: #ffd2a1;
+  --copper-deep: #8d3719;
+  --size-byline: 64px;
+  --size-menu-icon: 22px;
+  --size-demo: 960px;
+  --qr-bg: #fff;
+  --qr-ink: #1b2b40;
+  --hero-fluid: clamp(2.25rem, 9.4vw, 3rem);
+  --hero-en: clamp(2rem, 8vw, 3rem);
+  --hero-lg: clamp(3rem, 4.65vw, 4rem);
   --on-accent: #081320;
   --accent: #e8734a;
   --accent-hover: #f28a64;

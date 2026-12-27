@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/postbuild.mjs",
+    "build": "astro build && pagefind --site dist && node scripts/postbuild.mjs",
     "preview": "astro preview",
     "check": "node scripts/check-tokens.mjs && node scripts/check-redlines.mjs && node scripts/check-links.mjs"
   },

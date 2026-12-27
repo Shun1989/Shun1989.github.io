@@ -1,47 +1,97 @@
 ---
-interface Props { lang: 'zh' | 'en'; head: string; live: string; foot: string; labels: string[]; }
-const { lang, head, live, foot, labels } = Astro.props;
-const ticks = Array.from({ length: 48 }, (_, i) => {
-  const deg = i * 7.5;
-  const major = i % 4 === 0;
-  return { deg, y1: major ? 18 : 24, y2: 34, major };
-});
-const nodes = [
-  { x: 95, y: 168, num: '01' },
-  { x: 238, y: 222, num: '02' },
-  { x: 382, y: 148, num: '03' },
-  { x: 525, y: 196, num: '04' },
-];
-const path = nodes.map((n, i) => (i === 0 ? 'M ' : 'L ') + n.x + ' ' + n.y).join(' ');
+import type { Lang } from '../lib/url';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+// Two pitch circles, radii 162 and 81. A schematic, not a production tooth profile.
+const tau = 2 * Math.PI;
+const polar = (radius: number, angle: number) =>
+  [radius * Math.cos(angle), radius * Math.sin(angle)].map(n => +n.toFixed(2));
+const range = (n: number) => Array.from({ length: n }, (_, i) => i);
+const tilt = -.51;
+function gear(id: string, teeth: number, x: number, y: number, rotation: number) {
+  const pitch = teeth * 4.5;
+  const outline = range(teeth).flatMap(i =>
+    [[-.5, -10], [-.32, -10], [-.245, -6.5], [-.13, 8], [.13, 8], [.245, -6.5], [.32, -10]]
+      .map(([offset, height]) => polar(pitch + height, rotation + (i + offset) * tau / teeth))
+  );
+  // Only the forward-facing edges have visible side walls in this projection.
+  const sides = outline.flatMap(([ax, ay], index) => {
+    const [bx, by] = outline[(index + 1) % outline.length];
+    const dx = bx - ax, dy = by - ay;
+    if (dx >= 0) return [];
+    const facing = (-dx - dy * .48) / Math.hypot(dx, dy);
+    const path = `M${ax} ${ay}L${bx} ${by}v46L${ax} ${ay + 46}Z`;
+    return [{ path, light: Math.max(.02, facing * .58).toFixed(2) }];
+  });
+  return { id, x, y, pitch, path: 'M' + outline.join('L') + 'Z', sides, teeth };
+}
+const wheels = [gear('steel', 36, 217, 240, tilt), gear('copper', 18, 217 + Math.cos(tilt) * 243, 240 + Math.sin(tilt) * 243, tilt + Math.PI / 18)];
 ---
-<div class="stage-frame">
-  <div class="stage-head"><span>{head}</span><span class="live">{live}</span></div>
-  <svg class="stage-svg" viewBox="0 0 620 330" role="img" aria-label={head}>
-    <defs>
-      <pattern id="bp-grid" width="24" height="24" patternUnits="userSpaceOnUse">
-        <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(98,200,207,0.09)" stroke-width="1" />
-      </pattern>
-    </defs>
-    <rect width="620" height="330" fill="url(#bp-grid)" />
-    <g class="stage-ring">
-      {ticks.map(t => <line x1="310" y1={t.y1} x2="310" y2={t.y2} transform={`rotate(${t.deg} 310 168)`} stroke={t.major ? 'rgba(98,200,207,0.5)' : 'rgba(98,200,207,0.2)'} stroke-width={t.major ? 1.5 : 1} />)}
+<svg class="stage-svg" viewBox="0 0 640 454" role="img" aria-label={lang === 'zh' ? '通用齿轮传动示意图，36 齿大齿轮与 18 齿小齿轮啮合' : 'Schematic of a 36-tooth gear and an 18-tooth pinion'}>
+  <defs>
+    <linearGradient id="steel" x1="0" x2=".85" y1=".1" y2="1">
+      <stop stop-color="var(--steel-highlight)"/><stop offset=".27" stop-color="var(--steel-mid)"/>
+      <stop offset=".51" stop-color="var(--steel-deep)"/><stop offset=".76" stop-color="var(--steel-mid)"/>
+      <stop offset="1" stop-color="var(--steel-deep)"/>
+    </linearGradient>
+    <linearGradient id="copper" x1=".2" x2=".8" y1="0" y2="1">
+      <stop stop-color="var(--copper-light)"/><stop offset=".35" stop-color="var(--accent-hover)"/>
+      <stop offset=".65" stop-color="var(--copper-deep)"/><stop offset="1" stop-color="var(--accent)"/>
+    </linearGradient>
+    <linearGradient id="bore" x1="0" x2="1" y1=".85" y2=".15">
+      <stop stop-color="var(--steel-deep)"/><stop offset=".65" stop-color="var(--bg-0)"/>
+    </linearGradient>
+    <g id="hole">
+      <circle r="26" fill="url(#bore)" stroke="var(--steel-highlight)" stroke-width="1.4"/>
+      <path d="M-25 7A26 26 0 0 1 25 7A29 29 0 0 0-25 7" fill="var(--bg-0)"/>
+      <circle r="28" fill="none" stroke="var(--bg-1)" stroke-width="1"/>
     </g>
-    <circle cx="310" cy="168" r="112" fill="none" stroke="rgba(146,186,228,0.18)" stroke-width="1" />
-    <circle cx="310" cy="168" r="72" fill="none" stroke="rgba(146,186,228,0.14)" stroke-dasharray="3 5" stroke-width="1" />
-    <path d={path} fill="none" stroke="rgba(232,115,74,0.3)" stroke-width="2" />
-    <path class="stage-flow" d={path} fill="none" stroke="#62c8cf" stroke-width="2.5" />
-    {nodes.map(n => (
-      <g>
-        <circle cx={n.x} cy={n.y} r="14" fill="#0b1320" stroke="#e8734a" stroke-width="2" />
-        <circle cx={n.x} cy={n.y} r="4.5" fill="#e8734a" />
-        <text x={n.x} y={n.y - 28} text-anchor="middle" fill="#8b9fb7" font-family="ui-monospace, monospace" font-size="11">NODE {n.num}</text>
+    <path id="ticks" d={range(120).map(i => 'M' + polar(i % 5 ? 211 : 205, i * tau / 120) + 'L' + polar(216, i * tau / 120)).join('')} />
+  </defs>
+  <g fill="none" stroke="var(--cyan)" stroke-width="1">
+    <g opacity=".36" transform="translate(239 229)">
+      <circle r="201" stroke-dasharray="2 6" />
+      <use href="#ticks" class="stage-ring" />
+      <circle r="192" stroke-opacity=".48" />
+    </g>
+    <path opacity=".36" d="M18 224H616M243 15V438M492 26V384M28 369L568 38" stroke-dasharray="12 5 2 5"/>
+    <path d="M14 54V38h16m584 0h12v16M14 387v16h16m584 0h12v-16" opacity=".58"/>
+  </g>
+  <g transform="translate(9 88) rotate(-7) scale(1 .79)" stroke-linejoin="round">
+    {wheels.slice().reverse().map(w => (
+      <g transform={`translate(${w.x} ${w.y})`} stroke={w.id === 'steel' ? 'var(--steel-highlight)' : 'var(--copper-light)'}>
+        <path d={w.path} transform="translate(0 46)" fill="var(--bg-0)" stroke-width=".8" />
+        <path d={w.sides.map(s => s.path).join('')} fill="var(--bg-1)" stroke="none"/>
+        {w.sides.map(s => <path d={s.path} fill={`url(#${w.id})`} fill-opacity={s.light} stroke-opacity=".64" stroke-width=".9" />)}
+        <path d={w.path} fill={`url(#${w.id})`} stroke-width="1.5" />
+        <g transform={`scale(${w.pitch / 162})`} fill="none">
+          <circle r="148" stroke="var(--bg-1)" stroke-width="1.6"/>
+          <circle r="143" stroke-width="1" />
+          <circle r="134" fill="url(#bore)" stroke-width="2"/>
+          <circle r="126" cy="6" fill={`url(#${w.id})`} stroke-width="1.2" />
+          <circle r="119" cy="6" stroke="var(--bg-0)" />
+          {w.id === 'steel' && range(6).map(i => <use href="#hole" transform={`translate(${polar(91, (i * 60 + 12) * Math.PI / 180)})`} />)}
+          <circle r="59" fill="var(--bg-1)" stroke-width="2"/>
+          <path d="M-53 0a53 53 0 0 0 106 0V-21H-53Z" fill="url(#bore)" stroke-width="1.5" />
+          <g transform="translate(0 -21)">
+            <circle r="53" fill={`url(#${w.id})`} stroke-width="2"/>
+            <circle r="47" stroke-width="1.5" />
+            <path d="M-10 -31V-40H10V-31A33 33 0 1 1-10 -31Z" fill="url(#bore)" stroke-width="2"/>
+            <path d="M-32 8A33 33 0 0 1 32 8A36 36 0 0 0-32 8" fill="var(--bg-0)" stroke="none" />
+          </g>
+          <circle r="162" stroke-dasharray="15 7 3 7" stroke-width="1" opacity=".68" />
+        </g>
       </g>
     ))}
-    <text x="24" y="308" fill="#8b9fb7" font-family="ui-monospace, monospace" font-size="11" letter-spacing="1.5">SYS // VERIFIED CHAIN</text>
-    <text x="596" y="308" text-anchor="end" fill="#62c8cf" font-family="ui-monospace, monospace" font-size="11" letter-spacing="1.5">REPRODUCIBLE</text>
-  </svg>
-  <div class="stage-nodes">
-    {labels.map((lb, i) => <div class="stage-node-item"><span class="idx">0{i + 1}</span><strong>{lb}</strong></div>)}
-  </div>
-  <div class="stage-foot">{foot}</div>
-</div>
+  </g>
+  <g stroke="var(--cyan)" fill="none" stroke-width="1.3">
+    <path d="M120 189L59 105H14M365 273l51 63h111"/>
+    <circle cx="120" cy="189" r="4" fill="var(--cyan)"/><circle cx="365" cy="273" r="4" fill="var(--cyan)"/>
+    <path d="M490 122L536 89h75" stroke="var(--accent-hover)" />
+    <circle cx="490" cy="122" r="4" fill="var(--accent-hover)"/>
+  </g>
+  <g font-family="var(--font-mono)" font-size="15" font-weight="600" fill="var(--cyan)" letter-spacing="1.5">
+    <text x="14" y="94">Z 36</text><text x="562" y="78" fill="var(--accent-hover)">Z 18</text>
+    <text x="420" y="326">i = 2 : 1</text>
+  </g>
+</svg>
