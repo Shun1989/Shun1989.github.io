@@ -41,7 +41,7 @@ const profile = JSON.parse(fs.readFileSync(path.join(root, 'src/data/profile.jso
 const lines = [
   '# Eric的数字花园',
   '',
-  '> 郭玉铜（Eric），' + profile.zh.role + '，常驻上海。拥有 ' + profile.years + ' 年以上汽车零部件研发经验，专注' + profile.zh.fields.join('、') + '。独立讲授汽车智能执行器、电机研发、电动传动声学与 AI 实操，也提供跨领域工作坊。',
+  '> 郭玉铜（Eric），' + profile.zh.position + '，' + profile.zh.mentor + '，' + profile.zh.degree + '。' + profile.zh.role + '，常驻上海。拥有 ' + profile.years + ' 年以上汽车零部件研发经验，专注' + profile.zh.fields.join('、') + '。独立讲授汽车智能执行器、电机研发、电动传动声学与 AI 实操，也提供跨领域工作坊。',
   '',
   '- 课程选题与适合人群：' + publicBase + '/courses/',
   '- Claude Academy 课程结业徽章与核验入口：' + publicBase + '/evidence/#academy',

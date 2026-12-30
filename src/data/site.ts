@@ -9,8 +9,13 @@ const experience = {
   en: profile.years + '+ years in automotive component R&D',
 };
 
+const positions = {
+  zh: [profile.zh.position, profile.zh.mentor].join(' · '),
+  en: [profile.en.position, profile.en.mentor].join(' · '),
+};
+
 export const SITE = {
-  profile, experience, focus,
+  profile, experience, focus, positions,
   name: 'Eric的数字花园',
   nameEn: "ERIC'S DIGITAL GARDEN",
   shortBrand: { zh: 'Eric的数字花园', en: "Eric’s Digital Garden" },
@@ -18,11 +23,10 @@ export const SITE = {
   subtitle: { zh: profile.zh.role, en: profile.en.role },
   person: '郭玉铜（Eric）',
   personShort: { zh: '郭玉铜', en: 'Guo Yutong (Eric)' },
-  identity: { zh: profile.zh.role + ' · 上海', en: profile.en.role + ' · Shanghai' },
   url: 'https://shun1989.github.io',
   description: {
-    zh: '郭玉铜（Eric），' + profile.zh.role + '。' + experience.zh + '，专注' + focus.zh + '。提供汽车智能执行器、电机研发、NVH、Claude Cowork 和 AI 智能体课程、企业内训与咨询。',
-    en: 'Eric Guo, ' + profile.en.role + ' with ' + experience.en + '. Explore actuator and motor design, NVH analysis, Claude Cowork, AI agents and hands-on training.',
+    zh: '郭玉铜（Eric），' + profile.zh.position + '，' + profile.zh.mentor + '，' + profile.zh.degree + '。' + profile.zh.role + '，拥有 ' + experience.zh + '，专注' + focus.zh + '。分享工程案例、课程与企业内训。',
+    en: 'Eric Guo · ' + positions.en + '. ' + profile.en.degree + '. ' + profile.en.role + ' with ' + experience.en + '. Explore actuator design, motors, NVH and AI training.',
   },
   snapshotDate: '2026-12-27',
   snapshot: [

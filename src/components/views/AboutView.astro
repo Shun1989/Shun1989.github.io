@@ -26,7 +26,7 @@ const isEn = lang === 'en';
         <div>
           <h2 style="font-size:var(--text-h2);margin-bottom:var(--space-4)">{A.roleLine}</h2>
           {A.paras.map((p: string) => <p>{p}</p>)}
-          <p class="small muted">{isEn ? `Industry identity wording and poster quotes: see ` : '身份表述与海报原文说明见'}<a href={L('/evidence/', lang)} style="color:var(--cyan)">{u.evidenceLink}</a>{isEn ? '.' : '。'}</p>
+          <p class="small muted">{isEn ? 'For event photos and the original poster text, see ' : '演讲现场照片与主办方海报原文见'}<a href={L('/evidence/', lang)} style="color:var(--cyan)">{u.evidenceLink}</a>{isEn ? '.' : '。'}</p>
           <div class="intro-links">
             {A.trail.map(([label, link]: string[]) => <a href={L(link, lang)}>{label} →</a>)}
           </div>

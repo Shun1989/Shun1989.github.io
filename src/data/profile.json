@@ -1,6 +1,9 @@
 {
   "years": 12,
   "zh": {
+    "position": "研发 AI 负责人",
+    "mentor": "上海交通大学 MEM 企业导师",
+    "degree": "硕士（本硕连读）",
     "role": "汽车零部件研发与 AI 应用专家",
     "ai": ["AI 智能体", "Claude Cowork", "AI 编程", "人机协作与企业 AI 应用"],
     "fields": [
@@ -10,6 +13,9 @@
     ]
   },
   "en": {
+    "position": "R&D AI Lead",
+    "mentor": "Industry Mentor, MEM Program, Shanghai Jiao Tong University",
+    "degree": "Master’s degree (integrated bachelor’s and master’s program)",
     "role": "Automotive R&D and applied AI specialist",
     "ai": ["AI agents", "Claude Cowork", "AI-assisted programming", "Human–agent collaboration and enterprise AI"],
     "fields": [

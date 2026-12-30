@@ -140,7 +140,7 @@ const UI_EN = {
 export const HOME = {
   zh: {
     title: '郭玉铜（Eric）｜' + SITE.profile.zh.role + ' · 课程与内训',
-    byline: SITE.profile.zh.role,
+    byline: SITE.profile.zh.position,
     intro: '我专注于' + SITE.focus.zh + '。现在，我帮团队用 AI 建模、出图、分析试验数据，再逐项复核结果。',
     primary: '看 56 秒演示', secondary: '实战案例', quadrant: '四象限', free: '免费实战资料', contact: '聊聊合作',
     close: '关闭演示',
@@ -167,7 +167,7 @@ export const HOME = {
   },
   en: {
     title: 'Eric Guo · Automotive R&D, applied AI and training',
-    byline: SITE.profile.en.role,
+    byline: SITE.profile.en.position,
     intro: 'I specialize in ' + SITE.focus.en + '. I help teams use AI for CAD, drawings and test data, then check the results.',
     primary: 'Watch the 56s demo', secondary: 'Case studies', quadrant: 'Four quadrants', free: 'Free resources', contact: 'Work with me',
     close: 'Close demo',

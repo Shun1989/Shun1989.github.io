@@ -37,7 +37,11 @@ const resources = [
       <div class="hero-head">
         <a class="byline" href={L('/about/',lang)}>
           <img src={asset('/images/eric-portrait.webp')} alt="" width="64" height="64" fetchpriority="high" />
-          <span><strong>{en ? 'Eric Guo' : '郭玉铜'} <small>{en ? '郭玉铜' : 'Eric Guo'}</small></strong>{H.byline}</span>
+          <span class="byline-profile">
+            <strong>{en ? 'Eric Guo' : '郭玉铜'} <small>{en ? '郭玉铜' : 'Eric Guo'}</small></strong>
+            <span class="byline-roles"><span>{H.byline}</span><span>{SITE.profile[lang].mentor}</span></span>
+            <span class="byline-qualifications"><span>{SITE.profile[lang].role}</span><span>{SITE.profile[lang].degree}</span></span>
+          </span>
         </a>
         <h1><span>{Hero.title[0]}</span> <span>{Hero.title[1]}</span></h1>
         <div class="hero-sub">

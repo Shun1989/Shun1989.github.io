@@ -2,10 +2,9 @@ import { SITE } from './site';
 
 const repos = SITE.snapshot[0].value;
 const books = SITE.snapshot[1].value;
-const zhIntro = '郭玉铜（Eric），' + SITE.profile.zh.role + '，拥有 ' + SITE.experience.zh + '，专注' + SITE.focus.zh + '。';
-const enIntro = 'Eric Guo is an automotive R&D and applied AI specialist with ' + SITE.experience.en + '. His work covers ' + SITE.focus.en + '. ';
+const zhIntro = '郭玉铜（Eric），' + SITE.profile.zh.position + '，' + SITE.profile.zh.mentor + '，' + SITE.profile.zh.degree + '。他是' + SITE.profile.zh.role + '，拥有 ' + SITE.experience.zh + '，专注' + SITE.focus.zh + '。';
+const enIntro = 'Eric Guo is an R&D AI lead and an industry mentor for the MEM program at Shanghai Jiao Tong University. He earned a master’s degree through an integrated bachelor’s and master’s program. He has ' + SITE.experience.en + ' and specializes in ' + SITE.focus.en + '. ';
 
-// Organizer kit (v2.5). Every fact comes from the talk, course and snapshot data on this site.
 export const SPEAKER = {
   zh: {
     eyebrow: 'FOR ORGANIZERS · 主办方资料包',
@@ -17,7 +16,7 @@ export const SPEAKER = {
     invite: '邀请演讲',
     copy: '复制',
     items: [
-      ['头衔', SITE.profile.zh.role],
+      ['头衔', SITE.positions.zh + ' · ' + SITE.profile.zh.degree],
       ['短版简介', zhIntro + '他讲授执行器、电机、NVH 与 AI 智能体实操，帮助团队把设计经验转化为可验证的 AI 工作流程。'],
       ['长版简介', zhIntro
         + '他带队把微电机平台从立项做到量产，也讲授 Claude Cowork、AI 编程与智能体协作。'
@@ -45,7 +44,7 @@ export const SPEAKER = {
     invite: 'Invite me to speak',
     copy: 'Copy',
     items: [
-      ['Title line', SITE.profile.en.role],
+      ['Title line', SITE.positions.en + ' · ' + SITE.profile.en.degree],
       ['Short bio', enIntro + 'He teaches actuator design, motors, NVH and AI agents, helping teams turn engineering judgment into repeatable checks.'],
       ['Long bio', enIntro
         + 'He has led a micro-motor platform from concept to production and teaches Claude Cowork, AI coding and agent workflows. '

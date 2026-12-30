@@ -9,7 +9,7 @@ export const SECTION_TEXT = {
     books: { eyebrow: 'ORANGE BOOKS · 开源手册', title: '橙皮书', lead: '8 本开源手册，拆 Claude Code、Codex、Harness 与任务循环。主线 5 本讲使用方法与实现拆解，另外 3 本是延伸探索。', mainH: '主线 · 5 本', otherH: '其他探索 · 3 本' },
     projects: { eyebrow: 'OPEN SOURCE · 开源项目', title: '开源项目', lead: '从 14 个原创 GitHub 仓库里挑出 8 个代表项目，外加我维护的三座独立站。代码、手册与使用说明全部公开。', sitesH: '三座独立站', siteKicker: '独立站', siteExt: '外部链接 ↗' },
     links: { eyebrow: 'LINKS & RESOURCES', title: '资料与友链', lead: '免费实战资料、16 个公开仓库直达、8 本橙皮书、脱敏清单与演示视频，集中在这里。' },
-    about: { eyebrow: 'ABOUT · 关于我', title: '郭玉铜（Eric）', lead: SITE.profile.zh.role + '。' + SITE.experience.zh + '，专注' + SITE.focus.zh + '。' },
+    about: { eyebrow: 'ABOUT · 关于我', title: '郭玉铜（Eric）', lead: SITE.positions.zh + '。' + SITE.profile.zh.degree + '，拥有 ' + SITE.experience.zh + '，专注' + SITE.focus.zh + '。' },
     evidence: { eyebrow: 'EVIDENCE & METHODOLOGY', title: '证据与来源核验', lead: '可查阅 Claude Academy 课程结业徽章、演讲现场和公开作品记录。涉及企业的案例只公开脱敏后的部分，第三方身份表述保留原始出处。' },
   },
   en: {
@@ -20,7 +20,7 @@ export const SECTION_TEXT = {
     books: { eyebrow: 'ORANGE BOOKS · Open manuals', title: 'Orange Books', lead: 'Eight open manuals on Claude Code, Codex, harness engineering and task loops. Five core titles cover practice and source code; three explore adjacent territory.', mainH: 'Core · 5 books', otherH: 'Explorations · 3 books' },
     projects: { eyebrow: 'OPEN SOURCE · Projects', title: 'Open-source projects', lead: 'Eight flagship projects selected from 14 original GitHub repositories, plus three independent sites I maintain. Code, manuals and docs are all public.', sitesH: 'Three independent sites', siteKicker: 'Independent site', siteExt: 'External ↗' },
     links: { eyebrow: 'LINKS & RESOURCES', title: 'Links & resources', lead: 'The free practice pack, direct links to 16 public repositories, 8 Orange Books, review checklists and demo videos, all in one place.' },
-    about: { eyebrow: 'ABOUT · Biography', title: 'Guo Yutong (Eric)', lead: SITE.profile.en.role + ' with ' + SITE.experience.en + '. My work focuses on ' + SITE.focus.en + '.' },
+    about: { eyebrow: 'ABOUT · Biography', title: 'Guo Yutong (Eric)', lead: SITE.positions.en + '. ' + SITE.profile.en.degree + '. I have ' + SITE.experience.en + ', focusing on ' + SITE.focus.en + '.' },
     evidence: { eyebrow: 'EVIDENCE & METHODOLOGY', title: 'Evidence & sources', lead: 'Explore Claude Academy course badges, talks and open-source work. Client cases are published only in anonymized form, and third-party job titles are cited verbatim.' },
   },
 };
@@ -31,6 +31,9 @@ export const ABOUT_TEXT = {
     summary: [
       ['姓名', '郭玉铜（Eric）'],
       ['城市', '上海'],
+      ['职务', SITE.profile.zh.position],
+      ['导师身份', SITE.profile.zh.mentor],
+      ['学位', SITE.profile.zh.degree],
       ['研发背景', SITE.experience.zh],
       ['专业方向', SITE.focus.zh],
       ['原创仓库', '14 个'],
@@ -75,6 +78,9 @@ export const ABOUT_TEXT = {
     summary: [
       ['Name', 'Guo Yutong (Eric)'],
       ['Base', 'Shanghai, China'],
+      ['Role', SITE.profile.en.position],
+      ['Mentorship', SITE.profile.en.mentor],
+      ['Education', SITE.profile.en.degree],
       ['R&D experience', SITE.experience.en],
       ['Specialties', SITE.focus.en],
       ['Original repos', '14'],
