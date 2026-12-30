@@ -1,0 +1,88 @@
+---
+import { ACTUATOR, evaluateTrain } from '../../lib/engineering';
+import { LAB_PAGES, TRACES } from '../../data/lab';
+import { L, type Lang } from '../../lib/url';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const en = lang === 'en';
+const train = evaluateTrain(ACTUATOR.released);
+const text = en ? {
+  pick: 'Choose a test failure', symptom: 'What the test showed', ai: 'AI first guess', chain: 'Trace', ok: 'Consistent', broken: 'Broken link',
+  verdict: 'What the trace found', action: 'Corrective action', matrix: 'Requirement coverage, Rev B baseline',
+  matrixHead: ['Requirement', 'Design value', 'Test', 'Result'], pass: 'Pass', fail: 'Open',
+  rows: [
+    ['REQ-01 output 24 to 32 rpm', `Ratio ${train.ratio.toFixed(1)}, ${train.outputRpm.toFixed(1)} rpm`, 'T-02', true],
+    ['REQ-02 output torque ≥ 1.5 N·m', `${train.torque.toFixed(2)} N·m`, 'T-03', true],
+    ['REQ-03 move within 1 s at −40 °C, 9 V', 'CALC-05, grease G1', 'T-12', false],
+    ['REQ-04 position accuracy ±1°', `SW-CAL-03, ${train.counts.toFixed(1)} counts per turn`, 'T-07', false],
+    ['REQ-05 noise ≤ 38 dB(A) at 30 cm', `Stage 1 mesh ${Math.round(train.mesh[0])} Hz`, 'T-15', false],
+  ],
+} : {
+  pick: '选择一个试验问题', symptom: '试验现象', ai: 'AI 初判', chain: '追溯链', ok: '一致', broken: '断点',
+  verdict: '追溯结论', action: '纠正措施', matrix: '需求覆盖矩阵（Rev B 基线）',
+  matrixHead: ['需求', '设计值', '试验', '结果'], pass: '通过', fail: '未关闭',
+  rows: [
+    ['REQ-01 输出 24 到 32 rpm', `总传动比 ${train.ratio.toFixed(1)}，${train.outputRpm.toFixed(1)} rpm`, 'T-02', true],
+    ['REQ-02 输出扭矩 ≥ 1.5 N·m', `${train.torque.toFixed(2)} N·m`, 'T-03', true],
+    ['REQ-03 −40 °C、9 V，1 s 内动作', 'CALC-05，润滑脂 G1', 'T-12', false],
+    ['REQ-04 位置精度 ±1°', `SW-CAL-03，${train.counts.toFixed(1)} 计数/转`, 'T-07', false],
+    ['REQ-05 噪声 ≤ 38 dB(A)，30 cm', `第 1 级啮合 ${Math.round(train.mesh[0])} Hz`, 'T-15', false],
+  ],
+};
+const labTitle = (slug: string) => LAB_PAGES.find(page => page.slug === slug)![lang].title;
+---
+<section class="lab trace-lab" aria-labelledby="trace-pick-title">
+  <fieldset class="trace-picker">
+    <legend id="trace-pick-title">{text.pick}</legend>
+    <div class="trace-options">
+      {TRACES.map((trace, index) => (
+        <Fragment>
+          <input class="trace-option" type="radio" name="trace" id={`trace-${trace.id}`} value={trace.id} checked={index === 0} />
+          <label for={`trace-${trace.id}`}>{trace[lang].name}</label>
+        </Fragment>
+      ))}
+    </div>
+    <div class="trace-panels">
+      {TRACES.map(trace => {
+        const T = trace[lang];
+        return (
+          <article class={`trace-panel trace-panel-${trace.id}`} aria-label={T.name}>
+            <div class="trace-head">
+              <div><h2>{text.symptom}</h2><p>{T.symptom}</p></div>
+              <div class="ai-note"><strong>{text.ai}</strong><p>{T.ai}</p></div>
+            </div>
+            <h2>{text.chain}</h2>
+            <ol class="trace-chain">
+              {T.chain.map(([step, detail, ok]) => (
+                <li data-ok={ok ? 'true' : 'false'}>
+                  <span class="trace-step">{step}</span>
+                  <span class="trace-detail">{detail}</span>
+                  <span class={`badge ${ok ? 'green' : ''}`}>{ok ? text.ok : text.broken}</span>
+                </li>
+              ))}
+            </ol>
+            <div class="trace-verdict">
+              <div><h2>{text.verdict}</h2><p>{T.verdict}</p></div>
+              <div><h2>{text.action}</h2><p>{T.action}</p></div>
+            </div>
+            {trace.labs.length > 0 && <div class="intro-links">{trace.labs.map(slug => <a href={L(`/lab/${slug}/`, lang)}>{labTitle(slug)} →</a>)}</div>}
+          </article>
+        );
+      })}
+    </div>
+  </fieldset>
+  <div>
+  <h2>{text.matrix}</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr>{text.matrixHead.map(head => <th scope="col">{head}</th>)}</tr></thead>
+      <tbody>
+        {text.rows.map(([requirement, value, test, ok]) => (
+          <tr><th scope="row">{requirement}</th><td>{value}</td><td>{test}</td><td class={ok ? 'state-ok' : 'state-bad'}>{ok ? text.pass : text.fail}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  </div>
+</section>

@@ -1,16 +1,28 @@
+import profile from './profile.json';
+
+const focus = {
+  zh: profile.zh.fields.slice(0, -1).join('、') + '和' + profile.zh.fields.at(-1),
+  en: new Intl.ListFormat('en', { type: 'conjunction' }).format(profile.en.fields.map(field => field.toLowerCase())),
+};
+const experience = {
+  zh: profile.years + ' 年以上汽车零部件研发经验',
+  en: profile.years + '+ years in automotive component R&D',
+};
+
 export const SITE = {
+  profile, experience, focus,
   name: 'Eric的数字花园',
   nameEn: "ERIC'S DIGITAL GARDEN",
   shortBrand: { zh: 'Eric的数字花园', en: "Eric’s Digital Garden" },
   brandSub: { zh: '郭玉铜 · 研发 AI 实践档案', en: 'GUO YUTONG · ENGINEERING AI' },
-  subtitle: { zh: '研发一线出身的 AI 实践者', en: 'An engineer applying AI where engineering work actually happens' },
+  subtitle: { zh: profile.zh.role, en: profile.en.role },
   person: '郭玉铜（Eric）',
   personShort: { zh: '郭玉铜', en: 'Guo Yutong (Eric)' },
-  identity: { zh: '汽车研发与 AI · 上海', en: 'Automotive engineering & AI · Shanghai' },
+  identity: { zh: profile.zh.role + ' · 上海', en: profile.en.role + ' · Shanghai' },
   url: 'https://shun1989.github.io',
   description: {
-    zh: '郭玉铜（Eric）分享 11 年汽车研发经验，演示如何用 AI 辅助 SOLIDWORKS 建模、整理 8D 报告和复核工程图。提供开源手册、验收清单、企业内训与技术分享。',
-    en: 'Eric Guo shares how automotive teams use AI for SOLIDWORKS modeling, 8D reports and design reviews. Explore demos, checklists, open-source tools and workshops.',
+    zh: '郭玉铜（Eric），' + profile.zh.role + '。' + experience.zh + '，专注' + focus.zh + '。提供汽车智能执行器、电机研发、NVH、Claude Cowork 和 AI 智能体课程、企业内训与咨询。',
+    en: 'Eric Guo, ' + profile.en.role + ' with ' + experience.en + '. Explore actuator and motor design, NVH analysis, Claude Cowork, AI agents and hands-on training.',
   },
   snapshotDate: '2026-12-27',
   snapshot: [
@@ -66,6 +78,7 @@ export const SITE = {
     },
   ],
   nav: [
+    { label: '实验室', labelEn: 'Lab', href: '/lab/' },
     { label: '案例', labelEn: 'Cases', href: '/works/' },
     { label: '文章', labelEn: 'Articles', href: '/articles/' },
     { label: '演讲', labelEn: 'Talks', href: '/talks/' },

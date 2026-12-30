@@ -70,6 +70,120 @@ export const EN_TEXT: Record<string, EntryText> = {
   },
 
   // Works
+  'manufacturing-rd-ai-rollout-desensitized': {
+    title: 'Coaching a Manufacturer’s R&D Team on AI: From Configuration Tables to an Internal Tool Community',
+    eyebrow: 'Case · Anonymized',
+    status: 'Delivered',
+    summary: 'I coached the R&D team of a manufacturing company as it brought AI into daily work. In about six months, configuration tables and quote sheets started to come out in bulk, several R&D departments built an internal AI tool community together, and engineers began teaching their colleagues. This page covers only what has been achieved.',
+    practice: 'Every result states how far it has got: used on projects, live, or handed over.',
+    deliverable: 'R&D tools in use or live, a division of work for R&D AI, an internal AI tool community, a training series and an in-house instructor program',
+    boundary: 'No company name, sub-sector, products, locations, organization chart, staff, internal system names or exact dates. Figures are rounded',
+    facts: [
+      ['Context', 'The R&D organization of a manufacturing company, with several R&D departments taking part'],
+      ['Coaching period', 'About six months'],
+      ['Project use', 'The configuration table tool has been used on more than 10 projects'],
+      ['Internal community', 'Built by several R&D departments, with more than 60 tools, skills and apps listed'],
+      ['Training', 'Nearly 20 open classes, roundtables and focused sessions. The design and simulation sessions drew about 200 attendances'],
+      ['Boundary', 'No company name, sub-sector, products, locations, organization chart, staff, internal system names or exact dates. Figures are rounded'],
+    ],
+    sections: [
+      { title: 'It starts with a configuration change', paragraphs: [
+        'A customer changes one product option. How does the quote change? What has to be redesigned? Which tests must be repeated? Those questions pull in quoting, design and validation at once. The coaching started there, aiming for shorter development cycles, less design rework and lower R&D cost.',
+        'After about six months, the following is in place.',
+      ]},
+      { title: 'What has already changed', bullets: [
+        'Configuration tables: engineers used to enter quantities and look up customer part numbers one by one in PLM. Configuration tables are now generated automatically and have been used on more than 10 projects. Customer part numbers and supply modes can be maintained in bulk, and engineers review every result.',
+        'Cost quotes: a full engineering BOM (EBOM) is split into quote sheets automatically, and row order, quantities and headers all pass their checks.',
+        '3D modeling: two projects completed more than 20 parts with AI-assisted modeling.',
+        'Simulation meshes: a part with many fine features passed the element quality check, yet the mesh did not follow the part surface. An engineer remeshed it against the CAD model, and the department then confirmed the mesh quality of the whole model. AI can produce the first mesh. An engineer still decides whether it is right.',
+      ]},
+      { title: 'Tools in use or live', table: {
+        head: ['Status', 'Tool', 'Result so far'],
+        rows: [
+          ['In use', 'Configuration table generator', 'Used on more than 10 projects, with operator training held'],
+          ['In use', 'Customer part number and supply mode tool', 'Maintains part numbers and supply modes in bulk, used on several projects'],
+          ['In use', 'Cost BOM converter', 'Splits a full EBOM into quote sheets, with all checks passed'],
+          ['Live', 'Regulation monitor', 'Tracks regulation updates automatically'],
+          ['Live', 'Internal AI tool community', 'One place to find tools, post requests and learn'],
+          ['Handed over', 'Project progress and risk reporting client', 'Handed to the department that uses it'],
+        ],
+      }},
+      { title: 'Division of work: AI drafts, engineers sign off', paragraphs: [
+        'Agents are split by purpose. Some parse requirements and generate documents, some gather information, and some handle engineering design and simulation analysis. Standards and project data are served by permission. Whatever the agent, engineers review and sign off its output.',
+        'R&D scenarios are broken down along the process into tasks that can be accepted. A simulation model pre-check, for example, becomes four tasks: check for cracked faces and assembly penetration; check materials and thickness; check contacts, constraints and load cases; and produce a repair list for an engineer to review.',
+      ]},
+      { title: 'The internal tool community: find tools, post requests, learn', bullets: [
+        'Tool library: authors submit a description and verification records, a domain expert reviews them and an administrator approves the listing. More than 60 entries are listed, covering skills, tools, websites, web apps and plugins.',
+        'Request bounties: an engineer posts a need, a colleague takes it on and the requester tests and accepts the result. Bounties have already been delivered.',
+        'Video classroom: engineers record how-to videos, which are published after review.',
+      ]},
+      { title: 'In-house instructors, found in the sessions themselves', paragraphs: [
+        'Nearly 20 sessions ran from tool basics to hands-on work, drawing reading, configuration management and automation. The design and simulation sessions drew about 200 attendances.',
+        'Instructors are found in these sessions. The team collects hard problems, invites colleagues with working tools to present, and asks the best presenters to teach open classes. Engineers have already gone from a roundtable demo to teaching an open class. Topics are set in advance and slides reviewed before class. Afterward, questions are answered in the group chat and practice videos are shared.',
+      ]},
+      { title: 'How the figures are counted', bullets: [
+        'Project counts come from team members’ reports, and the two configuration tools may share projects.',
+        'Labor savings have not been measured, so this page gives no efficiency percentages.',
+      ]},
+    ],
+    review: [
+      'Label each AI result in your team by status: used on projects, live or handed over.',
+      'Break one R&D scenario into tasks that can be accepted, and write down each task’s input, output and reviewer.',
+      'Before a tool is listed, require the author’s verification records and a domain expert’s review.',
+    ],
+  },
+  'domain-expert-ai-coaching-desensitized': {
+    title: 'Coaching a Senior Manufacturing Expert: Years of Tools Turned into Products in a Day and a Night',
+    eyebrow: 'Case · Anonymized',
+    status: 'Anonymized',
+    summary: 'A senior expert in manufacturing spent one intensive day and night learning with me. Using AI agents, he turned more than ten specialist tools he had built over the years into software and set up a video pipeline and his own website. Halfway through, he nearly shipped single-user tools as web apps. How he caught and fixed that is the most reusable lesson.',
+    practice: 'Before handing work to AI, settle the delivery form: for yourself, distributed as a desktop app, or shared by a whole department.',
+    deliverable: 'A video pipeline, more than ten specialist tools turned into products, a personal website, and a way to confirm the delivery form',
+    boundary: 'No name, specialty, employer, website address, tool names or chat text from the expert',
+    facts: [
+      ['Learner', 'A senior expert in manufacturing (anonymized)'],
+      ['Coaching time', 'One intensive day and night'],
+      ['Three skills learned', 'Setting up a video pipeline, turning his own tools into products, and building his own website'],
+      ['Method', 'The superpowers plugin and the Grill me skill for directing AI agents'],
+      ['Result', 'More than ten specialist tools built as software and switched to local desktop clients the same day. His website is live'],
+      ['Boundary', 'No name, specialty, employer, website address, tool names or chat text from the expert'],
+    ],
+    sections: [
+      { title: 'What a day and a night covered', paragraphs: [
+        'This expert has worked in his field for many years and built a set of specialist calculation tools that he only ever used himself. In one intensive day and night, I taught him three things: setting up a video pipeline, turning his tools into products and building his own website.',
+        'All three rest on the same base. The Grill me skill makes the AI keep asking about the requirements and design before it starts, until both sides agree. The superpowers plugin adds workflow skills for brainstorming, planning, test-driven development and debugging, so the agent works to a plan and is checked against tests.',
+      ]},
+      { title: 'What he built', bullets: [
+        'More than ten specialist tools, all developed with AI agents. He judged whether each one calculated correctly.',
+        'One lead agent handed out the work, and several development tasks ran in parallel.',
+        'His website is live, and the content keeps being updated.',
+      ]},
+      { title: 'The step that nearly went wrong: desktop tools built as web apps', paragraphs: ['All of these tools were first built as web apps. The same day, he realized the mistake: the tools are for his own use and for desktop distribution, so they should be local clients. The rule I gave him is simple. You only need a web app when everyone in a company or department shares it. The two forms differ like this.'], table: {
+        head: ['', 'Local desktop client', 'Web app'],
+        rows: [
+          ['Who uses it', 'You, or users of the desktop version', 'Everyone in a company or department'],
+          ['Data', 'Stored mainly on the computer, works offline', 'Stored on a server, needs accounts and permissions'],
+          ['Licensing', 'One code per machine, suited to desktop distribution', 'Per account or per team'],
+          ['Updates', 'Ship a new installer', 'Update the server once for everyone'],
+          ['Extra work', 'Installer and license checks', 'Servers, backups, permissions and ongoing operations'],
+        ],
+      }, after: ['The fix was easy because the core calculations and golden samples (reference cases used to check results) had always been kept apart from the interface. Only the outer layer had to change. The lesson is that the delivery form is part of the requirement and has to be settled before work is handed to AI.'] },
+      { title: 'Why a day and a night was enough', paragraphs: [
+        'This expert already knew the domain. What each tool calculates, and how to tell a right answer from a wrong one, comes from his years of experience. He was missing only the ability to turn that experience into software, and AI agents filled that gap. It is the move from the bottom-left to the bottom-right of the four quadrants on the home page.',
+        'Time limited this session to three skills. With two to three days, I can help people in manufacturing learn to direct AI agents of all kinds and build what they want from their own knowledge and experience.',
+      ]},
+      { title: 'How the results are reported', bullets: [
+        'The results come from the learner’s feedback. I keep the chat record, which contains personal details and is not published.',
+        'The coaching time and what was taught are my own account.',
+        'Later completion and release of these clients have not been verified.',
+      ]},
+    ],
+    review: [
+      'For each tool you want to build, write down who uses it, where it runs, where its data lives, and how it is licensed and updated.',
+      'Before handing work to AI, use questioning in the style of Grill me to put the delivery form into the requirement.',
+      'Keep the core calculations and golden samples separate, with the interface and installer as their own layer.',
+    ],
+  },
   'summit-live-practice': {
     title: 'How I Prepared a Live Summit Demo',
     eyebrow: 'Case · Public retrospective',
@@ -96,7 +210,7 @@ export const EN_TEXT: Record<string, EntryText> = {
     ],
     review: ['Verify date, venue and topics against the screen photos.', 'Audit your own demo deck with the four-column layout and check each input source.'],
   },
-  'ai-modeling-training-anonymized': {
+  'ai-modeling-training-desensitized': {
     title: 'AI-Assisted CAD Training for an Automotive Supplier',
     eyebrow: 'Case · Anonymized',
     status: 'Anonymized',
@@ -117,7 +231,7 @@ export const EN_TEXT: Record<string, EntryText> = {
     ],
     review: ['Check whether each of the four stages in your own project has a named deliverable.', 'Play the compilation and confirm only generic geometry is shown.', 'Download the checklist and cross-check the modeling verification items.'],
   },
-  'auto-parts-ai-two-tier-training-anonymized': {
+  'auto-parts-ai-two-tier-training-desensitized': {
     title: 'Two-Tier AI Training at an Auto Parts Company',
     eyebrow: 'Case · Anonymized',
     status: 'Anonymized',
@@ -162,7 +276,7 @@ export const EN_TEXT: Record<string, EntryText> = {
     ]}],
     review: ['Pick a repetitive task of your own and test it against a template input spec.', 'Verify every template states where a human must check.'],
   },
-  'workbuddy-enterprise-coaching-anonymized': {
+  'workbuddy-enterprise-coaching-desensitized': {
     title: 'Hands-On AI Coaching for a Corporate Team',
     eyebrow: 'Case · Anonymized',
     status: 'Anonymized',

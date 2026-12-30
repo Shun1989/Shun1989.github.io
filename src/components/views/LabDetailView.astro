@@ -1,0 +1,59 @@
+---
+import Base from '../../layouts/Base.astro';
+import CrossLinks from '../CrossLinks.astro';
+import GearLab from '../lab/GearLab.astro';
+import NvhLab from '../lab/NvhLab.astro';
+import TraceLab from '../lab/TraceLab.astro';
+import { LAB_PAGES, type LabSlug } from '../../data/lab';
+import { t } from '../../data/i18n';
+import { L, type Lang } from '../../lib/url';
+
+interface Props { slug: LabSlug; lang: Lang }
+const { slug, lang } = Astro.props;
+const en = lang === 'en';
+const u = t(lang);
+const index = LAB_PAGES.findIndex(page => page.slug === slug);
+const page = LAB_PAGES[index];
+const P = page[lang];
+const next = LAB_PAGES[(index + 1) % LAB_PAGES.length];
+const labName = en ? 'Engineering lab' : '工程实验室';
+const related: Record<LabSlug, string[]> = {
+  'gear-train': ['/works/ai-modeling-training-desensitized/', '/works/engineer-ai-agent-template/', '/articles/competitor-motor-spec-compare/'],
+  'nvh-spectrum': ['/articles/nvh-spectrum-peak-detection/', '/articles/mic-array-noise-source/', '/projects/autoacoustics-pro/'],
+  traceability: ['/articles/dvpr-issue-classification/', '/articles/8d-report-tracking-table/', '/articles/test-report-auto-archive/'],
+};
+const note = en
+  ? 'Calculated in your browser from illustrative parameters. The numbers show how to check a design. They are not a replacement for a project calculation or a physical test.'
+  : '数据在浏览器里按示例参数计算，用来演示复核方法，不能代替具体项目的计算书和实物试验。';
+---
+<Base title={P.title} description={P.lead} lang={lang}>
+  <section class="page-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label={en ? 'Breadcrumb' : '面包屑'}>
+        <a href={L('/', lang)}>{u.homeCrumb}</a><span aria-hidden="true">/</span><a href={L('/lab/', lang)}>{labName}</a><span aria-hidden="true">/</span><span aria-current="page">{P.title}</span>
+      </nav>
+      <span class="eyebrow">{P.area}</span>
+      <h1>{P.title}</h1>
+      <p class="lead" style="margin-top:var(--space-4)">{P.lead}</p>
+    </div>
+  </section>
+  <div class="page-body">
+    <div class="wrap">
+      {slug === 'gear-train' && <GearLab lang={lang} />}
+      {slug === 'nvh-spectrum' && <NvhLab lang={lang} />}
+      {slug === 'traceability' && <TraceLab lang={lang} />}
+      <p class="small muted lab-note">{note}</p>
+      <div class="lab-next">
+        <a class="btn btn-primary" href={L(`/lab/${next.slug}/`, lang)}>{next[lang].title} →</a>
+        <a class="btn btn-ghost" href={L('/lab/#drawing-check', lang)}>{en ? 'Drawing sync exercise' : '图纸同步练习'}</a>
+      </div>
+      <div class="cta-strip" data-pagefind-ignore>
+        <p>{en ? 'Want to run this check on your own project? Tell me where the work slows down, and we can work out how to test it.' : '想拿自己的项目跑一遍这个检查？告诉我卡在哪一步，我们一起看怎么验证。'}</p>
+        <div class="btn-row">
+          <a class="btn btn-ghost" href={L('/#contact', lang)} data-open-contact="consulting" data-topic-label={P.title} aria-haspopup="dialog">{en ? 'Bring my project' : '拿我的项目聊聊'}</a>
+        </div>
+      </div>
+      <CrossLinks urls={related[slug]} lang={lang} />
+    </div>
+  </div>
+</Base>

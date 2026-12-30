@@ -1,7 +1,17 @@
+import { LAB_PAGES } from './lab';
+
 export interface Section {
   title: string;
   paragraphs?: string[];
   bullets?: string[];
+  table?: { head: string[]; rows: string[][] };
+  after?: string[];
+}
+
+export interface Dialogue {
+  title: string;
+  note: string;
+  lines: [string, string][];
 }
 
 export interface EntryText {
@@ -15,6 +25,7 @@ export interface EntryText {
   review?: string[];
   deliverable?: string;
   boundary?: string;
+  dialogue?: Dialogue;
 }
 
 export interface Entry {
@@ -39,6 +50,7 @@ export interface Entry {
   repo?: string;
   deliverable?: string;
   boundary?: string;
+  dialogue?: Dialogue;
   en?: EntryText;
 }
 
@@ -141,6 +153,170 @@ export const talks: Entry[] = [
 ];
 
 export const works: Entry[] = [
+  {
+    slug: 'manufacturing-rd-ai-rollout-desensitized',
+    title: '辅导一家制造企业落地研发 AI：从配置表到内部工具社区',
+    eyebrow: '落地案例 · 脱敏',
+    date: '2026-12-28',
+    status: '已落地',
+    statusTone: 'green',
+    summary: '我辅导一家制造企业的研发团队把 AI 用进日常工作。半年里，配置表和报价单已经能批量生成，几个研发部门一起建起了内部 AI 工具社区，工程师也开始给同事上课。本页只写已经做到的部分。',
+    practice: '每项成果都写清楚做到了哪一步：已有项目在用、已经上线，还是已经交接。',
+    deliverable: '已投用和上线的研发工具、研发 AI 分工方式、内部 AI 工具社区、系列培训与内部讲师机制',
+    boundary: '不出现企业名称、细分行业、产品、地点、组织架构、人员、内部系统名称和具体日期，数字做了取整',
+    facts: [
+      ['企业背景', '一家制造企业的研发体系，多个研发部门参与'],
+      ['辅导周期', '约半年'],
+      ['项目使用', '配置表工具已用于 10 个以上项目'],
+      ['内部社区', '多个研发部门共建，已上架 60 余款工具、技能和应用'],
+      ['培训', '近 20 场公开课、圆桌会和专场，设计与仿真专场累计约 200 人次参加'],
+      ['公开边界', '不出现企业名称、细分行业、产品、地点、组织架构、人员、内部系统名称和具体日期，数字做了取整'],
+    ],
+    sections: [
+      {
+        title: '从一次配置变更讲起',
+        paragraphs: [
+          '客户改了一项产品配置，报价怎么调？设计哪里要改？哪些试验要重做？这几个问题会同时牵动报价、设计和验证三个团队。辅导从这里切入，目标是缩短开发周期，减少设计返工，降低研发成本。',
+          '半年下来，下面这些已经做到了。',
+        ],
+      },
+      {
+        title: '已经改变的工作',
+        bullets: [
+          '配置表：过去要在 PLM 里逐件填用量、查客户零件号。现在配置表自动生成，已用于 10 个以上项目，客户零件号与供货方式也能批量维护，结果由工程师复核。',
+          '成本报价：整份工程物料清单（EBOM）自动拆成多张报价页，行序、用量和表头全部通过校验。',
+          '三维建模：两个项目用 AI 辅助完成了二十余个零件的三维建模。',
+          '仿真网格：一个细小结构很多的零件，网格通过了单元质量检查，却没有贴合零件表面。工程师对照数模重划后，部门确认了整套模型的网格质量。AI 可以先把网格划出来，对不对还要工程师判断。',
+        ],
+      },
+      {
+        title: '已投用和上线的工具',
+        table: {
+          head: ['状态', '工具', '已取得的结果'],
+          rows: [
+            ['投入使用', '配置表自动生成', '已用于 10 个以上项目，配套操作培训已开展'],
+            ['投入使用', '客户零件号与供货方式维护', '批量维护零件号和供货方式，已用于多个项目'],
+            ['投入使用', '成本 BOM 自动转换', '整份 EBOM 自动拆成报价页，校验全部通过'],
+            ['已上线', '法规监控', '自动跟踪法规更新'],
+            ['已上线', '内部 AI 工具社区', '找工具、提需求、学操作的统一入口'],
+            ['已交接', '项目进度与风险填报客户端', '已移交使用部门'],
+          ],
+        },
+      },
+      {
+        title: '分工方式：AI 出初稿，工程师签发',
+        paragraphs: [
+          'Agent 按用途分工，有的解析需求、生成文档，有的整理信息，有的做工程设计和仿真分析。标准和项目资料按权限调用。不管哪一类 Agent，交付物都由工程师复核签发。',
+          '研发场景按流程逐个拆到能验收的任务。以仿真模型预检为例，拆成 4 项：查破面和装配穿透；核对材料与板厚；检查接触、约束和载荷工况；生成修模清单，交工程师复核。',
+        ],
+      },
+      {
+        title: '内部工具社区：找工具、提需求、学操作',
+        bullets: [
+          '工具库：作者提交说明和验证记录，业务专家复核、管理员审批后上架。已上架 60 余款，包括技能、工具、网站、Web 应用和插件。',
+          '需求悬赏：工程师发需求，同事揭榜开发，需求方试用验收。已有悬赏完成交付。',
+          '视频课堂：工程师录制操作视频，审核后发布，供同事回看。',
+        ],
+      },
+      {
+        title: '内部讲师：从分享现场里找',
+        paragraphs: [
+          '近 20 场课程从工具入门讲到业务实操、图纸识读、配置管理和自动化协作，设计与仿真专场累计约 200 人次参加。',
+          '讲师从分享现场里找。先征集难题，再请有作品的同事上台展示，讲得好的就请来主讲公开课。已有工程师从圆桌会上的一次演示，走到了公开课的讲台。选题提前定，课件开课前审，课后在群里答疑、分享跟练视频。',
+        ],
+      },
+      {
+        title: '口径说明',
+        bullets: [
+          '项目数来自成员填报，两款配置工具的使用项目可能重叠。',
+          '节省了多少人工没有实测，本页不写效率百分比。',
+        ],
+      },
+    ],
+    review: [
+      '把团队的 AI 成果逐项标出状态：已有项目在用、已上线、已交接。',
+      '把一个研发场景拆成能验收的任务，写清每项的输入、输出和复核人。',
+      '工具上架前，要有作者的验证记录和业务专家的复核。',
+    ],
+    checklist: '/checklists/rd-ai-rollout.txt',
+    related: ['/works/engineer-ai-agent-template/', '/lab/traceability/', '/articles/department-knowledge-base/', '/articles/8d-report-tracking-table/'],
+  },
+  {
+    slug: 'domain-expert-ai-coaching-desensitized',
+    title: '辅导一位制造业资深专家：一天一夜，把多年积累的工具做成产品',
+    eyebrow: '落地案例 · 脱敏',
+    date: '2026-12-28',
+    status: '脱敏案例',
+    statusTone: 'clay',
+    summary: '一位制造业的资深专家跟我集中学了一天一夜。他用 AI Agent 把自己多年积累的十余个专业工具做成了软件，还搭起了视频生产线和个人独立站。中途他差点把单机工具做成 Web 应用，这一步怎么发现、怎么纠正，是这次最值得复用的经验。',
+    practice: '派活给 AI 之前，先问清交付形态：自己用、单机分发，还是给整个部门共用。',
+    deliverable: '视频生产线、十余个专业工具的产品化、个人独立站，以及交付形态确认方法',
+    boundary: '不出现专家的姓名、专业方向、所在企业、网站地址、工具名称和聊天记录原文',
+    facts: [
+      ['学员', '一位制造业资深专家（已脱敏）'],
+      ['辅导时长', '一天一夜的集中辅导'],
+      ['学会的三项能力', '搭建视频生产线，把自己的工具做成产品，自己搭建个人独立站'],
+      ['方法底座', 'superpowers 插件加 Grill me 技能，驾驭 AI Agent'],
+      ['成果', '十余个专业工具做成软件，当天改为本地客户端，个人独立站已上线'],
+      ['公开边界', '不出现专家的姓名、专业方向、所在企业、网站地址、工具名称和聊天记录原文'],
+    ],
+    sections: [
+      {
+        title: '一天一夜教了什么',
+        paragraphs: [
+          '这位专家在自己的领域做了很多年，手里攒了一批专业计算工具，一直只是自己用。集中辅导一天一夜，我教了他三件事：搭视频生产线，把自己的工具做成产品，自己建个人独立站。',
+          '三件事用的是同一套底座。Grill me 技能让 AI 在动手前反复追问需求和设计，直到双方理解一致。superpowers 插件提供头脑风暴、写计划、测试驱动和调试等工作流技能，让 Agent 按计划推进、按测试验收。',
+        ],
+      },
+      {
+        title: '他做出了什么',
+        bullets: [
+          '十余个专业工具全部交给 AI Agent 开发，他负责判断算得对不对。',
+          '一个主 Agent 统一派活，多个开发任务并行推进。',
+          '个人独立站已经上线，内容还在持续更新。',
+        ],
+      },
+      {
+        title: '差点走错的一步：单机工具做成了 Web 应用',
+        paragraphs: ['这批工具一开始都按 Web 应用开发。当天他就发现不对：工具是自己用、单机分发的，应该做本地客户端。我给他的判断标准很简单，只有给公司或部门所有人共用，才需要做 Web 应用。两种形态的差别如下。'],
+        table: {
+          head: ['', '本地个人客户端', 'Web 应用'],
+          rows: [
+            ['给谁用', '自己，或单机版用户', '公司或部门的所有人'],
+            ['数据', '主要存在本机，可以离线使用', '存在服务器，需要账号和权限'],
+            ['授权', '一机一码，适合单机分发', '按账号或团队开通'],
+            ['更新', '重新发布安装包', '服务器更新，所有人同步'],
+            ['额外工作', '安装包和授权校验', '服务器、备份、权限管理和日常运维'],
+          ],
+        },
+        after: [
+          '改起来不费事，因为核心计算逻辑和金样（用来对照结果的标准样例）一直和界面分开保存，只需要换一层外壳。教训是，交付形态也是需求的一部分，派活给 AI 之前就要定下来。',
+        ],
+      },
+      {
+        title: '为什么一天一夜够用',
+        paragraphs: [
+          '这位专家本来就懂业务。工具该算什么、结果怎么判断对错，靠的是他多年的经验。缺的只是把经验写成软件的能力，AI Agent 正好补上这一块。这就是首页四象限里，从左下角走到右下角的一步。',
+          '受时间限制，这次只讲了三项能力。如果有 2 到 3 天，我可以带制造业的同行系统掌握驾驭各类 AI Agent 的方法，用自己的知识和经验做出想做的东西。',
+        ],
+      },
+      {
+        title: '口径说明',
+        bullets: [
+          '成果来自学员的反馈。聊天记录由我保存，含个人信息，不公开。',
+          '辅导时长和教学内容是我的描述。',
+          '这些客户端后续的完成度和发布情况未核实。',
+        ],
+      },
+    ],
+    review: [
+      '列出你想做的每个工具，写清给谁用、在哪里运行、数据存在哪里、怎么授权和更新。',
+      '派活给 AI 之前，用 Grill me 一类的追问，把交付形态写进需求。',
+      '把核心计算逻辑和金样单独保存，界面和安装方式另做一层。',
+    ],
+    checklist: '/checklists/expert-coaching.txt',
+    related: ['/works/engineer-ai-agent-template/', '/courses/enterprise-and-campus-training/', '/projects/ai-trainer-skill/', '/lab/'],
+  },
   {
     slug: 'summit-live-practice',
     title: '峰会现场演示的方法复盘',
@@ -634,7 +810,8 @@ export const allEntries: Entry[] = [...talks, ...works, ...courses, ...books, ..
 
 for (const e of allEntries) {
   const en = EN_TEXT[e.slug];
-  if (en) e.en = en;
+  if (!en) throw new Error("Missing English entry for " + e.slug);
+  e.en = en;
 }
 
 export function entryUrl(entry: Entry): string {
@@ -646,7 +823,7 @@ export function entryUrl(entry: Entry): string {
 }
 
 export function pickEntry(e: Entry, lang: 'zh' | 'en'): EntryText {
-  return lang === 'en' && e.en ? e.en : { title: e.title, eyebrow: e.eyebrow, status: e.status, summary: e.summary, practice: e.practice, facts: e.facts, sections: e.sections, review: e.review, deliverable: e.deliverable, boundary: e.boundary };
+  return lang === 'en' && e.en ? e.en : { title: e.title, eyebrow: e.eyebrow, status: e.status, summary: e.summary, practice: e.practice, facts: e.facts, sections: e.sections, review: e.review, deliverable: e.deliverable, boundary: e.boundary, dialogue: e.dialogue };
 }
 
 export const urlTitles = new Map<string, string>();
@@ -656,6 +833,8 @@ urlTitles.set('/evidence/', '证据与来源核验'); urlTitlesEn.set('/evidence
 urlTitles.set('/about/', '关于我'); urlTitlesEn.set('/about/', 'About');
 urlTitles.set('/links/', '友链与资料'); urlTitlesEn.set('/links/', 'Links & resources');
 urlTitles.set('/', '首页'); urlTitlesEn.set('/', 'Home');
+urlTitles.set('/lab/', '工程实验室'); urlTitlesEn.set('/lab/', 'Engineering lab');
+for (const page of LAB_PAGES) { urlTitles.set(`/lab/${page.slug}/`, page.zh.title); urlTitlesEn.set(`/lab/${page.slug}/`, page.en.title); }
 
 export function titleForUrl(u: string, lang: 'zh' | 'en'): string {
   return lang === 'en' ? (urlTitlesEn.get(u) || u) : (urlTitles.get(u) || u);

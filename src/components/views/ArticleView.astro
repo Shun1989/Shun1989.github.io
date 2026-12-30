@@ -60,9 +60,15 @@ const sectionLabel = isEn ? 'Articles' : '文章';
       )}
       <div>
         <div class="article-body"><Content /></div>
+        <div class="cta-strip" data-pagefind-ignore>
+          <p>{isEn ? 'Facing the same problem in your team? Send me a note about your case.' : '你的团队也遇到这个问题？把你的情况发给我，一起看看怎么做。'}</p>
+          <div class="btn-row">
+            <a class="btn btn-ghost" href={L('/#contact', lang)} data-open-contact="need" data-topic-label={entry.data.title} aria-haspopup="dialog">{isEn ? 'Discuss this article' : '聊聊这篇里的问题'}</a>
+          </div>
+        </div>
         <div class="intro-links" data-pagefind-ignore>
           <a href={L('/links/#checklists',lang)}>{isEn ? 'Download review checklists' : '下载验收清单'} →</a>
-          <a href={L('/about/#wechat',lang)} data-open-contact="personal" aria-haspopup="dialog">{isEn ? 'Follow Eric on WeChat' : '关注公众号'} →</a>
+          <a href={L('/about/#wechat',lang)} data-open-contact="follow" aria-haspopup="dialog">{isEn ? 'Follow Eric on WeChat' : '关注公众号'} →</a>
           <a href={asset('/rss.xml')}>{u.rssLink}</a>
         </div>
         <CrossLinks urls={related} heading={u.crossTitleMethods} lang={lang} />

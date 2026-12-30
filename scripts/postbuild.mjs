@@ -24,6 +24,7 @@ const urls = allLogical.filter(u => u !== '/en' && !u.startsWith('/en/'));
 
 const groups = [
   ['首页与栏目', urls.filter(u => u === '/' || /^\/([^/]+)\/$/.test(u))],
+  ['工程实验室（通用教学示例）', urls.filter(u => u.startsWith('/lab/') && u !== '/lab/')],
   ['文章', urls.filter(u => u.startsWith('/articles/') && u !== '/articles/')],
   ['演讲', urls.filter(u => u.startsWith('/talks/') && u !== '/talks/')],
   ['落地案例（脱敏）', urls.filter(u => u.startsWith('/works/') && u !== '/works/')],
@@ -36,13 +37,19 @@ const publicBase = origin + basePrefix;
 const robotsFile = path.join(dist, 'robots.txt');
 fs.writeFileSync(robotsFile, fs.readFileSync(robotsFile, 'utf8').replace(/^Sitemap: .+$/m, 'Sitemap: ' + publicBase + '/sitemap.xml'));
 
+const profile = JSON.parse(fs.readFileSync(path.join(root, 'src/data/profile.json'), 'utf8'));
 const lines = [
   '# Eric的数字花园',
   '',
-  '> 郭玉铜（Eric）｜研发 AI 实践者，常驻上海。11 年+ 汽车研发背景（微电机与智能执行器），现在把 AI 接进建模、文档与报告流程，并把验证过的流程写成模板、课程与开源手册。本站收录脱敏落地案例、公开演讲、自研课程、橙皮书、开源项目与公众号精选文章。',
+  '> 郭玉铜（Eric），' + profile.zh.role + '，常驻上海。拥有 ' + profile.years + ' 年以上汽车零部件研发经验，专注' + profile.zh.fields.join('、') + '。独立讲授汽车智能执行器、电机研发、电动传动声学与 AI 实操，也提供跨领域工作坊。',
+  '',
+  '- 课程选题与适合人群：' + publicBase + '/courses/',
+  '- Claude Academy 课程结业徽章与核验入口：' + publicBase + '/evidence/#academy',
   '',
   '- 中文网站：' + publicBase + '/',
+  '- 工程实验室（齿轮参数、NVH 频谱、需求追溯、图纸同步，均为通用教学示例）：' + publicBase + '/lab/',
   '- English mirror：' + publicBase + '/en/',
+  '- 邀请演讲的主办方资料包（讲师名片、头衔、长短版简介、照片和可讲主题）：' + publicBase + '/talks/#speaker-kit',
   '- GitHub：https://github.com/Shun1989',
   '- X：https://x.com/Eric_201505',
   '- 公众号：Eric的数字花园',

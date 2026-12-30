@@ -1,0 +1,42 @@
+---
+import badges from '../data/academy.json';
+import { L, asset, type Lang } from '../lib/url';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const en = lang === 'en';
+const groups = [
+  { name: en ? 'AI fluency' : 'AI 能力与边界', keys: ['foundations','ai-limits','builders','claude'] },
+  { name: en ? 'Programming and tools' : 'AI 编程与工具连接', keys: ['code-action','code','mcp','platform'] },
+  { name: en ? 'Collaboration and rollout' : '人机协作与企业应用', keys: ['cowork','teams','enterprise','tag'] },
+];
+---
+<section id="academy" class="academy" aria-labelledby="academy-title">
+  <h2 id="academy-title">{en ? 'Claude Academy course badges' : 'Claude Academy 课程结业徽章'}</h2>
+  <p class="section-lead">{en
+    ? `${badges.length} course completion badges issued to Eric Guo in November and December 2026. Each link opens the verification address printed on the badge.`
+    : `2026 年 11 月至 12 月，我完成了 Claude Academy 的 ${badges.length} 门课程。徽章署名为 Eric Guo，点击可前往对应的官方核验页。`}</p>
+  {groups.map(group => (
+    <div class="badge-group">
+      <h3>{group.name}</h3>
+      <ul>
+        {group.keys.map(key => {
+          const badge = badges.find(item => item.key === key)!;
+          return (
+            <li>
+              <a href={badge.url} rel="noopener noreferrer" target="_blank">
+                <img src={asset('/images/academy/' + badge.key + '.png')} width="3300" height="2250" loading="lazy" decoding="async" alt="" />
+                <strong lang="en">{badge.title}</strong>
+                <span><time datetime={badge.date}>{badge.date}</time>{en ? 'Verify ↗' : '核验 ↗'}</span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  ))}
+  <div class="intro-links">
+    <a href={L('/courses/#applied-ai',lang)}>{en ? 'Explore AI courses' : '查看 AI 专业课'} →</a>
+    <a href={L('/lab/',lang)}>{en ? 'Try an engineering exercise' : '动手做工程验证'} →</a>
+  </div>
+</section>

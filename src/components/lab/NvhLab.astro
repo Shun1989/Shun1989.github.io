@@ -1,0 +1,181 @@
+---
+import { CAMPBELL_BOX, ORDERS, STRUT, SPECTRUM_BOX, campbellX, campbellY, crossingRpm, nvhPeaks, placePeaks, spectrumPath, spectrumX, spectrumY } from '../../lib/engineering';
+import { NVH_LABELS } from '../../data/lab';
+import type { Lang } from '../../lib/url';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const en = lang === 'en';
+const names = NVH_LABELS[lang];
+const start = STRUT.slowRpm;
+const reference = STRUT.motorRpm;
+const text = en ? {
+  controls: 'Speed and labels', speed: 'Motor speed', reference: `The grey trace was recorded at ${reference} rpm, mid-stroke. The blue trace follows the slider.`,
+  mode: 'Peak labels', ai: 'AI first pass', review: 'Engineering review', aiTitle: 'AI first pass',
+  aiText: `The AI looked at one trace at ${reference} rpm. It took the tallest peak at ${STRUT.resonance} Hz for the stage 1 planetary mesh and suggested changing the tooth profile. Move the slider and watch whether that label moves with the gears.`,
+  spectrum: 'Sound pressure spectrum 30 cm from the strut', campbell: 'Campbell diagram, frequency in Hz against motor speed in rpm', legendRef: `${reference} rpm reference`, legendNow: 'Current speed',
+  table: ['Peak', 'Order', `At ${reference} rpm`, 'At current speed', 'Moves with speed?', 'Review'], yes: 'Yes', no: 'No',
+  verdicts: { rotation: 'Check armature balance', mesh2: 'Gear mesh, follows speed', mesh1: 'Gear mesh, follows speed', mesh1Hot: 'Gear mesh near 820 Hz, amplified by {x} dB', commutation: 'Brushes and commutator', resonance: 'Fixed frequency. Check the tube modes' },
+  crossing: 'Crossing', hz: 'Hz', db: 'dB', rpm: 'rpm',
+} : {
+  controls: '转速与标注', speed: '电机转速', reference: `灰色谱线在 ${reference} rpm、开门中段采集。蓝色谱线随滑块变化。`,
+  mode: '峰值标注', ai: 'AI 初判', review: '工程复核', aiTitle: 'AI 初判',
+  aiText: `AI 只看了 ${reference} rpm 这一条谱线，把最高的 ${STRUT.resonance} Hz 判成 1 级行星啮合，建议修改齿形。拖动滑块，看这个标签会不会跟着齿轮走。`,
+  spectrum: '距撑杆 30 cm 的声压频谱', campbell: '坎贝尔图，纵轴为频率 (Hz)，横轴为电机转速 (rpm)', legendRef: `${reference} rpm 参考`, legendNow: '当前转速',
+  table: ['峰值', '阶次', `${reference} rpm 时`, '当前转速', '随转速移动', '复核结论'], yes: '是', no: '否',
+  verdicts: { rotation: '查电枢动平衡', mesh2: '啮合阶次，随转速移动', mesh1: '啮合阶次，随转速移动', mesh1Hot: '啮合阶次靠近 820 Hz，被放大 {x} dB', commutation: '查电刷与换向器', resonance: '频率固定，查外管模态' },
+  crossing: '交叉点', hz: 'Hz', db: 'dB', rpm: 'rpm',
+};
+const orderText = (id: string) => {
+  const order = ORDERS.find(item => item.id === id)?.order;
+  return order ? String(Number(order.toFixed(2))) : '—';
+};
+const refPeaks = nvhPeaks(reference);
+const nowPeaks = nvhPeaks(start);
+const placed = placePeaks(start);
+const baseLevel = (id: string) => ORDERS.find(item => item.id === id)?.level ?? 58;
+const verdict = (id: string, level: number) => id === 'mesh1' && level - baseLevel(id) > 1 ? text.verdicts.mesh1Hot.replace('{x}', (level - baseLevel(id)).toFixed(0)) : text.verdicts[id as keyof typeof text.verdicts];
+const ticksF = [0, 500, 1000, 1500, 2000];
+const ticksDb = [20, 30, 40, 50, 60, 70];
+const ticksRpm = [5600, 6400, 7200, 8000, 8800];
+const crossX = campbellX(crossingRpm), crossY = campbellY(STRUT.resonance);
+const lineEnd = (order: number) => {
+  const rpm = Math.min(CAMPBELL_BOX.maxRpm, CAMPBELL_BOX.maxFrequency / order * 60);
+  return [campbellX(rpm), campbellY(order * rpm / 60)];
+};
+---
+<section class="lab nvh-lab" data-nvh-lab aria-labelledby="nvh-controls-title">
+  <script type="application/json" data-nvh-text set:html={JSON.stringify({ text, names, orders: Object.fromEntries(ORDERS.map(item => [item.id, item.order])) })} />
+  <div class="lab-grid nvh-top">
+    <div class="lab-controls">
+      <h2 id="nvh-controls-title">{text.controls}</h2>
+      <div class="field">
+        <label for="nvh-rpm">{text.speed}</label>
+        <output for="nvh-rpm" data-out="rpm">{start} rpm</output>
+        <input type="range" id="nvh-rpm" min={CAMPBELL_BOX.minRpm} max={CAMPBELL_BOX.maxRpm} step="50" value={start} aria-describedby="nvh-reference" />
+      </div>
+      <p class="small muted" id="nvh-reference">{text.reference}</p>
+      <fieldset class="segmented two">
+        <legend>{text.mode}</legend>
+        <div class="seg-row">
+          <input type="radio" name="nvh-mode" id="nvh-mode-ai" value="ai" />
+          <label for="nvh-mode-ai">{text.ai}</label>
+          <input type="radio" name="nvh-mode" id="nvh-mode-review" value="review" checked />
+          <label for="nvh-mode-review">{text.review}</label>
+        </div>
+      </fieldset>
+      <div class="ai-note">
+        <strong>{text.aiTitle}</strong>
+        <p>{text.aiText}</p>
+      </div>
+    </div>
+    <figure class="lab-figure spectrum-figure">
+      <div class="chart-scroll">
+      <svg viewBox="0 0 720 330" role="img" aria-labelledby="nvh-spectrum-caption" data-spectrum>
+        {ticksF.map((value, index) => <g class="tick"><path d={`M${spectrumX(value)} ${SPECTRUM_BOX.top}V${SPECTRUM_BOX.bottom}`} /><text x={spectrumX(value)} y={SPECTRUM_BOX.bottom + 18} text-anchor={index === ticksF.length - 1 ? 'end' : 'middle'}>{index === ticksF.length - 1 ? `${value} ${text.hz}` : value}</text></g>)}
+        {ticksDb.map(value => <g class="tick"><path d={`M${SPECTRUM_BOX.left} ${spectrumY(value)}H${SPECTRUM_BOX.right}`} /><text x={SPECTRUM_BOX.left - 8} y={spectrumY(value) + 4} text-anchor="end">{value}</text></g>)}
+        <text x="14" y={SPECTRUM_BOX.top + 4} class="axis-unit">{text.db}</text>
+        <path d={`M${spectrumX(STRUT.resonance)} ${SPECTRUM_BOX.top}V${SPECTRUM_BOX.bottom}`} class="resonance-band" />
+        <path d={spectrumPath(reference)} class="trace-ref" />
+        <path d={spectrumPath(start)} class="trace-now" data-trace />
+        <g data-peaks>
+          {placed.map(peak => (
+            <g class={`peak peak-${peak.id}`} data-peak={peak.id}>
+              <path class="leader" d={`M${peak.x.toFixed(1)} ${peak.y.toFixed(1)}V${peak.labelY.toFixed(1)}`} />
+              <circle cx={peak.x.toFixed(1)} cy={peak.y.toFixed(1)} r="4" />
+              <text x={peak.labelX.toFixed(1)} y={(peak.labelY - 6).toFixed(1)} text-anchor="middle">{names[peak.id as keyof typeof names]}</text>
+            </g>
+          ))}
+        </g>
+      </svg>
+      </div>
+      <figcaption id="nvh-spectrum-caption">{text.spectrum} <span class="key key-ref">{text.legendRef}</span> <span class="key key-now">{text.legendNow}</span></figcaption>
+    </figure>
+  </div>
+  <div class="lab-grid nvh-bottom">
+    <figure class="lab-figure campbell-figure">
+      <div class="chart-scroll">
+      <svg viewBox="0 0 460 300" role="img" aria-labelledby="nvh-campbell-caption" data-campbell>
+        {ticksRpm.map((value, index) => <g class="tick"><path d={`M${campbellX(value)} ${CAMPBELL_BOX.top}V${CAMPBELL_BOX.bottom}`} /><text x={campbellX(value)} y={CAMPBELL_BOX.bottom + 18} text-anchor="middle">{index === ticksRpm.length - 1 ? `${value} ${text.rpm}` : value}</text></g>)}
+        {ticksF.map(value => <g class="tick"><path d={`M${CAMPBELL_BOX.left} ${campbellY(value)}H${CAMPBELL_BOX.right}`} /><text x={CAMPBELL_BOX.left - 8} y={campbellY(value) + 4} text-anchor="end">{value}</text></g>)}
+        <path d={`M${CAMPBELL_BOX.left} ${campbellY(STRUT.resonance)}H${CAMPBELL_BOX.right}`} class="resonance-line" />
+        {ORDERS.map(item => {
+          const [x, y] = lineEnd(item.order);
+          return <g class={`order order-${item.id}`}><path d={`M${campbellX(CAMPBELL_BOX.minRpm)} ${campbellY(item.order * CAMPBELL_BOX.minRpm / 60)}L${x} ${y}`} /><text x={x - 4} y={y - 6} text-anchor="end">{names[item.id as keyof typeof names]}</text></g>;
+        })}
+        <circle cx={crossX} cy={crossY} r="7" class="crossing" />
+        <text x={crossX + 10} y={crossY + 20} class="crossing-text">{text.crossing} {Math.round(crossingRpm)} {text.rpm}</text>
+        <path d={`M${campbellX(start)} ${CAMPBELL_BOX.top}V${CAMPBELL_BOX.bottom}`} class="speed-line" data-speed-line />
+      </svg>
+      </div>
+      <figcaption id="nvh-campbell-caption">{text.campbell}</figcaption>
+    </figure>
+    <div class="table-wrap">
+      <table class="peak-table">
+        <thead><tr>{text.table.map(head => <th scope="col">{head}</th>)}</tr></thead>
+        <tbody>
+          {refPeaks.map(peak => {
+            const now = nowPeaks.find(item => item.id === peak.id)!;
+            return (
+              <tr data-row={peak.id}>
+                <th scope="row">{names[peak.id as keyof typeof names]}</th>
+                <td>{orderText(peak.id)}</td>
+                <td>{Math.round(peak.frequency)} Hz</td>
+                <td data-cell="now">{Math.round(now.frequency)} Hz</td>
+                <td data-cell="moves">{peak.id === 'resonance' ? text.no : text.yes}</td>
+                <td data-cell="verdict">{verdict(peak.id, now.level)}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { CAMPBELL_BOX, campbellX, nvhPeaks, placePeaks, spectrumPath, STRUT, ORDERS } from '../../lib/engineering';
+
+  const root = document.querySelector<HTMLElement>('[data-nvh-lab]');
+  if (root) {
+    const { text, names } = JSON.parse(root.querySelector('[data-nvh-text]')!.textContent || '{}');
+    const slider = root.querySelector<HTMLInputElement>('#nvh-rpm')!;
+    const trace = root.querySelector<SVGPathElement>('[data-trace]')!;
+    const speedLine = root.querySelector<SVGPathElement>('[data-speed-line]')!;
+    const baseLevel = (id: string) => ORDERS.find(item => item.id === id)?.level ?? 58;
+    const aiNames: Record<string, string> = { resonance: names.aiResonance, mesh1: names.aiMesh };
+    const render = () => {
+      const rpm = Number(slider.value);
+      const mode = root.querySelector<HTMLInputElement>('[name="nvh-mode"]:checked')?.value || 'review';
+      root.querySelector('[data-out="rpm"]')!.textContent = `${rpm} rpm`;
+      slider.setAttribute('aria-valuetext', `${rpm} rpm`);
+      trace.setAttribute('d', spectrumPath(rpm));
+      speedLine.setAttribute('d', `M${campbellX(rpm)} ${CAMPBELL_BOX.top}V${CAMPBELL_BOX.bottom}`);
+      for (const peak of placePeaks(rpm)) {
+        const group = root.querySelector<SVGGElement>(`[data-peak="${peak.id}"]`)!;
+        const dot = group.querySelector('circle')!;
+        const label = group.querySelector('text')!;
+        group.querySelector('.leader')!.setAttribute('d', `M${peak.x.toFixed(1)} ${peak.y.toFixed(1)}V${peak.labelY.toFixed(1)}`);
+        dot.setAttribute('cx', peak.x.toFixed(1));
+        dot.setAttribute('cy', peak.y.toFixed(1));
+        label.setAttribute('x', peak.labelX.toFixed(1));
+        label.setAttribute('y', (peak.labelY - 6).toFixed(1));
+        const wrong = mode === 'ai' && peak.id in aiNames;
+        label.textContent = wrong ? aiNames[peak.id] : names[peak.id];
+        group.toggleAttribute('data-wrong', wrong);
+      }
+      for (const peak of nvhPeaks(rpm)) {
+        const row = root.querySelector(`[data-row="${peak.id}"]`)!;
+        row.querySelector('[data-cell="now"]')!.textContent = `${Math.round(peak.frequency)} Hz`;
+        const gain = peak.level - baseLevel(peak.id);
+        row.querySelector('[data-cell="verdict"]')!.textContent = peak.id === 'mesh1' && gain > 1 ? text.verdicts.mesh1Hot.replace('{x}', gain.toFixed(0)) : text.verdicts[peak.id];
+        row.toggleAttribute('data-hot', peak.id === 'mesh1' && gain > 1);
+      }
+      root.toggleAttribute('data-ai', mode === 'ai');
+      root.toggleAttribute('data-near', Math.abs(rpm - STRUT.resonance / ORDERS[2].order * 60) < 400);
+    };
+    slider.addEventListener('input', render);
+    root.querySelectorAll('[name="nvh-mode"]').forEach(radio => radio.addEventListener('change', render));
+    render();
+  }
+</script>

@@ -4,8 +4,34 @@ const menu = document.querySelector<HTMLButtonElement>('#menu-toggle')!;
 const header = document.querySelector<HTMLElement>('#site-header')!;
 const search = document.querySelector<HTMLDialogElement>('#search-overlay')!;
 const contact = document.querySelector<HTMLDialogElement>('#contact-overlay')!;
-const compose = document.querySelector<HTMLAnchorElement>('#compose')!;
 const searchButton = document.querySelector<HTMLButtonElement>('#open-search')!;
+
+// Day and night themes. The <meta name="color-scheme"> holds "light dark" (follow the system) or the visitor's override.
+const THEME_KEY = 'edc-theme';
+const scheme = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
+const themeColors = Array.from(document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]'));
+const systemDark = matchMedia('(prefers-color-scheme: dark)');
+const BAR = { light: '#f5f7fa', dark: '#070c14' } as const;
+function applyTheme(stored: string | null) {
+  const pinned = stored === 'light' || stored === 'dark' ? stored : null;
+  if (scheme) scheme.content = pinned || 'light dark';
+  themeColors.forEach(meta => { meta.content = BAR[pinned || (meta.media.includes('dark') ? 'dark' : 'light')]; });
+}
+function readTheme() {
+  try { return localStorage.getItem(THEME_KEY); } catch { return null; }
+}
+applyTheme(readTheme());
+document.querySelector('#theme-toggle')?.addEventListener('click', () => {
+  const current = scheme?.content;
+  const system = systemDark.matches ? 'dark' : 'light';
+  const shown = current === 'light' || current === 'dark' ? current : system;
+  const target = shown === 'dark' ? 'light' : 'dark';
+  // Choosing the system's own scheme undoes the override instead of pinning it.
+  const store = target === system ? null : target;
+  try { if (store) localStorage.setItem(THEME_KEY, store); else localStorage.removeItem(THEME_KEY); } catch {}
+  applyTheme(store);
+});
+window.addEventListener('storage', e => { if (e.key === THEME_KEY) applyTheme(e.newValue); });
 
 document.querySelectorAll<HTMLElement>('[data-lang-toggle]').forEach(link => {
   link.addEventListener('click', () => {
@@ -41,48 +67,139 @@ document.querySelectorAll<HTMLDialogElement>('dialog.overlay').forEach(dialog =>
   });
 });
 
-const tabs = Array.from(contact.querySelectorAll<HTMLButtonElement>('[role=tab]'));
-function selectTab(selected: HTMLButtonElement) {
-  tabs.forEach(tab => {
-    const active = tab === selected;
-    tab.tabIndex = active ? 0 : -1;
-    tab.setAttribute('aria-selected', String(active));
-    document.getElementById(tab.getAttribute('aria-controls')!)!.hidden = !active;
-  });
-  selected.focus({ preventScroll: true });
+const viewer = document.querySelector<HTMLDialogElement>('#image-viewer')!;
+const viewerContent = viewer.querySelector<HTMLElement>('.viewer-content')!;
+const viewerSize = viewer.querySelector<HTMLButtonElement>('.viewer-size')!;
+const viewerSwitch = viewer.querySelector<HTMLButtonElement>('.viewer-switch')!;
+let activeView: HTMLAnchorElement | null = null;
+function setDetail(zoomed: boolean) {
+  viewerContent.classList.toggle('is-zoomed', zoomed);
+  viewerSize.setAttribute('aria-pressed', String(zoomed));
+  viewerSize.textContent = zoomed ? (en ? 'Fit image' : '查看全图') : (en ? 'Zoom in 2×' : '放大细节 2×');
+  if (zoomed) {
+    viewerContent.scrollLeft = (viewerContent.scrollWidth - viewerContent.clientWidth) / 2;
+    viewerContent.scrollTop = (viewerContent.scrollHeight - viewerContent.clientHeight) / 2;
+    viewerContent.focus({ preventScroll: true });
+  }
 }
-tabs.forEach((tab, i) => {
-  tab.addEventListener('click', () => selectTab(tab));
-  tab.addEventListener('keydown', e => {
-    const pos = new Map([['ArrowLeft', i - 1], ['ArrowRight', i + 1], ['Home', 0], ['End', tabs.length - 1]]).get(e.key);
-    if (pos === undefined) return;
-    e.preventDefault();
-    selectTab(tabs[(pos + tabs.length) % tabs.length]);
+viewerSize.addEventListener('click', () => setDetail(!viewerContent.classList.contains('is-zoomed')));
+function showImage(link: HTMLAnchorElement) {
+  const image = link.querySelector('img')!;
+  viewer.dataset.view = link.dataset.view;
+  viewer.querySelector('h2')!.textContent = link.dataset.title || image.alt;
+  const enlarged = image.cloneNode() as HTMLImageElement;
+  enlarged.loading = 'eager';
+  viewerContent.replaceChildren(enlarged);
+  viewerContent.tabIndex = link.dataset.view === 'model' ? 0 : -1;
+  if (link.dataset.choice) {
+    activeView = link;
+    const assembled = link.dataset.choice.endsWith('-assembly');
+    viewerSwitch.textContent = en
+      ? (assembled ? 'Exploded view' : 'Assembled view')
+      : (assembled ? '看爆炸图' : '看整机');
+  }
+  setDetail(false);
+}
+viewerSwitch.addEventListener('click', () => {
+  const other = activeView?.closest('fieldset')?.querySelector<HTMLAnchorElement>('.render-choice:not(:checked) + label + a');
+  if (!other?.dataset.choice) return;
+  const choice = document.getElementById(other.dataset.choice) as HTMLInputElement;
+  choice.checked = true;
+  showImage(other);
+});
+document.querySelectorAll<HTMLAnchorElement>('a[data-view]').forEach(link => {
+  link.addEventListener('click', event => {
+    if (!viewer.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    showImage(link);
+    viewer.showModal();
   });
 });
+viewer.addEventListener('close', () => {
+  viewerContent.replaceChildren();
+  activeView?.focus({ preventScroll: true });
+  activeView = null;
+});
+
+// Contact flow: a reason (intent) plus the page being read produce a ready-made opening message.
+type ContactData = {
+  intents: Record<string, string>; templates: Record<string, string>;
+  page: string; site: string; note: string; subjectSite: string; emails: Record<string, string>;
+};
+const C = JSON.parse(contact.dataset.contact || '{}') as ContactData;
+const opener = contact.querySelector<HTMLTextAreaElement>('#contact-opener')!;
+const emailLink = contact.querySelector<HTMLAnchorElement>('#contact-email')!;
+const address = contact.querySelector<HTMLAnchorElement>('#contact-address')!;
+const note = contact.querySelector<HTMLButtonElement>('#contact-note')!;
+const from = contact.querySelector<HTMLElement>('#contact-from')!;
+const radios = Array.from(contact.querySelectorAll<HTMLInputElement>('input[name="contact-intent"]'));
+let topic = '';
+let openedFor = '';
+let lastDraft = opener.value;
+const currentIntent = () => radios.find(r => r.checked)?.value || 'need';
+const draft = (intent: string) => C.templates[intent].replace('{ctx}', topic ? C.page.replace('{title}', topic) : C.site);
+function syncEmail() {
+  const intent = currentIntent();
+  const to = C.emails[intent];
+  const subject = `[${C.intents[intent]}] ${topic || C.subjectSite}`;
+  emailLink.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(opener.value)}`;
+  address.href = `mailto:${to}`;
+  address.textContent = to;
+}
+function setIntent(intent: string, reset = false) {
+  radios.forEach(r => { r.checked = r.value === intent; });
+  // Keep whatever the visitor has typed. Only an untouched draft follows the new reason.
+  if (reset || opener.value === lastDraft) {
+    lastDraft = draft(intent);
+    opener.value = lastDraft;
+  }
+  const text = C.note.replace('{intent}', C.intents[intent]);
+  note.dataset.copy = text;
+  note.textContent = text;
+  syncEmail();
+}
+radios.forEach(r => r.addEventListener('change', () => setIntent(r.value)));
+opener.addEventListener('input', syncEmail);
+const jump = contact.querySelector<HTMLButtonElement>('.jump-wechat')!;
+function showWeChatOnly(active: boolean) {
+  contact.classList.toggle('show-wechat', active);
+  jump.textContent = active ? (en ? 'Message' : '写开场白') : (en ? 'WeChat' : '加微信');
+  contact.querySelector<HTMLElement>('.overlay-panel')!.scrollTop = 0;
+}
+jump.addEventListener('click', () => showWeChatOnly(!contact.classList.contains('show-wechat')));
+
 document.querySelectorAll<HTMLElement>('[data-open-contact]').forEach(el => {
   el.addEventListener('click', e => {
     if (!contact.showModal || e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
     if (nav.contains(el)) { showMenu(false); menu.focus(); }
-    const topic = el.dataset.topicLabel || (en ? 'Engineering AI' : '研发 AI 合作');
-    const template = en ? 'Task: \nIntended users: \nExpected result: \nTimeline: ' : '想讨论的任务：\n使用人：\n希望交付的结果：\n时间安排：';
-    compose.href = `mailto:${compose.dataset.email}?subject=${encodeURIComponent(topic)}&body=${encodeURIComponent(template)}`;
-    compose.textContent = en ? 'Draft email' : '写邮件';
+    const mode = el.dataset.openContact || '';
+    if (mode === 'follow') {
+      contact.querySelector<HTMLAnchorElement>('[data-view="official"]')!.click();
+      return;
+    }
+    const intent = C.intents[mode] ? mode : 'need';
+    topic = el.dataset.topicLabel || '';
+    from.hidden = !topic;
+    from.querySelector('b')!.textContent = topic ? (en ? `“${topic}”` : `《${topic}》`) : '';
+    const key = intent + '|' + topic;
+    setIntent(intent, key !== openedFor);
+    openedFor = key;
+    showWeChatOnly(false);
     contact.showModal();
-    contact.querySelector('.overlay-panel')!.scrollTop = 0;
-    selectTab(tabs.find(tab => tab.dataset.tab === el.dataset.openContact) || tabs[0]);
   });
 });
 
-document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach(btn => {
-  const original = btn.textContent || '';
-  const label = btn.getAttribute('aria-label');
+document.querySelectorAll<HTMLButtonElement>('[data-copy], [data-copy-from]').forEach(btn => {
   btn.setAttribute('aria-live', 'polite');
   btn.addEventListener('click', async () => {
     if (btn.dataset.busy) return;
     btn.dataset.busy = 'true';
-    const raw = btn.dataset.copy || '';
+    const feedback = btn.querySelector<HTMLElement>('[data-copy-label]') || btn;
+    const original = feedback.textContent || '';
+    const label = btn.getAttribute('aria-label');
+    const source = btn.dataset.copyFrom ? document.getElementById(btn.dataset.copyFrom) : null;
+    const raw = source instanceof HTMLTextAreaElement ? source.value : source ? source.innerText.trim() : btn.dataset.copy || '';
     const value = raw === 'url' ? location.href.split('#')[0] : raw;
     let ok = false;
     try { await navigator.clipboard.writeText(value); ok = true; }
@@ -96,10 +213,10 @@ document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach(btn => {
       btn.focus({ preventScroll: true });
     }
     const message = ok ? (en ? 'Copied ✓' : '已复制 ✓') : (en ? 'Copy failed' : '复制失败');
-    btn.textContent = message;
+    feedback.textContent = message;
     btn.setAttribute('aria-label', message);
     window.setTimeout(() => {
-      btn.textContent = original;
+      feedback.textContent = btn === note ? btn.dataset.copy || original : original;
       if (label) btn.setAttribute('aria-label', label);
       else btn.removeAttribute('aria-label');
       delete btn.dataset.busy;

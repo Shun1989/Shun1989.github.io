@@ -28,7 +28,7 @@
 ## 4. 中英文 URL 结构
 
 - 中文：原路径（`/`、`/works/`、`/works/<slug>/`、`/articles/<slug>/`）。
-- 英文：在中文路径前加 `/en/`（`/en/`、`/en/works/`、`/en/articles/<slug>/`）。共 48 中文 + 48 英文 = 96 页。
+- 英文：在中文路径前加 `/en/`（`/en/`、`/en/works/`、`/en/articles/<slug>/`）。共 54 中文 + 54 英文 = 108 页，其中实验室为 `/lab/`、`/lab/gear-train/`、`/lab/nvh-spectrum/`、`/lab/traceability/` 及英文镜像。
 - 页头 `EN / 中文` 按钮跳到当前页的对应语言 URL，并把选择写入 `localStorage['edc-lang']`；英文页内所有链接都带 `/en` 前缀，跨页浏览保持英文状态。
 - 若希望 `sitemap.xml` 外链域名非默认域名，请在 workflow 或本地构建时设置 `SITE_ORIGIN`。
 
@@ -55,12 +55,19 @@ BASE_PATH=/test-repo/ SITE_ORIGIN=https://example.github.io npm run check
 - 首页、导航、页脚、按钮等固定文案中英：`src/data/i18n.ts`、`src/data/pages-text.ts`
 - 文章正文：中文 `src/content/articles/`，英文全文 `src/content/articles-en/`（两边按文件名 slug 对应）
 - 视觉规范与 Token：`DESIGN.md`、`src/styles/tokens.css`、`src/styles/global.css`
+- 首页三组整机与爆炸图使用 `public/images/models/` 和 `src/components/ProductAnatomy.astro`。模型参数、复核说明和四象限文案在 `src/data/lab.ts`。实验室计算使用 `src/lib/engineering.ts` 中独立的教学参数，修改时分别核对。
+- 个人定位和经验年限在 `src/data/profile.json`。对照 `src/data/speaker.ts`、`scripts/postbuild.mjs`、双语名片和分享图检查同步情况。
+- 选题在 `src/data/syllabi.ts`，徽章及官方核验链接在 `src/data/academy.json`。微信联系区共用 `src/components/WeChatPanel.astro`。
 
 
-## 7. v2.1 发布检查
+## 7. v2.6 发布检查
 
 - Node 22 与 npm ci 沿用现有工作流。构建顺序为 Astro、Pagefind、全文 RSS 和 Markdown，最后运行 npm run check。
 - RSS 使用 content 命名空间。页面地址、canonical、语言切换、订阅、sitemap 与分享图须使用相同来源和路径前缀。
 - 公开页面只取 dist。两张分享图位于 public/images/share-zh.png 与 share-en.png。195 秒视频使用带双语步骤的版本，封面同源。
 - 修改首页信息时同步核对 src/data/i18n.ts、src/data/site.ts 和分享图。更改站点页面数时同步修订证据页的实际数量，保留 47 页的历史快照。
 - 上线后测试首页 56 秒视频、内训邮件主题、微信页签、DVP 中英文搜索以及 /links/#free 提取码。
+- 检查首页三个案例均可在整机与爆炸图间切换，放大后可切换与查看 2× 细节。另测 `/lab/` 四个练习、首页 `#quadrant` 四象限及双语分享图。
+- 课程页有 3 类共 8 个选题，咨询时带入课名。证据页的 12 枚 Claude Academy 课程结业徽章各自指向核验页。检查中英文讲师名片、主题切换、手机端加微信和二维码放大。
+- v2.4 新增两篇脱敏案例：`/works/manufacturing-rd-ai-rollout-desensitized/`、`/works/domain-expert-ai-coaching-desensitized/`，以及两份清单 `/checklists/rd-ai-rollout.txt`、`/checklists/expert-coaching.txt`。案例详情支持分节 `table`。
+- 红线检查读取站点根目录的 `.redlines.local.txt`（已忽略，不入库）。该文件列出不得公开的企业、人员和网址。换电脑部署时没有这份文件，检查仍会通过，但只覆盖公开词表。

@@ -16,6 +16,11 @@ const u = t(lang);
 const isEn = lang === 'en';
 const isTalk = entry.slug === '2026-12-26-cost-reduction-summit';
 const needsContact = ['/works/', '/courses/', '/talks/'].includes(sectionUrl);
+const cta = {
+  '/works/': { intent: 'need', zh: ['想在自己的团队里做一次类似的事？开场白已经按这篇写好了。', '聊聊类似需求'], en: ['Want something similar for your team? The opening message is already written for this case.', 'Discuss a similar project'] },
+  '/courses/': { intent: 'training', zh: ['想给团队安排这门课？告诉我岗位、人数和最想解决的一项工作。', '给团队安排这门课'], en: ['Want this course for your team? Tell me the roles, team size and the one task to fix first.', 'Book this course'] },
+  '/talks/': { intent: 'speaking', zh: ['想请我讲这个主题？讲师名片和简介在主办方资料包里。', '邀请我讲这个主题'], en: ['Want this talk at your event? The speaker card and bios are in the organizer kit.', 'Invite me to give this talk'] },
+}[sectionUrl];
 ---
 <Base ogImage={isTalk ? entry.image : undefined} title={e.title} description={e.summary} section={sectionName} publishedTime={entry.date} lang={lang}>
   <section class="page-head">
@@ -44,11 +49,14 @@ const needsContact = ['/works/', '/courses/', '/talks/'].includes(sectionUrl);
         <img class="detail-img" src={asset(entry.image)} alt={isEn ? e.title : (entry.imageFull ? 'AI业务场景提效挑战赛冠军颁奖现场（脱敏）' : e.title)} width={entry.imageFull ? 1600 : 1200} height={entry.imageFull ? 977 : isTalk ? 738 : 461} />
       )}
       {entry.video && (
-        <div class="video-card" style="margin-bottom:var(--space-7)">
+        <div id="walkthrough" class="video-card" style="margin-bottom:var(--space-7)">
           <video controls playsinline preload="none" poster={entry.poster ? asset(entry.poster) : undefined} aria-label={e.title}>
             <source src={asset(entry.video)} type="video/mp4" />
             {isEn ? 'Your browser does not support video playback.' : '浏览器不支持视频播放。'}
           </video>
+          {entry.slug === 'ai-modeling-training-desensitized' && (
+            <a class="more-link" href={L('/lab/#drawing-check',lang)}>{isEn ? 'Try the drawing check with a sample plate' : '动手复核一次安装板厚度'} →</a>
+          )}
           <p style="margin-top:var(--space-3)">{isEn ? 'This demo uses generic geometry and is unrelated to any client product.' : '演示视频为通用场景，与客户产品无关。'}</p>
         </div>
       )}
@@ -59,12 +67,34 @@ const needsContact = ['/works/', '/courses/', '/talks/'].includes(sectionUrl);
           </tbody></table>
         </div>
       )}
+      {e.dialogue && (
+        <figure class="dialogue" aria-labelledby="dialogue-title">
+          <figcaption>
+            <h2 id="dialogue-title">{e.dialogue.title}</h2>
+            <p>{e.dialogue.note}</p>
+          </figcaption>
+          <ol>
+            {e.dialogue.lines.map(([who, said]) => (
+              <li data-self={who === 'Eric' ? '' : undefined}><span>{who}</span><blockquote>{said}</blockquote></li>
+            ))}
+          </ol>
+        </figure>
+      )}
       <div class="article-body">
         {e.sections.map((s, idx) => (
           <section>
             <h2 id={`section-${idx + 1}`}>{s.title}<a class="heading-anchor" href={`#section-${idx + 1}`} aria-label={u.linkToSection}>#</a></h2>
             {s.paragraphs?.map(p => <p>{p}</p>)}
             {s.bullets && <ul>{s.bullets.map(b => <li>{b}</li>)}</ul>}
+            {s.table && (
+              <div class="table-wrap case-table">
+                <table>
+                  <thead><tr>{s.table.head.map(head => <th scope="col">{head}</th>)}</tr></thead>
+                  <tbody>{s.table.rows.map(([first, ...rest]) => <tr><th scope="row">{first}</th>{rest.map(cell => <td>{cell}</td>)}</tr>)}</tbody>
+                </table>
+              </div>
+            )}
+            {s.after?.map(p => <p>{p}</p>)}
           </section>
         ))}
       </div>
@@ -76,10 +106,15 @@ const needsContact = ['/works/', '/courses/', '/talks/'].includes(sectionUrl);
         </div>
       )}
       {e.review && <ReviewBox steps={e.review} checklist={entry.checklist} lang={lang} />}
-      {needsContact && (
-        <div class="btn-row" data-pagefind-ignore>
-          <a class="btn btn-primary" data-open-contact data-topic-label={e.title} aria-haspopup="dialog" href={L('/#contact',lang)}>{isEn ? 'Discuss a similar project' : '聊聊类似需求'}</a>
-          <a class="btn btn-ghost" href={L('/links/#free',lang)}>{isEn ? 'Free resources' : '免费实战资料'}</a>
+      {needsContact && cta && (
+        <div class="cta-strip" data-pagefind-ignore>
+          <p>{cta[lang][0]}</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" data-open-contact={cta.intent} data-topic-label={e.title} aria-haspopup="dialog" href={L('/#contact',lang)}>{cta[lang][1]}</a>
+            {sectionUrl === '/talks/'
+              ? <a class="btn btn-ghost" href={L('/talks/#speaker-kit',lang)}>{isEn ? 'Organizer kit' : '主办方资料包'}</a>
+              : <a class="btn btn-ghost" href={L('/links/#free',lang)}>{isEn ? 'Free resources' : '免费实战资料'}</a>}
+          </div>
         </div>
       )}
       <CrossLinks urls={entry.related} lang={lang} />

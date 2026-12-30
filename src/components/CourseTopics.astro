@@ -1,0 +1,46 @@
+---
+import { syllabi } from '../data/syllabi';
+import { SITE } from '../data/site';
+import { L, type Lang } from '../lib/url';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const en = lang === 'en';
+---
+<nav class="topic-nav" aria-label={en ? 'Course areas' : '课程方向'}>
+  {syllabi.map(group => <a href={'#' + group.id}>{group[lang][0]} ↓</a>)}
+  <a href="#catalog">{en ? 'Existing courses' : '现有课程'} ↓</a>
+</nav>
+{syllabi.map(group => (
+  <section class="syllabus" id={group.id} aria-labelledby={group.id + '-title'}>
+    <div>
+      <h2 id={group.id + '-title'}>{group[lang][0]}</h2>
+      <p>{group[lang][1]}</p>
+    </div>
+    <div>
+      {group.topics.map((topic, index) => {
+        const [title, audience, exercise, outcome] = topic[lang];
+        return (
+          <details open={index === 0}>
+            <summary><span><strong>{title}</strong><small>{audience}</small></span></summary>
+            <div class="lesson">
+              <p>{exercise}</p>
+              <p><b>{en ? 'Takeaway' : '带走成果'}</b> {outcome}</p>
+              <div class="btn-row">
+                <a class="btn btn-ghost" href={`mailto:${SITE.contacts.businessEmail}?subject=${encodeURIComponent(title)}`}
+                  data-open-contact="training" data-topic-label={title} aria-haspopup="dialog">
+                  {en ? 'Discuss this course' : '咨询这门课'} →
+                </a>
+                {'link' in topic && <a class="more-link" href={L(topic.link, lang)}>{en ? 'See the example' : '看相关演示'} →</a>}
+              </div>
+            </div>
+          </details>
+        );
+      })}
+    </div>
+  </section>
+))}
+<p class="section-lead">{en ? 'Have a different topic in mind? Tell me who will attend and what they need to do after the session.' : '没有完全匹配的选题？告诉我听众是谁、上完课要能做什么，我会据此调整内容。'}
+  {' '}<a class="more-link" data-open-contact="training" href={`mailto:${SITE.contacts.businessEmail}`} aria-haspopup="dialog">{en ? 'Plan a workshop' : '定制课程'} →</a>
+</p>
+<h2 id="catalog" class="section-head">{en ? 'Existing courses and teaching records' : '现有课程与授课记录'}</h2>

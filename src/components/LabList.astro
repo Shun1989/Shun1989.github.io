@@ -1,0 +1,23 @@
+---
+import { DRAWING_ENTRY, LAB_HOME, LAB_PAGES } from '../data/lab';
+import { L, type Lang } from '../lib/url';
+
+interface Props { lang: Lang; drawingHref?: string }
+const { lang, drawingHref = '/lab/#drawing-check' } = Astro.props;
+const items = [
+  ...LAB_PAGES.map(page => ({ href: `/lab/${page.slug}/`, ...page[lang] })),
+  { href: drawingHref, ...DRAWING_ENTRY[lang] },
+];
+---
+<ol class="lab-index">
+  {items.map(item => (
+    <li>
+      <a href={L(item.href, lang)}>
+        <span class="lab-area">{item.area}</span>
+        <strong>{item.title}</strong>
+        <span>{item.short}</span>
+        <span class="lab-open">{LAB_HOME[lang].open} →</span>
+      </a>
+    </li>
+  ))}
+</ol>

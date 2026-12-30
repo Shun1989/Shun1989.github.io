@@ -1,0 +1,111 @@
+---
+import { L, asset, type Lang } from '../lib/url';
+import { works } from '../data/content';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const en = lang === 'en';
+const demo = works.find(w => w.slug === 'ai-modeling-training-desensitized')!;
+const steps = [
+  {
+    id: 'original', label: en ? 'Original' : '原始状态',
+    title: en ? 'Both read 8 mm.' : '模型与图纸都是 8 mm。',
+    note: en ? 'The plate needs to be 12 mm thick. Change the model and check the drawing.' : '安装板要加厚到 12 mm。试着改一下模型，看看右边的工程图。',
+  },
+  {
+    id: 'edited', label: en ? 'Edit model' : '改厚到 12 mm',
+    title: en ? 'Model 12 mm, drawing 8 mm.' : '模型 12 mm，图纸仍是 8 mm。',
+    note: en ? 'The old PDF still calls for a thinner plate. Update the drawing from the model before exporting again.' : '如果把旧 PDF 发下去，板厚就差了 4 mm。先更新关联图纸，再重新导出。',
+  },
+  {
+    id: 'synced', label: en ? 'Update drawing' : '同步图纸',
+    title: en ? 'Both now read 12 mm.' : '模型与图纸都更新到了 12 mm。',
+    note: en ? 'Thickness matches. Before release, check the hole sizes, spacing and revision in the exported file too.' : '这次只核对了板厚。交付前，还要打开导出文件，检查孔径、孔距和版本号。',
+  },
+];
+const holes = [[-74,-51,11], [74,-51,11], [74,51,11], [-74,51,11], [0,0,37]];
+---
+<section class="section drawing-check" id="drawing-check" aria-labelledby="drawing-title">
+  <div class="wrap">
+    <fieldset class="drawing-layout" aria-labelledby="drawing-title">
+      <div class="drawing-intro">
+        <h2 id="drawing-title">{en ? 'Does the drawing match the model?' : '模型改了，图纸同步了吗？'}</h2>
+        <p>{en ? 'Try this review exercise with a sample mounting plate. One step deliberately leaves the drawing out of date.' : '一起审一张安装板图纸。我在这个练习里故意留了一处容易漏掉的错误。'}</p>
+      </div>
+      {steps.map(({id,label},index) => (
+        <Fragment>
+          <input class="drawing-option" name="drawing-stage" type="radio" id={`plate-${id}`} value={id} checked={index===0} aria-describedby={`explain-${id}`} />
+          <label for={`plate-${id}`}>{label}</label>
+        </Fragment>
+      ))}
+      <figure class="plate-view">
+        <svg viewBox="0 0 600 282" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="plate-top" x1=".08" y1=".85" x2=".82" y2=".1">
+              <stop stop-color="var(--steel-deep)"/><stop offset=".45" stop-color="var(--steel-mid)"/>
+              <stop offset="1" stop-color="var(--steel-highlight)"/>
+            </linearGradient>
+            <linearGradient id="plate-wall">
+              <stop stop-color="var(--steel-deep)"/><stop offset=".41" stop-color="var(--steel-mid)"/>
+              <stop offset=".42" stop-color="var(--steel-deep)"/><stop offset="1" stop-color="var(--bg-2)"/>
+            </linearGradient>
+            <pattern id="plate-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+              <path d="M0 0V7" stroke="var(--steel-mid)" stroke-width="2"/>
+            </pattern>
+            <g id="plate-face" transform="matrix(1 .44 -.85 .53 176 127)">
+              <rect x="-98" y="-75" width="196" height="150" rx="12" fill="url(#plate-top)" stroke="var(--edge)" stroke-width="2"/>
+              <rect x="-94" y="-71" width="188" height="142" rx="9" fill="none" stroke="var(--edge)" opacity=".55" />
+              {holes.map(([x,y,r]) => (
+                <g transform={`translate(${x} ${y})`}>
+                  <circle r={r+2} stroke="var(--edge)" stroke-width="1.5" fill="var(--steel-deep)" />
+                  <circle r={r} fill="var(--bg-0)" />
+                  <path d={`M${-r} 0a${r} ${r} 0 0 1 ${2*r} 0A${r*1.27} ${r*1.27} 0 0 0 ${-r} 0`} fill="var(--steel-deep)" />
+                </g>
+              ))}
+              <path d="M-115 0H115M0 -91V91" fill="none" stroke="var(--cyan)" stroke-dasharray="16 4 3 4"/>
+            </g>
+          </defs>
+          <g fill="none" stroke="var(--cyan-line)">
+            <path d="M18 30V14H34M566 14H582V30M18 236V252H34M566 252H582V236"/>
+            <path d="M350 30V238" stroke-dasharray="4 7"/>
+          </g>
+          {/* The lower edge stays fixed. Raising the top by 12 drawing units adds 4 mm. */}
+          {[8,12].map(mm => (
+            <g class={`plate-model model-${mm}`}>
+              <g transform={`translate(0 ${24-mm*3})`}>
+                <path d={`M19 133 Q17 126 24 124 L150 56 L333 125 V${125+mm*3} Q334 ${130+mm*3} 327 ${134+mm*3} L221 ${201+mm*3} Q211 ${207+mm*3} 197 ${201+mm*3} L26 ${140+mm*3} Q19 ${137+mm*3} 19 ${133+mm*3}Z`} fill="url(#plate-wall)" stroke="var(--steel-mid)" stroke-width="1.3"/>
+                <use href="#plate-face"/>
+              </g>
+              <text x="177" y="267" text-anchor="middle">3D · {mm} mm</text>
+            </g>
+          ))}
+          <g fill="none" stroke="var(--text-dim)" stroke-dasharray="12 4 2 4">
+            <path d="M455 58V202M364 144H544"/>
+          </g>
+          {[8,12].map(mm => (
+            <g class={`plate-print print-${mm}`}>
+              <g fill="url(#plate-hatch)" stroke="currentColor" stroke-width="1.65">
+                <rect x="369" y={146-mm*3} width="54" height={mm*3}/>
+                <rect x="487" y={146-mm*3} width="54" height={mm*3}/>
+              </g>
+              <g fill="none" stroke="currentColor" stroke-width="1.3">
+                <path d={`M546 146H574M546 ${146-mm*3}H574M563 87V180`}/>
+                <path d={`M558 ${136-mm*3}l5 10 5 -10ZM558 156l5 -10 5 10Z`} fill="currentColor"/>
+              </g>
+              <text x="563" y="80" text-anchor="middle">{mm}</text>
+              <text x="470" y="267" text-anchor="middle">2D · {mm} mm</text>
+            </g>
+          ))}
+        </svg>
+        <figcaption>{en ? 'Training diagram · Sample geometry, not to scale' : '教学示意图 · 通用安装板，未按比例绘制'}</figcaption>
+      </figure>
+      <div class="drawing-feedback" role="status" aria-atomic="true">
+        {steps.map(({id,title,note}) => <p id={`explain-${id}`}><strong>{title}</strong>{note}</p>)}
+      </div>
+      <div class="drawing-actions">
+        <a class="more-link" href={L(`/works/${demo.slug}/#walkthrough`,lang)}>{en ? 'Watch the CAD walkthrough' : '看 195 秒建模实操'} →</a>
+        <a href={asset(demo.checklist!)} download>{en ? 'Get the checklist (中文 TXT)' : '下载建模验收清单 ↓'}</a>
+      </div>
+    </fieldset>
+  </div>
+</section>

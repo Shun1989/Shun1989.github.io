@@ -31,7 +31,16 @@
   --size-header: 72px;
   --size-brand-mark: 36px;
   --size-toc: 208px;
-  --size-qr-card: 152px;
+  --size-qr-card: 192px;
+  --size-qr-zoom: 360px;
+  --size-render-zoom: 1280px;
+  --render-detail-width: 200%;
+  --size-wechat-panel: 624px;
+  --size-wechat-copy: 96px;
+  --wechat-ink: #101f32;
+  --wechat-mark: #68e1aa;
+  --wechat-text: #f3f8ff;
+  --wechat-muted: #bdd0df;
   --size-hero-qr: 96px;
   --size-reg-mark: 16px;
   --size-signal: 8px;
@@ -128,23 +137,25 @@
   --header-bg: rgba(7, 12, 20, .82);
   --overlay-bg: rgba(4, 8, 15, .78);
 
-  /* Legacy aliases (kept mapped so nothing references an undefined token) */
-  --paper: #070c14;
-  --paper-2: #0b1320;
-  --card: #101b2c;
-  --ink: #edf3fa;
-  --ink-soft: #b4c4d8;
-  --clay: #e8734a;
-  --clay-soft: #231816;
-  --ink-tint: #122735;
-  --green-tint: #122b20;
-  --green-ink: #78d6a3;
-  --border: rgba(146, 186, 228, .14);
-  --muted: #8b9fb7;
-  --on-ink: #081320;
-  --on-ink-muted: #8b9fb7;
-  --on-ink-hover: #f28a64;
-  --grid-line: rgba(120, 165, 215, .06);
+  /* Legacy aliases, mapped to the live tokens so they follow the day and night themes */
+  --paper: var(--bg-0);
+  --paper-2: var(--bg-1);
+  --card: var(--bg-2);
+  --ink: var(--text-1);
+  --ink-soft: var(--text-2);
+  --clay: var(--accent);
+  --clay-soft: var(--accent-dim);
+  --ink-tint: var(--cyan-dim);
+  --green-tint: var(--green-bg);
+  --green-ink: var(--green-fg);
+  --border: var(--line);
+  --muted: var(--text-3);
+  --on-ink: var(--on-accent);
+  --on-ink-muted: var(--text-3);
+  --on-ink-hover: var(--accent-hover);
+  --grid-line: var(--grid-minor);
+  /* Outline of machine parts in the drawings: bright on the night panel, dark ink on the day panel */
+  --edge: #e0f6ff;
 
   /* 6. Radius (restrained: 2-4px; 8px only for large media frames) */
   --radius-0: 0;
@@ -158,8 +169,85 @@
   --elevation-2: 0 24px 64px rgba(0, 0, 0, .42);
   --elevation-3: 0 32px 96px rgba(0, 0, 0, .62);
   --shadow-accent: 0 0 0 1px rgba(232, 115, 74, .38), 0 12px 32px rgba(232, 115, 74, .12);
+
+  /* 8. Engineering drawings and lab (v2.3) */
+  --hero-xl: clamp(2.375rem, 5.6vw, 5.25rem);
+  --mat-pom: #dfe8f0;
+  --mat-pa: #b99b6b;
+  --mat-can: #2f4a63;
+  --mat-copper: #c97a43;
+  --mat-copper-dark: #8a5530;
+  --mat-ferrite: #4a5260;
+  --mat-carbon: #2b2f36;
+  --mat-pcb: #1f5a43;
+  --mat-lam: #5d7488;
+  --amber: #e9b44c;
+  --amber-dim: rgba(233, 180, 76, .14);
+  --amber-line: rgba(233, 180, 76, .45);
+  --svg-text: 15px;
+  --svg-text-sm: 13px;
+  --svg-callout: 17px;
+  --svg-text-mobile: 22px;
+  --svg-callout-mobile: 26px;
+  --callout-r: 15px;
+  --callout-r-mobile: 22px;
+  --callout-dot: 3.5px;
+  --size-chart-min: 600px;
+  --size-detail-num: 28px;
+  --hero-mobile: clamp(1.375rem, 7.25vw, 2.5rem);
+
+  /* 9. Contact flow and speaker kit (v2.5) */
+  --size-contact: 912px;
+  --size-contact-qr: 136px;
+  --size-kit-card: 360px;
+  --size-opener: 184px;
+  --size-theme-icon: 18px;
+  --size-touch-min: 44px;
 }
 
 @media (min-width: 1056px) {
   :root { --page-margin: 24px; }
+}
+
+/* 10. Day theme (v2.5).
+   The values above are the night theme and stay the only theme in browsers without light-dark().
+   <meta name="color-scheme"> decides the scheme: "light dark" follows the system, "light" or "dark" is the visitor's override. */
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg-0: light-dark(#f5f7fa, #070c14);
+    --bg-1: light-dark(#ebeff5, #0b1320);
+    --bg-2: light-dark(#ffffff, #101b2c);
+    --bg-3: light-dark(#e1e7ef, #152338);
+    --bg-elev: light-dark(#ffffff, #0d1624);
+    --text-1: light-dark(#0e1a2b, #edf3fa);
+    --text-2: light-dark(#33465c, #b4c4d8);
+    --text-3: light-dark(#52647b, #8b9fb7);
+    --text-dim: light-dark(#55687f, #93a8c0);
+    --steel-highlight: light-dark(#f4faff, #e0f6ff);
+    --steel-mid: light-dark(#8fb3cc, #7dabc9);
+    --steel-deep: light-dark(#3b5b74, #26445c);
+    --edge: light-dark(#30495f, #e0f6ff);
+    --mat-pom: light-dark(#d3dee8, #dfe8f0);
+    --on-accent: light-dark(#ffffff, #081320);
+    --accent: light-dark(#b3461c, #e8734a);
+    --accent-hover: light-dark(#963914, #f28a64);
+    --accent-dim: light-dark(rgba(179, 70, 28, .1), rgba(232, 115, 74, .14));
+    --cyan: light-dark(#0b6c77, #62c8cf);
+    --cyan-dim: light-dark(rgba(11, 108, 119, .08), rgba(98, 200, 207, .13));
+    --cyan-line: light-dark(rgba(11, 108, 119, .32), rgba(98, 200, 207, .34));
+    --line: light-dark(rgba(22, 48, 82, .13), rgba(146, 186, 228, .14));
+    --line-strong: light-dark(rgba(22, 48, 82, .26), rgba(146, 186, 228, .28));
+    --grid-minor: light-dark(rgba(22, 60, 110, .05), rgba(120, 165, 215, .045));
+    --grid-major: light-dark(rgba(22, 60, 110, .09), rgba(120, 165, 215, .1));
+    --green-bg: light-dark(rgba(22, 112, 74, .1), rgba(104, 205, 150, .14));
+    --green-fg: light-dark(#16704a, #78d6a3);
+    --amber: light-dark(#865700, #e9b44c);
+    --amber-dim: light-dark(rgba(134, 87, 0, .1), rgba(233, 180, 76, .14));
+    --amber-line: light-dark(rgba(134, 87, 0, .42), rgba(233, 180, 76, .45));
+    --header-bg: light-dark(rgba(245, 247, 250, .86), rgba(7, 12, 20, .82));
+    --overlay-bg: light-dark(rgba(14, 26, 43, .42), rgba(4, 8, 15, .78));
+    --elevation-1: 0 16px 40px light-dark(rgba(14, 30, 55, .1), rgba(0, 0, 0, .32));
+    --elevation-2: 0 24px 64px light-dark(rgba(14, 30, 55, .14), rgba(0, 0, 0, .42));
+    --elevation-3: 0 32px 96px light-dark(rgba(14, 30, 55, .22), rgba(0, 0, 0, .62));
+  }
 }

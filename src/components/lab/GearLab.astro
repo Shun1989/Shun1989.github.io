@@ -1,0 +1,322 @@
+---
+import { ACTUATOR, COVER_MODE, evaluateTrain, gearOutline } from '../../lib/engineering';
+import type { Lang } from '../../lib/url';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const en = lang === 'en';
+const released = ACTUATOR.released;
+const base = evaluateTrain(released);
+const text = en ? {
+  controls: 'Edit the gear train', stage: 'Stage', stageName: 'Stage', pinion: 'Pinion teeth z₁', gear: 'Gear teeth z₂', module: 'Module m',
+  presets: 'Example changes', presetReleased: 'Reset to Rev B', presetLast: 'Last stage +1 tooth (13/31)', presetFirst: 'First stage 11/46',
+  drawing: 'Gear pair drawing', scale: 'Scale adjusts with the parameters', block: ['Item', 'Drawing Rev B', 'Model', 'Status'],
+  blockRows: ['Teeth z₁/z₂', 'Module', 'Center distance a', 'Stage ratio'], same: 'Matches', stale: 'Drawing out of date',
+  results: 'Performance against requirements', rows: ['Total ratio', 'Output speed (24 to 32 rpm)', 'Output torque (≥ 1.5 N·m)', 'Output torque at stall', 'Counts per output turn', 'Pinion profile shift'],
+  pass: 'Meets', fail: 'Fails', info: 'Check', shift: 'Positive shift x ≥ ', noShift: 'No shift needed',
+  impactTitle: 'Files to update after the change', synced: 'Updated',
+  impacts: { gear: 'Gear drawing table', housing: 'Housing bore drawing', software: 'Software calibration SW-CAL-03', nvh: 'NVH mesh-frequency review' },
+  unaffected: 'Not affected', gearWhy: 'Teeth or module changed', housingWhy: 'Center distance changed on stage {s}', softwareWhy: 'Counts per output turn {a} → {b}', nvhWhy: 'Mesh frequency changed on stage {s}',
+  cover: 'Stage 1 meshes at {f} Hz, only {d} Hz from the 1,480 Hz cover mode.',
+  releaseFail: 'Not releasable. Requirement missed for {x}.', releasePending: 'Not releasable yet. {n} affected file(s) still need updating.', releaseNvh: 'Parameters and files are ready, but the stage 1 mesh still sits in the cover resonance band. Review NVH before release.',
+  releaseOk: 'Releasable. The requirements are met and every affected file is updated.', baseline: 'Rev B as released. ', joiner: ' and ', space: ' ',
+  speedFail: 'output speed', torqueFail: 'output torque', chain: 'Five-stage train', chainHead: ['Stage', 'z₁/z₂', 'm', 'i', 'a (mm)', 'Mesh (Hz)'],
+} : {
+  controls: '修改齿轮参数', stage: '齿轮级', stageName: '第', pinion: '小齿轮齿数 z₁', gear: '大齿轮齿数 z₂', module: '模数 m',
+  presets: '示例变更', presetReleased: '恢复 Rev B', presetLast: '末级加 1 齿（13/31）', presetFirst: '首级改为 11/46',
+  drawing: '齿轮副图', scale: '比例随参数自动调整', block: ['项目', '图纸 Rev B', '当前模型', '状态'],
+  blockRows: ['齿数 z₁/z₂', '模数', '中心距 a', '本级传动比'], same: '一致', stale: '图纸未更新',
+  results: '性能与需求', rows: ['总传动比', '输出转速（需求 24 到 32 rpm）', '输出扭矩（需求 ≥ 1.5 N·m）', '堵转时输出扭矩', '输出每转计数', '小齿轮变位'],
+  pass: '满足', fail: '不满足', info: '复核', shift: '需要正变位 x ≥ ', noShift: '无需变位',
+  impactTitle: '改完参数，还要同步哪些文件', synced: '已同步',
+  impacts: { gear: '齿轮图参数表', housing: '壳体孔距图', software: '软件标定 SW-CAL-03', nvh: 'NVH 啮合频率复核' },
+  unaffected: '不受影响', gearWhy: '齿数或模数变了', housingWhy: '第 {s} 级中心距变了', softwareWhy: '输出每转计数 {a} → {b}', nvhWhy: '第 {s} 级啮合频率变了',
+  cover: '第 1 级啮合 {f} Hz，距盖板模态 1480 Hz 只有 {d} Hz。',
+  releaseFail: '不能发布，{x}不满足需求。', releasePending: '还不能发布，还有 {n} 个受影响的文件没有同步。', releaseNvh: '参数和文件都已就绪，但第 1 级啮合频率仍在盖板共振带里，发布前要做 NVH 复核。',
+  releaseOk: '可以发布，参数满足需求，受影响的文件都已同步。', baseline: 'Rev B 的发布状态。', joiner: '和', space: '',
+  speedFail: '输出转速', torqueFail: '输出扭矩', chain: '五级传动链', chainHead: ['级', 'z₁/z₂', 'm', 'i', 'a (mm)', '啮合频率 (Hz)'],
+};
+const stageLabel = (index: number) => en ? `${text.stageName} ${index + 1}` : `${text.stageName} ${index + 1} 级`;
+const modules = [0.3, 0.4, 0.5, 0.6, 0.8, 1];
+const coverGap = Math.round(Math.abs(base.mesh[0] - COVER_MODE));
+const first = released[0];
+const blockValues = [`${first.z1}/${first.z2}`, String(first.m), `${base.centers[0].toFixed(2)} mm`, base.ratios[0].toFixed(3)];
+const resultValues = [
+  [base.ratio.toFixed(1), text.info, 'state-info'],
+  [`${base.outputRpm.toFixed(1)} rpm`, text.pass, 'state-ok'],
+  [`${base.torque.toFixed(2)} N·m`, text.pass, 'state-ok'],
+  [`${base.stall.toFixed(1)} N·m`, text.info, 'state-info'],
+  [base.counts.toFixed(1), text.info, 'state-info'],
+  [`${text.shift}${base.shift[0].toFixed(2)}`, text.info, 'state-info'],
+];
+const center0 = base.centers[0];
+const scale0 = Math.min(14, 470 / (first.m * (first.z1 / 2 + 1) + center0 + first.m * (first.z2 / 2 + 1)), 118 / (first.m * (first.z2 / 2 + 1)));
+const pinionX = 40 + first.m * (first.z1 / 2 + 1) * scale0;
+const wheelX = pinionX + center0 * scale0;
+const dimY = 140 + first.m * (first.z2 / 2 + 1) * scale0 + 22;
+---
+<section class="lab gear-lab" data-gear-lab aria-labelledby="gear-controls-title">
+  <script type="application/json" data-gear-text set:html={JSON.stringify({ ...text, stageLabels: released.map((_, index) => stageLabel(index)) })} />
+  <div class="lab-grid">
+    <div class="lab-controls">
+      <h2 id="gear-controls-title">{text.controls}</h2>
+      <fieldset class="segmented">
+        <legend>{text.stage}</legend>
+        <div class="seg-row">
+          {released.map((_, index) => (
+            <Fragment>
+              <input type="radio" name="gear-stage" id={`gear-stage-${index}`} value={index} checked={index === 0} />
+              <label for={`gear-stage-${index}`}>{index + 1}</label>
+            </Fragment>
+          ))}
+        </div>
+      </fieldset>
+      <div class="field">
+        <label for="gear-z1">{text.pinion}</label>
+        <output for="gear-z1" data-out="z1">{released[0].z1}</output>
+        <input type="range" id="gear-z1" min="8" max="20" step="1" value={released[0].z1} />
+      </div>
+      <div class="field">
+        <label for="gear-z2">{text.gear}</label>
+        <output for="gear-z2" data-out="z2">{released[0].z2}</output>
+        <input type="range" id="gear-z2" min="24" max="60" step="1" value={released[0].z2} />
+      </div>
+      <div class="field">
+        <label for="gear-m">{text.module}</label>
+        <select id="gear-m">
+          {modules.map(value => <option value={value} selected={value === released[0].m}>{value}</option>)}
+        </select>
+      </div>
+      <fieldset class="preset-row">
+        <legend>{text.presets}</legend>
+        <div class="preset-buttons">
+          <button type="button" class="btn btn-ghost" data-preset="released">{text.presetReleased}</button>
+          <button type="button" class="btn btn-ghost" data-preset="last">{text.presetLast}</button>
+          <button type="button" class="btn btn-ghost" data-preset="first">{text.presetFirst}</button>
+        </div>
+      </fieldset>
+    </div>
+    <div class="lab-results">
+      <figure class="lab-figure stage-drawing">
+        <svg viewBox="0 0 560 300" role="img" aria-labelledby="gear-drawing-caption" data-stage-svg>
+          <path d="M20 150H540" class="centerline" />
+          <g data-pinion transform={`translate(${pinionX.toFixed(1)} 140)`}><path class="gear-outline pom" d={gearOutline(first.z1, first.m, scale0, 0)} /><circle r="4" class="shaft" /></g>
+          <g data-wheel transform={`translate(${wheelX.toFixed(1)} 140)`}><path class="gear-outline pa" d={gearOutline(first.z2, first.m, scale0, Math.PI + Math.PI / first.z2)} /><circle r="4" class="shaft" /></g>
+          <g class="dimension"><path data-dim-line marker-start="url(#arrow-g)" marker-end="url(#arrow-g)" d={`M${pinionX.toFixed(1)} ${dimY.toFixed(1)}H${wheelX.toFixed(1)}`} /><path data-dim-ext class="extension" d={`M${pinionX.toFixed(1)} 140V${(dimY + 8).toFixed(1)}M${wheelX.toFixed(1)} 140V${(dimY + 8).toFixed(1)}`} /><text data-dim-text text-anchor="middle" x={((pinionX + wheelX) / 2).toFixed(1)} y={(dimY + 26).toFixed(1)}>a = {center0.toFixed(2)} mm</text></g>
+          <defs><marker id="arrow-g" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="currentColor" /></marker></defs>
+        </svg>
+        <figcaption id="gear-drawing-caption"><span data-out="drawingTitle">{stageLabel(0)} · {text.drawing}</span> · {text.scale}</figcaption>
+      </figure>
+      <div class="table-wrap">
+        <table class="title-block">
+          <thead><tr>{text.block.map(head => <th scope="col">{head}</th>)}</tr></thead>
+          <tbody>
+            {['teeth', 'module', 'center', 'ratio'].map((key, index) => (
+              <tr data-block={key}><th scope="row">{text.blockRows[index]}</th><td data-cell="drawing">{blockValues[index]}</td><td data-cell="model">{blockValues[index]}</td><td data-cell="status" class="state-ok">{text.same}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="lab-grid">
+    <div>
+      <h2>{text.results}</h2>
+      <div class="table-wrap">
+        <table class="result-table">
+          <tbody>
+            {['ratio', 'speed', 'torque', 'stall', 'counts', 'shift'].map((key, index) => (
+              <tr data-result={key}><th scope="row">{text.rows[index]}</th><td data-cell="value">{resultValues[index][0]}</td><td data-cell="status" class={resultValues[index][2]}>{resultValues[index][1]}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div>
+      <h2>{text.impactTitle}</h2>
+      <ul class="impact-list">
+        {Object.entries(text.impacts).map(([key, name]) => (
+          <li data-impact={key}>
+            <div><strong>{name}</strong><span data-cell="why">{text.unaffected}</span></div>
+            <label><input type="checkbox" data-sync={key} disabled /> {text.synced}</label>
+          </li>
+        ))}
+      </ul>
+      <p class="release-note" role="status" data-release data-tone="warn">{text.baseline}{text.cover.replace('{f}', String(Math.round(base.mesh[0]))).replace('{d}', String(coverGap))}</p>
+    </div>
+  </div>
+  <div>
+  <h2>{text.chain}</h2>
+  <div class="table-wrap">
+    <table class="chain-table">
+      <thead><tr>{text.chainHead.map(head => <th scope="col">{head}</th>)}</tr></thead>
+      <tbody>
+        {released.map((stage, index) => (
+          <tr data-chain={index} data-current={index === 0 ? '' : undefined}>
+            <th scope="row">{index + 1}</th><td>{stage.z1}/{stage.z2}</td><td>{stage.m}</td><td>{base.ratios[index].toFixed(3)}</td><td>{base.centers[index].toFixed(2)}</td><td>{Math.round(base.mesh[index])}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  </div>
+</section>
+
+<script>
+  import { ACTUATOR, COVER_MODE, evaluateTrain, gearOutline, type Stage } from '../../lib/engineering';
+
+  const root = document.querySelector<HTMLElement>('[data-gear-lab]');
+  if (root) {
+    const text = JSON.parse(root.querySelector('[data-gear-text]')!.textContent || '{}');
+    const released = ACTUATOR.released;
+    const base = evaluateTrain(released);
+    let model: Stage[] = released.map(stage => ({ ...stage }));
+    let selected = 0;
+    const z1 = root.querySelector<HTMLInputElement>('#gear-z1')!;
+    const z2 = root.querySelector<HTMLInputElement>('#gear-z2')!;
+    const moduleSelect = root.querySelector<HTMLSelectElement>('#gear-m')!;
+    const svg = root.querySelector<SVGSVGElement>('[data-stage-svg]')!;
+    const set = (selector: string, value: string) => { const node = root.querySelector(selector); if (node) node.textContent = value; };
+    const fmt = (value: number, digits = 1) => value.toFixed(digits);
+    const status = (cell: Element | null, ok: boolean | null, label: string) => {
+      if (!cell) return;
+      cell.textContent = label;
+      cell.className = ok === null ? 'state-info' : ok ? 'state-ok' : 'state-bad';
+    };
+
+    const drawStage = () => {
+      const stage = model[selected];
+      const center = stage.m * (stage.z1 + stage.z2) / 2;
+      const span = stage.m * (stage.z1 / 2 + 1) + center + stage.m * (stage.z2 / 2 + 1);
+      const scale = Math.min(14, 470 / span, 118 / (stage.m * (stage.z2 / 2 + 1)));
+      const pinionX = 40 + stage.m * (stage.z1 / 2 + 1) * scale;
+      const wheelX = pinionX + center * scale;
+      const pinion = svg.querySelector<SVGGElement>('[data-pinion]')!;
+      const wheel = svg.querySelector<SVGGElement>('[data-wheel]')!;
+      pinion.setAttribute('transform', `translate(${pinionX.toFixed(1)} 140)`);
+      wheel.setAttribute('transform', `translate(${wheelX.toFixed(1)} 140)`);
+      pinion.querySelector('path')!.setAttribute('d', gearOutline(stage.z1, stage.m, scale, 0));
+      wheel.querySelector('path')!.setAttribute('d', gearOutline(stage.z2, stage.m, scale, Math.PI + Math.PI / stage.z2));
+      const y = 140 + stage.m * (stage.z2 / 2 + 1) * scale + 22;
+      svg.querySelector('[data-dim-line]')!.setAttribute('d', `M${pinionX.toFixed(1)} ${y.toFixed(1)}H${wheelX.toFixed(1)}`);
+      svg.querySelector('[data-dim-ext]')!.setAttribute('d', `M${pinionX.toFixed(1)} 140V${(y + 8).toFixed(1)}M${wheelX.toFixed(1)} 140V${(y + 8).toFixed(1)}`);
+      const label = svg.querySelector('[data-dim-text]')!;
+      label.setAttribute('x', ((pinionX + wheelX) / 2).toFixed(1));
+      label.setAttribute('y', (y + 26).toFixed(1));
+      label.textContent = `a = ${fmt(center, 2)} mm`;
+      set('[data-out="drawingTitle"]', `${text.stageLabels[selected]} · ${text.drawing}`);
+    };
+
+    const render = () => {
+      const result = evaluateTrain(model);
+      const stage = model[selected], drawn = released[selected];
+      set('[data-out="z1"]', String(stage.z1));
+      set('[data-out="z2"]', String(stage.z2));
+      drawStage();
+
+      const blocks: Record<string, [string, string]> = {
+        teeth: [`${drawn.z1}/${drawn.z2}`, `${stage.z1}/${stage.z2}`],
+        module: [String(drawn.m), String(stage.m)],
+        center: [`${fmt(base.centers[selected], 2)} mm`, `${fmt(result.centers[selected], 2)} mm`],
+        ratio: [fmt(base.ratios[selected], 3), fmt(result.ratios[selected], 3)],
+      };
+      for (const [key, [drawing, current]] of Object.entries(blocks)) {
+        const row = root.querySelector(`[data-block="${key}"]`)!;
+        row.querySelector('[data-cell="drawing"]')!.textContent = drawing;
+        row.querySelector('[data-cell="model"]')!.textContent = current;
+        status(row.querySelector('[data-cell="status"]'), drawing === current, drawing === current ? text.same : text.stale);
+      }
+
+      const speedOk = result.outputRpm >= ACTUATOR.speedRange[0] && result.outputRpm <= ACTUATOR.speedRange[1];
+      const torqueOk = result.torque >= ACTUATOR.minTorque;
+      const shift = result.shift[selected];
+      const rows: Record<string, [string, boolean | null, string]> = {
+        ratio: [fmt(result.ratio), null, text.info],
+        speed: [`${fmt(result.outputRpm)} rpm`, speedOk, speedOk ? text.pass : text.fail],
+        torque: [`${fmt(result.torque, 2)} N·m`, torqueOk, torqueOk ? text.pass : text.fail],
+        stall: [`${fmt(result.stall)} N·m`, null, text.info],
+        counts: [fmt(result.counts), null, text.info],
+        shift: [shift > 0 ? `${text.shift}${fmt(shift, 2)}` : text.noShift, shift > 0 ? null : true, shift > 0 ? text.info : text.pass],
+      };
+      for (const [key, [value, ok, label]] of Object.entries(rows)) {
+        const row = root.querySelector(`[data-result="${key}"]`)!;
+        row.querySelector('[data-cell="value"]')!.textContent = value;
+        status(row.querySelector('[data-cell="status"]'), ok, label);
+      }
+
+      const changed = model.map((item, index) => item.z1 !== released[index].z1 || item.z2 !== released[index].z2 || item.m !== released[index].m);
+      const centerChanged = result.centers.map((value, index) => Math.abs(value - base.centers[index]) > 1e-6);
+      const meshChanged = result.mesh.map((value, index) => Math.abs(value - base.mesh[index]) > 0.5);
+      const list = (flags: boolean[]) => flags.map((flag, index) => flag ? index + 1 : 0).filter(Boolean).join(', ');
+      const impacts: Record<string, string> = {
+        gear: changed.some(Boolean) ? text.gearWhy : '',
+        housing: centerChanged.some(Boolean) ? text.housingWhy.replace('{s}', list(centerChanged)) : '',
+        software: Math.abs(result.ratio - base.ratio) > 1e-6 ? text.softwareWhy.replace('{a}', fmt(base.counts)).replace('{b}', fmt(result.counts)) : '',
+        nvh: meshChanged.some(Boolean) ? text.nvhWhy.replace('{s}', list(meshChanged)) : '',
+      };
+      let pending = 0;
+      for (const [key, why] of Object.entries(impacts)) {
+        const item = root.querySelector(`[data-impact="${key}"]`)!;
+        const box = item.querySelector<HTMLInputElement>('[data-sync]')!;
+        item.toggleAttribute('data-affected', Boolean(why));
+        item.querySelector('[data-cell="why"]')!.textContent = why || text.unaffected;
+        box.disabled = !why;
+        if (!why) box.checked = false;
+        if (why && !box.checked) pending++;
+      }
+
+      const coverGap = Math.abs(result.mesh[0] - COVER_MODE);
+      const coverText = coverGap < COVER_MODE * 0.05 ? text.cover.replace('{f}', String(Math.round(result.mesh[0]))).replace('{d}', String(Math.round(coverGap))) : '';
+      const fails = [speedOk ? '' : text.speedFail, torqueOk ? '' : text.torqueFail].filter(Boolean);
+      const note = root.querySelector<HTMLElement>('[data-release]')!;
+      const isBase = !changed.some(Boolean);
+      let message = text.releaseOk, tone = 'ok';
+      if (fails.length) { message = text.releaseFail.replace('{x}', fails.join(text.joiner)); tone = 'bad'; }
+      else if (pending) { message = text.releasePending.replace('{n}', String(pending)); tone = 'bad'; }
+      else if (coverText) { message = isBase ? text.baseline + coverText : text.releaseNvh + text.space + coverText; tone = 'warn'; }
+      note.textContent = message;
+      note.dataset.tone = tone;
+
+      model.forEach((item, index) => {
+        const row = root.querySelector(`[data-chain="${index}"]`)!;
+        const values = [`${item.z1}/${item.z2}`, String(item.m), fmt(result.ratios[index], 3), fmt(result.centers[index], 2), String(Math.round(result.mesh[index]))];
+        row.querySelectorAll('td').forEach((cell, column) => { cell.textContent = values[column]; });
+        row.toggleAttribute('data-changed', changed[index]);
+        row.toggleAttribute('data-current', index === selected);
+      });
+    };
+
+    const syncInputs = () => {
+      const stage = model[selected];
+      z1.value = String(stage.z1);
+      z2.value = String(stage.z2);
+      moduleSelect.value = String(stage.m);
+    };
+    const resetSync = () => root.querySelectorAll<HTMLInputElement>('[data-sync]').forEach(box => { box.checked = false; });
+    const update = () => {
+      model[selected] = { z1: Number(z1.value), z2: Number(z2.value), m: Number(moduleSelect.value) };
+      resetSync();
+      render();
+    };
+
+    root.querySelectorAll<HTMLInputElement>('[name="gear-stage"]').forEach(radio => radio.addEventListener('change', () => {
+      selected = Number(radio.value);
+      syncInputs();
+      render();
+    }));
+    z1.addEventListener('input', update);
+    z2.addEventListener('input', update);
+    moduleSelect.addEventListener('change', update);
+    root.querySelectorAll<HTMLInputElement>('[data-sync]').forEach(box => box.addEventListener('change', render));
+    root.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach(button => button.addEventListener('click', () => {
+      model = released.map(stage => ({ ...stage }));
+      if (button.dataset.preset === 'last') { model[4] = { ...model[4], z2: 31 }; selected = 4; }
+      if (button.dataset.preset === 'first') { model[0] = { ...model[0], z1: 11, z2: 46 }; selected = 0; }
+      root.querySelector<HTMLInputElement>(`#gear-stage-${selected}`)!.checked = true;
+      syncInputs();
+      resetSync();
+      render();
+    }));
+    render();
+  }
+</script>

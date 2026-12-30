@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../PageHead.astro';
+import DrawingCheck from '../DrawingCheck.astro';
+import LabList from '../LabList.astro';
+import type { Lang } from '../../lib/url';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const en = lang === 'en';
+const S = en ? {
+  eyebrow: 'LAB · Interactive exercises', title: 'Engineering lab',
+  lead: 'Four hands-on exercises built from one illustrative product family. Everything runs in your browser and nothing is uploaded. The parameters are teaching examples, not client data.',
+  description: 'Interactive engineering exercises: gear parameters and drawing links, NVH spectrum peak review, and tracing test failures back to requirements.',
+} : {
+  eyebrow: 'LAB · 互动练习', title: '工程实验室',
+  lead: '四个可以动手的练习，用同一组示例产品串起来。全部在浏览器里计算，不上传任何数据。参数为通用教学设定，不对应客户项目。',
+  description: '可动手的工程练习：齿轮参数与图纸联动、NVH 频谱异常峰复核、需求与试验异常追溯，以及模型和图纸同步检查。',
+};
+---
+<Base title={S.title} description={S.description} lang={lang}>
+  <PageHead eyebrow={S.eyebrow} title={S.title} lead={S.lead} lang={lang} />
+  <div class="page-body">
+    <div class="wrap">
+      <LabList lang={lang} drawingHref="#drawing-check" />
+    </div>
+  </div>
+  <DrawingCheck lang={lang} />
+</Base>

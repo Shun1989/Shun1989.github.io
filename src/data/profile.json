@@ -1,0 +1,21 @@
+{
+  "years": 12,
+  "zh": {
+    "role": "汽车零部件研发与 AI 应用专家",
+    "ai": ["AI 智能体", "Claude Cowork", "AI 编程", "人机协作与企业 AI 应用"],
+    "fields": [
+      "传动机构",
+      "智能执行器",
+      "电动传动声学"
+    ]
+  },
+  "en": {
+    "role": "Automotive R&D and applied AI specialist",
+    "ai": ["AI agents", "Claude Cowork", "AI-assisted programming", "Human–agent collaboration and enterprise AI"],
+    "fields": [
+      "Power transmission mechanisms",
+      "Smart actuators",
+      "Electric drivetrain acoustics"
+    ]
+  }
+}

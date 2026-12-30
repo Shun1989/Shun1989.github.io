@@ -1,0 +1,48 @@
+---
+import { SPEAKER } from '../data/speaker';
+import { L, asset, type Lang } from '../lib/url';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const S = SPEAKER[lang];
+const card = asset(`/images/speaker-card-${lang}.jpg`);
+const photo = asset('/images/eric-portrait.jpg');
+const hint = lang === 'en' ? 'On a phone, press and hold the card to save it.' : '手机上可以长按名片保存。';
+---
+<section class="speaker-kit" id="speaker-kit" aria-labelledby="speaker-kit-title" data-pagefind-ignore>
+  <span class="eyebrow">{S.eyebrow}</span>
+  <h2 id="speaker-kit-title">{S.title}</h2>
+  <p class="section-lead">{S.lead}</p>
+  <div class="kit-layout">
+    <figure class="kit-card">
+      <a href={card} download={`eric-speaker-card-${lang}.jpg`}><img src={card} alt={S.cardAlt} width="1080" height="1440" loading="lazy" decoding="async" /></a>
+      <figcaption>{hint}</figcaption>
+      <div class="btn-row">
+        <a class="btn btn-ghost" href={card} download={`eric-speaker-card-${lang}.jpg`}>{S.saveCard}</a>
+        <a class="btn btn-ghost" href={photo} download="eric-portrait.jpg">{S.savePhoto}</a>
+      </div>
+    </figure>
+    <div class="kit-copy">
+      <dl class="kit-items">
+        {S.items.map(([label, text], i) => (
+          <div class="kit-item">
+            <dt><b>{label}</b><button class="copy-btn" type="button" data-copy-from={`kit-${lang}-${i}`} aria-label={`${S.copy} ${label}`}>{S.copy}</button></dt>
+            <dd id={`kit-${lang}-${i}`}>{text}</dd>
+          </div>
+        ))}
+      </dl>
+      <h3>{S.topicsH}</h3>
+      <ol class="kit-topics">
+        {S.topics.map(([title, note]) => <li><b>{title}</b><span>{note}</span></li>)}
+      </ol>
+      <p class="small muted">{S.formats}</p>
+      <div class="intro-links">
+        <a href={L('/courses/', lang)}>{lang === 'zh' ? '按听众选课程' : 'Find a course by audience'} →</a>
+        <a href={L('/evidence/#academy', lang)}>{lang === 'zh' ? '查看 AI 结业徽章' : 'AI course badges'} →</a>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href={L('/#contact', lang)} data-open-contact="speaking" aria-haspopup="dialog">{S.invite}</a>
+      </div>
+    </div>
+  </div>
+</section>

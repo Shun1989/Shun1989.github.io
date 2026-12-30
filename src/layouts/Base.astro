@@ -1,7 +1,9 @@
 ---
 import '../styles/global.css';
+import WeChatPanel from '../components/WeChatPanel.astro';
 import { SITE } from '../data/site';
 import { t } from '../data/i18n';
+import { CONTACT, INTENTS, intentEmail } from '../data/contact';
 import { L, asset, BASE } from '../lib/url';
 import type { Lang } from '../lib/url';
 
@@ -27,6 +29,10 @@ const altUrl = asset(altLogical);
 const nextLang: Lang = lang === 'en' ? 'zh' : 'en';
 
 const u = t(lang);
+const C = CONTACT[lang];
+const firstOpener = C.templates.need.replace('{ctx}', C.site);
+const firstNote = C.note.replace('{intent}', C.intents.need);
+const contactData = JSON.stringify({ ...C, emails: Object.fromEntries(INTENTS.map(k => [k, intentEmail(k)])) });
 const origin = Astro.site?.origin || SITE.url;
 const rootUrl = origin + asset('/');
 const personId = rootUrl + '#person';
@@ -57,7 +63,9 @@ const jsonLd = {
       '@id': personId,
       name: '郭玉铜',
       alternateName: ['Eric Guo', 'Guo Yutong'],
-      jobTitle: lang === 'en' ? 'AI in Engineering R&D' : '研发 AI 探路者',
+      description: SITE.description[lang],
+      knowsAbout: [...SITE.profile[lang].fields, ...SITE.profile[lang].ai],
+      jobTitle: SITE.profile[lang].role,
       address: { '@type': 'PostalAddress', addressLocality: '上海', addressCountry: 'CN' },
       url: origin + L('/about/',lang),
       image: origin + asset('/images/eric-portrait.webp'),
@@ -103,8 +111,10 @@ const logicalNow = zhLogical;
   <meta name="description" content={pageDesc} />
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
   <meta name="author" content={author} />
-  <meta name="theme-color" content="#070c14" />
-  <meta name="color-scheme" content="dark" />
+  <meta name="color-scheme" content="light dark" />
+  <script is:inline>try{var s=localStorage.getItem('edc-theme');if(s==='light'||s==='dark')document.querySelector('meta[name="color-scheme"]').content=s}catch(e){}</script>
+  <meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#070c14" media="(prefers-color-scheme: dark)" />
   <link rel="canonical" href={canonical} />
   <link rel="alternate" hreflang="zh-CN" href={zhCanonical} />
   <link rel="alternate" hreflang="en" href={enCanonical} />
@@ -121,7 +131,7 @@ const logicalNow = zhLogical;
   <meta property="og:description" content={pageDesc} />
   <meta property="og:url" content={ogUrl} />
   <meta property="og:image" content={imageUrl} />
-  <meta property="og:image:alt" content={ogImage ? title : (lang === 'zh' ? '郭玉铜的汽车研发 AI 实践' : 'Eric Guo on AI in automotive engineering')} />
+  <meta property="og:image:alt" content={ogImage ? title : SITE.personShort[lang] + ' · ' + SITE.profile[lang].role} />
   {!ogImage && <meta property="og:image:width" content="1200" />}
   {!ogImage && <meta property="og:image:height" content="630" />}
   <meta name="twitter:card" content="summary_large_image" />
@@ -154,6 +164,10 @@ const logicalNow = zhLogical;
       <div class="nav-actions">
         <button class="icon-btn" id="open-search" type="button" aria-label={u.searchAria} aria-keyshortcuts="Control+K Meta+K Slash" aria-haspopup="dialog">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"/><path d="M16 16l5 5"/></svg></button>
+        <button class="icon-btn theme-btn" id="theme-toggle" type="button">
+          <span class="theme-state theme-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><span class="visually-hidden">{u.themeToDark}</span></span>
+          <span class="theme-state theme-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a8.4 8.4 0 1 0 10.8 10.8z"/></svg><span class="visually-hidden">{u.themeToLight}</span></span>
+        </button>
         <a class="icon-btn lang-btn" href={altUrl} data-lang-toggle={nextLang} lang={nextLang === 'en' ? 'en' : 'zh-CN'} hreflang={nextLang === 'en' ? 'en' : 'zh-CN'} aria-label={u.langLabel}>{u.langBtn}</a>
         <button class="icon-btn desktop-only" id="open-contact" type="button" data-open-contact aria-haspopup="dialog">{u.contactBtn}</button>
         <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label={u.menu}>
@@ -181,8 +195,9 @@ const logicalNow = zhLogical;
         <div>
           <h2>{u.footerWork}</h2>
           <ul>
-            <li><a href={`mailto:${SITE.contacts.businessEmail}`}>{u.footerOffer1}</a></li>
-            <li><a href={`mailto:${SITE.contacts.businessEmail}`}>{u.footerOffer2}</a></li>
+            <li><a href={`mailto:${SITE.contacts.businessEmail}`} data-open-contact="training" aria-haspopup="dialog">{u.footerOffer1}</a></li>
+            <li><a href={`mailto:${SITE.contacts.businessEmail}`} data-open-contact="consulting" aria-haspopup="dialog">{u.footerOffer2}</a></li>
+            <li><a href={L('/talks/#speaker-kit', lang)}>{u.footerOffer4}</a></li>
             <li><a href={L('/links/#free', lang)}>{u.footerOffer3}</a></li>
             <li><a href={L('/links/#friends', lang)}>{u.friends}</a></li>
           </ul>
@@ -204,35 +219,53 @@ const logicalNow = zhLogical;
     </div>
   </footer>
 
-  <dialog class="overlay" id="contact-overlay" aria-labelledby="contact-title">
+  <dialog class="overlay overlay-contact" id="contact-overlay" aria-labelledby="contact-title" data-contact={contactData}>
     <div class="overlay-panel">
-      <button class="overlay-close" type="button" data-close aria-label={u.contactClose}>×</button>
-      <h2 id="contact-title">{u.contactTitle}</h2>
-      <div class="contact-tabs" role="tablist" aria-label={u.contactTitle}>
-        {['biz','personal','link'].map((key,i) => (
-          <button type="button" role="tab" id={`tab-${key}`} aria-controls={`pane-${key}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-tab={key}>{[u.tabBiz,u.tabPersonal,u.tabLink][i]}</button>
-        ))}
+      <div class="contact-bar">
+        <h2 id="contact-title">{C.title}</h2>
+        <button type="button" class="jump-wechat" aria-controls="contact-wechat">{lang === 'zh' ? '加微信' : 'WeChat'}</button>
+        <button class="overlay-close" type="button" data-close aria-label={u.contactClose} autofocus>×</button>
       </div>
-      <div role="tabpanel" aria-labelledby="tab-biz" id="pane-biz">
-        <p>{lang === 'zh' ? '内训、咨询或演讲邀请，写清任务、使用人、期望的交付物和时间即可。请勿附上客户原始资料、产品几何、密码或密钥。' : 'For training, consulting or speaking, describe the task, audience, deliverable and timeline. Please leave out client files, designs and credentials.'}</p>
-        <p><a href={`mailto:${SITE.contacts.businessEmail}`}>{SITE.contacts.businessEmail}</a></p>
-        <div class="btn-row">
-          <a class="btn btn-primary" id="compose" href={`mailto:${SITE.contacts.businessEmail}`} data-email={SITE.contacts.businessEmail}>{lang === 'zh' ? '写邮件' : 'Draft email'}</a>
-          <button type="button" class="copy-btn" data-copy={SITE.contacts.businessEmail}>{lang === 'zh' ? '复制邮箱' : 'Copy address'}</button>
+      <p class="contact-lead">{C.lead}</p>
+      <p class="contact-from" id="contact-from" hidden>{C.from}<b></b></p>
+      <div class="contact-flow">
+        <div class="contact-compose">
+          <fieldset class="intent-chips">
+            <legend>{C.intentLabel}</legend>
+            {INTENTS.map(key => (
+              <label><input type="radio" name="contact-intent" value={key} checked={key === 'need'} /><span>{C.intents[key]}</span></label>
+            ))}
+          </fieldset>
+          <label class="opener-label" for="contact-opener">{C.openerLabel}</label>
+          <textarea id="contact-opener" class="opener" rows="6" spellcheck="false">{firstOpener}</textarea>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" data-copy-from="contact-opener">{C.copyOpener}</button>
+            <a class="btn btn-ghost" id="contact-email" href={`mailto:${SITE.contacts.businessEmail}?subject=${encodeURIComponent(`[${C.intents.need}] ${C.subjectSite}`)}&body=${encodeURIComponent(firstOpener)}`}>{C.email}</a>
+          </div>
+          <p class="small muted contact-privacy">{C.privacy}</p>
+        </div>
+        <div class="contact-wechat" id="contact-wechat">
+          <h3>{C.wechatTitle}</h3>
+          <WeChatPanel lang={lang} />
+          <ol class="contact-steps">
+            <li>{C.steps[0]} <button class="copy-btn" type="button" id="contact-note" data-copy={firstNote}>{firstNote}</button></li>
+            <li>{C.steps[1]}</li>
+          </ol>
+          <p class="small"><a id="contact-address" href={`mailto:${SITE.contacts.businessEmail}`}>{SITE.contacts.businessEmail}</a></p>
         </div>
       </div>
-      <div role="tabpanel" aria-labelledby="tab-personal" id="pane-personal" hidden>
-        <p>{lang === 'zh' ? '微信号 ' : 'WeChat ID '}<button class="copy-btn" type="button" data-copy={SITE.contacts.wechatId} aria-label={`${u.copyWechat} ${SITE.contacts.wechatId}`}>{SITE.contacts.wechatId}</button></p>
-        <div class="qr-row">
-          <div class="qr-card"><img src={asset('/images/wechat-personal.jpg')} alt={lang === 'zh' ? '个人微信二维码' : 'Personal WeChat QR code'} width="962" height="1231" loading="lazy" /><span>{lang === 'zh' ? '个人微信' : 'Personal WeChat'}</span></div>
-          <div class="qr-card"><img src={asset('/images/wechat-gzh.png')} alt={lang === 'zh' ? '公众号二维码' : 'Official WeChat QR code'} width="430" height="430" loading="lazy" /><span>{SITE.contacts.gzh}</span></div>
-        </div>
-        <p class="small muted" style="margin-top:var(--space-5)"><a href={`mailto:${SITE.contacts.personalEmail}`}>{SITE.contacts.personalEmail}</a></p>
+    </div>
+  </dialog>
+  <dialog class="overlay image-viewer" id="image-viewer" aria-labelledby="viewer-title">
+    <div class="overlay-panel">
+      <button class="overlay-close" type="button" data-close aria-label={lang === 'zh' ? '关闭大图' : 'Close image'}>×</button>
+      <h2 id="viewer-title"></h2>
+      <div class="viewer-content"></div>
+      <div class="viewer-actions">
+        <button class="btn btn-ghost viewer-switch" type="button"></button>
+        <button class="btn btn-ghost viewer-size" type="button" aria-pressed="false">{lang === 'zh' ? '放大细节 2×' : 'Zoom in 2×'}</button>
       </div>
-      <div role="tabpanel" aria-labelledby="tab-link" id="pane-link" hidden>
-        <p>{lang === 'zh' ? '请附站点名称、网址与一句话介绍。' : 'Send your site name, URL and a brief description.'}</p>
-        <a href={`mailto:${SITE.contacts.personalEmail}`}>{SITE.contacts.personalEmail}</a>
-      </div>
+      <p class="small viewer-help">{lang === 'zh' ? '用微信扫码，或保存图片后在微信扫一扫中从相册选择。' : 'Scan in WeChat, or save this image and select it from your album in WeChat Scan.'}</p>
     </div>
   </dialog>
   <dialog class="overlay" id="search-overlay" aria-labelledby="search-title">

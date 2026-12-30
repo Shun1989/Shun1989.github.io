@@ -1,0 +1,75 @@
+---
+import { HERO, LAB_PAGES, PRODUCTS } from '../data/lab';
+import { L, asset, type Lang } from '../lib/url';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const en = lang === 'en';
+const H = HERO[lang];
+const labTitle = (slug: string) => LAB_PAGES.find(page => page.slug === slug)![lang].title;
+const views = ['assembly', 'exploded'] as const;
+---
+<fieldset id="models" class="anatomy" aria-describedby="anatomy-caption">
+  <legend class="visually-hidden">{H.legend}</legend>
+  <div class="anatomy-tabs">
+    {PRODUCTS.map((product, index) => (
+      <Fragment>
+        <input class="anatomy-option" type="radio" name="anatomy" id={`anatomy-${product.id}`} value={product.id} checked={index === 0} />
+        <label class="anatomy-tab" for={`anatomy-${product.id}`}>{product[lang].tab}</label>
+      </Fragment>
+    ))}
+  </div>
+  <div class="anatomy-panels">
+    {PRODUCTS.map(product => {
+      const P = product[lang];
+      return (
+        <article class={`anatomy-panel panel-${product.id}`} aria-labelledby={`anatomy-title-${product.id}`}>
+          <figure class="anatomy-figure">
+            <fieldset class="render-views">
+              <legend class="visually-hidden">{P.title} · {en ? 'Model views' : '模型视角'}</legend>
+              {views.map((key, index) => {
+                const width = product.id === 'strut' ? (index ? 2560 : 1920) : 2304;
+                const height = width * 9 / 16;
+                const id = product.id + '-' + key;
+                const src = asset('/images/models/' + id + '.webp');
+                const label = H.views[key];
+                const alt = P.views[key];
+                const first = product.id === 'actuator' && index === 0;
+                return (
+                  <Fragment>
+                    <input type="radio" class="render-choice" name={product.id + '-view'} id={id} checked={index === 0} />
+                    <label for={id}>{label}</label>
+                    <a href={src} data-view="model" data-choice={id} data-title={P.title + ' · ' + label} class="render-link" aria-haspopup="dialog"
+                      aria-label={en ? 'Enlarge ' + alt : '放大查看' + alt}>
+                      <img src={src} alt={alt} width={width} height={height} loading={first ? 'eager' : 'lazy'} fetchpriority={first ? 'high' : 'auto'} />
+                      <span class="render-expand" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 8V3h5m4 0h5v5M3 12v5h5m4 0h5v-5"/></svg>
+                        {en ? 'Enlarge' : '放大'}
+                      </span>
+                    </a>
+                  </Fragment>
+                );
+              })}
+            </fieldset>
+            <figcaption>{P.review}</figcaption>
+          </figure>
+          <div class="anatomy-aside">
+            <h2 id={`anatomy-title-${product.id}`}>{P.title}</h2>
+            <p>{P.summary}</p>
+            <dl class="spec-grid" aria-label={H.paramsTitle}>
+              {P.params.map(([key, value]) => <div><dt>{key}</dt><dd>{value}</dd></div>)}
+            </dl>
+            <h3>{H.detailsTitle}</h3>
+            <ol class="detail-list">
+              {P.details.map(([title, text]) => <li><strong>{title}</strong>{text}</li>)}
+            </ol>
+            <div class="intro-links">
+              {product.labs.map(slug => <a href={L(`/lab/${slug}/`, lang)}>{labTitle(slug)} →</a>)}
+            </div>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+  <p class="anatomy-caption" id="anatomy-caption">{H.caption}</p>
+</fieldset>

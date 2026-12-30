@@ -1,0 +1,9 @@
+---
+import LabDetailView from '../../components/views/LabDetailView.astro';
+import { LAB_PAGES } from '../../data/lab';
+export function getStaticPaths() {
+  return LAB_PAGES.map(page => ({ params: { slug: page.slug } }));
+}
+const { slug } = Astro.params;
+---
+<LabDetailView slug={slug as typeof LAB_PAGES[number]['slug']} lang="zh" />

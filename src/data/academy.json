@@ -1,0 +1,74 @@
+[
+  {
+    "key": "ai-limits",
+    "title": "AI capabilities and limitations",
+    "date": "2026-11-13",
+    "url": "https://academy.claude.com/verify/b5b05ed3231c0efbe635d033a9c98d8f"
+  },
+  {
+    "key": "builders",
+    "title": "AI Fluency for builders",
+    "date": "2026-11-16",
+    "url": "https://academy.claude.com/verify/f03d3968248a42744344365b9c730d36"
+  },
+  {
+    "key": "foundations",
+    "title": "AI Fluency: Framework and foundations",
+    "date": "2026-11-30",
+    "url": "https://academy.claude.com/verify/93423283a1ee08240745164b1c27add4"
+  },
+  {
+    "key": "teams",
+    "title": "Building effective human-agent teams (beta)",
+    "date": "2026-12-16",
+    "url": "https://academy.claude.com/verify/cd42fbda07f499f71f49e51d8a1a3b81"
+  },
+  {
+    "key": "claude",
+    "title": "Claude 101",
+    "date": "2026-11-12",
+    "url": "https://academy.claude.com/verify/edffd5a1fe4c4bb8c4ada4b548618584"
+  },
+  {
+    "key": "code",
+    "title": "Claude Code 101",
+    "date": "2026-11-12",
+    "url": "https://academy.claude.com/verify/edd9054d66f9dc296cd49456a498d347"
+  },
+  {
+    "key": "code-action",
+    "title": "Claude Code in action",
+    "date": "2026-11-18",
+    "url": "https://academy.claude.com/verify/eeb6e4cac9407ea911d4711d933e19a4"
+  },
+  {
+    "key": "platform",
+    "title": "Claude Platform 101",
+    "date": "2026-11-17",
+    "url": "https://academy.claude.com/verify/6b74be16cd5510150439752f7db1dd84"
+  },
+  {
+    "key": "enterprise",
+    "title": "Deploying Claude Enterprise with confidence: The five decisions that shape your rollout",
+    "date": "2026-11-27",
+    "url": "https://academy.claude.com/verify/6e7eab205d84bc376c12f8e5e56a6296"
+  },
+  {
+    "key": "cowork",
+    "title": "Introduction to Claude Cowork",
+    "date": "2026-11-16",
+    "url": "https://academy.claude.com/verify/56972b4c55d1d0622a990554929b9f4c"
+  },
+  {
+    "key": "tag",
+    "title": "Introduction to Claude Tag",
+    "date": "2026-11-16",
+    "url": "https://academy.claude.com/verify/dcb0e18e59cb7bca01dc78a917e70b86"
+  },
+  {
+    "key": "mcp",
+    "title": "Introduction to Model Context Protocol",
+    "date": "2026-11-19",
+    "url": "https://academy.claude.com/verify/8b3b877e4e399e601feb3811a4ff384a"
+  }
+]

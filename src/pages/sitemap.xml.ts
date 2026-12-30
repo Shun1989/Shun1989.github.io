@@ -2,13 +2,15 @@ import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { SITE } from '../data/site';
 import { talks, works, courses, books, projects, entryUrl } from '../data/content';
+import { LAB_PAGES } from '../data/lab';
 import { L } from '../lib/url';
 
 export const GET: APIRoute = async ({ site }) => {
   const articles = await getCollection('articles');
   const logical = [
     '/',
-    '/articles/', '/courses/', '/works/', '/talks/', '/books/', '/projects/', '/links/', '/about/', '/evidence/',
+    '/lab/', '/articles/', '/courses/', '/works/', '/talks/', '/books/', '/projects/', '/links/', '/about/', '/evidence/',
+    ...LAB_PAGES.map(page => `/lab/${page.slug}/`),
     ...articles.map(a => `/articles/${a.id}/`),
     ...talks.map(e => entryUrl(e)),
     ...works.map(e => entryUrl(e)),

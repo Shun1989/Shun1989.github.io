@@ -2,6 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import PageHead from '../PageHead.astro';
 import EntryCard from '../EntryCard.astro';
+import SpeakerKit from '../SpeakerKit.astro';
+import CourseTopics from '../CourseTopics.astro';
 import { entriesList } from './data-helper';
 import { entryUrl } from '../../data/content';
 import { SITE } from '../../data/site';
@@ -23,6 +25,7 @@ const other = kind === 'books' ? list.filter((b: any) => b.group !== '主线') :
   <PageHead eyebrow={S.eyebrow} title={S.title} lead={S.lead} lang={lang} />
   <div class="page-body">
     <div class="wrap">
+      {kind === 'courses' && <CourseTopics lang={lang} />}
       {kind === 'books' ? (
         <>
           <h2 style="margin-bottom:var(--space-5)">{S.mainH}</h2>
@@ -33,6 +36,8 @@ const other = kind === 'books' ? list.filter((b: any) => b.group !== '主线') :
       ) : (
         <div class="card-grid">{list.map((item: any) => <EntryCard entry={item} href={entryUrl(item)} lang={lang}  />)}</div>
       )}
+
+      {kind === 'talks' && <SpeakerKit lang={lang} />}
 
       {kind === 'works' && (
         <>
