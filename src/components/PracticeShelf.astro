@@ -1,0 +1,51 @@
+---
+import { practice, practiceLink } from '../data/practice';
+import { L, asset, type Lang } from '../lib/url';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const en = lang === 'en';
+---
+<section class="section practice-shelf" id="films" aria-labelledby="practice-heading">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="practice-heading">{en?'Explore a task from your work':'从你手头的问题开始'}</h2>
+      <a class="more-link" href="#services">{en?'Compare services':'看咨询与培训服务'} ↓</a>
+    </div>
+    <div class="practice-list">
+      {practice.map(item=>{
+        const [name, headline, summary, action, , kind] = item[lang];
+        return <article class="practice-entry">
+          <a class="practice-head" href={L(practiceLink(item.slug),lang)}>
+            <div class="practice-visual" aria-hidden="true">
+              {'frame' in item ? <>
+                <img loading="lazy" width="1280" height="720" src={asset('/practice-files/'+item.slug+'/'+item.frame)} alt=""/>
+                <span class="film-time">▶ {item.duration}</span>
+              </> : item.slug==='enterprise' ?
+                <img loading="lazy" width="270" height="200" alt="" src={asset('/practice-files/enterprise/tables.svg')} /> :
+              item.slug==='executive' ? <div class="mini-report">
+                <b>{en?'Weekly brief':'经营简报'}</b>
+                <span>{en?'Completed':'完工'} <strong>1,000</strong></span>
+                <span>{en?'Released':'放行'} <strong>820</strong></span>
+                <span>{en?'On hold':'待复检'} <strong>180</strong></span>
+              </div> : item.slug==='8d' ? <div class="mini-report">
+                <b>8D_03</b>
+                <span>{en?'Status':'状态'} <strong>{en?'Closed':'已关闭'}</strong></span>
+                <span>{en?'Cause':'根因'} <strong>{en?'Missing':'待补充'}</strong></span>
+              </div> : <div class="mini-report">
+                <b>{en?'For 100 units':'订购 100 件'}</b>
+                <span>&gt; 100 <strong>¥1,000</strong></span>
+                <span>≥ 100 <strong>¥900</strong></span>
+              </div>}
+            </div>
+            <div>
+              <span class="practice-type">{name}</span><span class="visually-hidden"> · {kind}</span>
+              <h3>{headline}</h3>
+              <p>{summary}</p>
+              <span class="practice-link">{action} →</span>
+            </div>
+          </a>
+        </article>
+      })}
+    </div>
+  </div>
+</section>

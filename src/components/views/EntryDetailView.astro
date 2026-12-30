@@ -1,4 +1,7 @@
 ---
+import { practice, practiceLink } from "../../data/practice";
+import FilmPlayer from '../FilmPlayer.astro';
+import { films } from '../../data/films';
 import Base from '../../layouts/Base.astro';
 import ReviewBox from '../ReviewBox.astro';
 import CrossLinks from '../CrossLinks.astro';
@@ -14,6 +17,8 @@ const { entry, sectionName, sectionUrl, lang = 'zh' } = Astro.props;
 const e = pickEntry(entry, lang);
 const u = t(lang);
 const isEn = lang === 'en';
+const example = practice.find(item => item.source === sectionUrl + entry.slug + "/");
+const film = films.find(f => f.slug === entry.slug);
 const isTalk = entry.slug === '2026-12-26-cost-reduction-summit';
 const needsContact = ['/works/', '/courses/', '/talks/'].includes(sectionUrl);
 const cta = {
@@ -22,7 +27,7 @@ const cta = {
   '/talks/': { intent: 'speaking', zh: ['想请我讲这个主题？讲师名片和简介在主办方资料包里。', '邀请我讲这个主题'], en: ['Want this talk at your event? The speaker card and bios are in the organizer kit.', 'Invite me to give this talk'] },
 }[sectionUrl];
 ---
-<Base ogImage={isTalk ? entry.image : undefined} title={e.title} description={e.summary} section={sectionName} publishedTime={entry.date} lang={lang}>
+<Base ogImage={isTalk ? entry.image : film ? entry.poster : undefined} title={e.title} description={e.summary} section={sectionName} publishedTime={entry.date} lang={lang}>
   <section class="page-head">
     <div class="wrap">
       <nav class="crumbs" aria-label={isEn ? 'Breadcrumb' : '面包屑'}>
@@ -34,8 +39,9 @@ const cta = {
       </div>
       <h1>{e.title}</h1>
       <p class="lead" style="margin-top:var(--space-4)">{e.summary}</p>
+      {example && <a class="more-link" href={L(practiceLink(example.slug),lang)}>{example[lang][3]} →</a>}
       <p class="practice-line" style="margin-top:var(--space-5);max-width:var(--measure)">{e.practice}</p>
-      {entry.repo && (
+      {entry.repo && !film && (
         <div class="btn-row" style="margin-top:var(--space-6)">
           <a class="btn btn-primary" href={entry.repo} rel="noopener" target="_blank">{u.repo} ↗</a>
           <a class="btn btn-ghost" href={SITE.contacts.github} rel="noopener" target="_blank">{u.allRepos} ↗</a>
@@ -48,7 +54,14 @@ const cta = {
       {entry.image && (
         <img class="detail-img" src={asset(entry.image)} alt={isEn ? e.title : (entry.imageFull ? 'AI业务场景提效挑战赛冠军颁奖现场（脱敏）' : e.title)} width={entry.imageFull ? 1600 : 1200} height={entry.imageFull ? 977 : isTalk ? 738 : 461} />
       )}
-      {entry.video && (
+      {film && (
+        <section class="film-detail" id="walkthrough" aria-labelledby="film-title">
+          <h2 id="film-title">{film[lang].title}</h2>
+          <FilmPlayer lang={lang} slug={film.slug} inline />
+          {entry.repo && <a class="more-link" href={entry.repo} target="_blank" rel="noopener">{u.repo} ↗</a>}
+        </section>
+      )}
+      {entry.video && !film && (
         <div id="walkthrough" class="video-card" style="margin-bottom:var(--space-7)">
           <video controls playsinline preload="none" poster={entry.poster ? asset(entry.poster) : undefined} aria-label={e.title}>
             <source src={asset(entry.video)} type="video/mp4" />

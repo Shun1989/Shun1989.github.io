@@ -1,4 +1,6 @@
 ---
+import FilmShelf from '../FilmShelf.astro';
+import { films } from '../../data/films';
 import Base from '../../layouts/Base.astro';
 import PageHead from '../PageHead.astro';
 import EntryCard from '../EntryCard.astro';
@@ -25,6 +27,7 @@ const other = kind === 'books' ? list.filter((b: any) => b.group !== '主线') :
   <PageHead eyebrow={S.eyebrow} title={S.title} lead={S.lead} lang={lang} />
   <div class="page-body">
     <div class="wrap">
+      {kind === 'projects' && <><FilmShelf lang={lang} listing /><h2 class="more-projects">{isEn ? 'More open-source projects' : '更多开源项目'}</h2></>}
       {kind === 'courses' && <CourseTopics lang={lang} />}
       {kind === 'books' ? (
         <>
@@ -34,7 +37,7 @@ const other = kind === 'books' ? list.filter((b: any) => b.group !== '主线') :
           <div class="card-grid">{other.map((b: any) => <EntryCard entry={b} href={entryUrl(b)} lang={lang} />)}</div>
         </>
       ) : (
-        <div class="card-grid">{list.map((item: any) => <EntryCard entry={item} href={entryUrl(item)} lang={lang}  />)}</div>
+        <div class="card-grid">{list.filter(item => kind !== 'projects' || !films.some(f => f.slug === item.slug)).map((item: any) => <EntryCard entry={item} href={entryUrl(item)} lang={lang}  />)}</div>
       )}
 
       {kind === 'talks' && <SpeakerKit lang={lang} />}

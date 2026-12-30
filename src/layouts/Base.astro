@@ -71,6 +71,11 @@ const jsonLd = {
       image: origin + asset('/images/eric-portrait.webp'),
       sameAs: [SITE.contacts.github, SITE.contacts.x],
     },
+    ...(zhLogical === '/' ? [{
+      '@type': 'Service', name: title, description: pageDesc, url: canonical,
+      provider: { '@id': personId },
+      serviceType: lang === 'en' ? ['AI consulting','Executive workshops','R&D team training','1:1 coaching','Engineering courses','Speaking'] : ['制造业 AI 落地咨询','管理层 AI 实战','企业内训','专家辅导','专业工程课程','主题演讲'],
+    }] : []),
     ...(article ? [{
       '@type': 'BlogPosting',
       '@id': canonical + '#article', mainEntityOfPage: canonical,
@@ -131,7 +136,7 @@ const logicalNow = zhLogical;
   <meta property="og:description" content={pageDesc} />
   <meta property="og:url" content={ogUrl} />
   <meta property="og:image" content={imageUrl} />
-  <meta property="og:image:alt" content={ogImage ? title : [SITE.personShort[lang], SITE.positions[lang], SITE.profile[lang].degree, SITE.profile[lang].role].join(' · ')} />
+  <meta property="og:image:alt" content={ogImage ? title : [SITE.personShort[lang], SITE.positions[lang], SITE.experience[lang], lang === 'en' ? 'Manufacturing AI consulting and training' : '制造业 AI 落地咨询与实战培训'].join(' · ')} />
   {!ogImage && <meta property="og:image:width" content="1200" />}
   {!ogImage && <meta property="og:image:height" content="630" />}
   <meta name="twitter:card" content="summary_large_image" />
@@ -156,7 +161,7 @@ const logicalNow = zhLogical;
         <span class="brand-text"><strong>{SITE.shortBrand[lang]}</strong></span>
       </a>
       <nav class="nav" id="primary-nav" aria-label={u.navLabel}>
-        {SITE.nav.map(item => (
+        {SITE.nav.filter(item => !['/articles/', '/books/', '/projects/'].includes(item.href)).map(item => (
           <a href={L(item.href, lang)} aria-current={logicalNow === item.href ? 'page' : logicalNow.startsWith(item.href) ? 'location' : undefined}>{lang === 'en' ? item.labelEn : item.label}</a>
         ))}
         <a class="mobile-contact" href={L('/#contact',lang)} data-open-contact aria-haspopup="dialog">{u.contactBtn} →</a>
@@ -169,7 +174,7 @@ const logicalNow = zhLogical;
           <span class="theme-state theme-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a8.4 8.4 0 1 0 10.8 10.8z"/></svg><span class="visually-hidden">{u.themeToLight}</span></span>
         </button>
         <a class="icon-btn lang-btn" href={altUrl} data-lang-toggle={nextLang} lang={nextLang === 'en' ? 'en' : 'zh-CN'} hreflang={nextLang === 'en' ? 'en' : 'zh-CN'} aria-label={u.langLabel}>{u.langBtn}</a>
-        <button class="icon-btn desktop-only" id="open-contact" type="button" data-open-contact aria-haspopup="dialog">{u.contactBtn}</button>
+        <a class="icon-btn" id="open-contact" href={L('/about/#wechat',lang)} data-open-contact="wechat" aria-haspopup="dialog">{lang === 'zh' ? '加微信' : 'WeChat'}</a>
         <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label={u.menu}>
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
       </div>
@@ -245,6 +250,7 @@ const logicalNow = zhLogical;
           <p class="small muted contact-privacy">{C.privacy}</p>
         </div>
         <div class="contact-wechat" id="contact-wechat">
+          <p class="small" id="message-copied" role="status" hidden>{lang === 'zh' ? '开场白已复制。添加个人微信后，粘贴发送即可。' : 'Message copied. Add Eric on WeChat, then paste it into the chat.'}</p>
           <h3>{C.wechatTitle}</h3>
           <WeChatPanel lang={lang} />
           <ol class="contact-steps">

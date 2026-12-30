@@ -1,0 +1,44 @@
+---
+import { L, type Lang } from '../lib/url';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const en = lang === 'en';
+const rows = en ? ['Sales order','Production','Released'] : ['销售订单','生产完工','质量放行'];
+const options = en ? ['Promise all 1,000', 'Check release records'] : ['答应全量发货', '先核对放行量'];
+---
+<aside class="briefing" aria-labelledby="brief-heading">
+  <div class="brief-meta">
+    <strong><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="m7 13 3-3 3 2 4-5m-8 14 3-4 3 4M12 4V2"/></svg>{en?'AI workshop for leaders':'管理层 AI 实战试学'}</strong>
+    <span>{en?'Simulated reports':'模拟周报'}</span>
+  </div>
+  <h2 id="brief-heading">{en?'Can we ship all 1,000 by Friday?':'周五能发齐 1,000 件吗？'}</h2>
+  <div class="brief-chart">
+    {rows.map((label,i)=><div><span>{label}</span><i aria-hidden="true"></i><b>{i===2?'820':'1,000'}</b></div>)}
+  </div>
+  <p class="brief-quote">{en?'AI draft':'模拟 AI 初稿'} <q>{en?'Production is complete. We can promise the entire order.':'已经完工，周五可以全部发货。'}</q></p>
+  <fieldset class="brief-choice">
+    <legend class="visually-hidden">{en?'What would you tell sales?':'你会怎样答复销售？'}</legend>
+    {options.map((label,i)=><a href={L('/practice/executive/#sources',lang)} data-answer={i}>{label}</a>)}
+  </fieldset>
+  <div class="brief-answer" aria-live="polite">
+    <p data-reply="initial">{en?'Would you approve this AI draft? Choose a response for sales.':'你会怎么答复销售？选一项，看判断依据。'}</p>
+    <p data-reply="0" hidden><strong>{en?'The draft missed a gap.':'这份初稿漏了 180 件。'}</strong> {en?'180 units still need reinspection. Production alone cannot establish a shipping date.':'完工不等于放行。先问质量负责人，剩余 180 件何时复检。'}</p>
+    <p data-reply="1" hidden><strong>{en?'That catches the risk.':'你抓住了交付风险。'}</strong> {en?'Ask quality to date the 180 rechecks, then discuss split delivery with sales.':'还有 180 件待复检。先核实放行时间，再和销售讨论是否分批交付。'}</p>
+  </div>
+  <a class="brief-more" href={L('/practice/executive/',lang)}>{en?'Try the full lesson and get the worksheet':'继续试学，下载课程单和验收表'} <span aria-hidden="true">→</span></a>
+</aside>
+<script>
+  const sample=document.querySelector('.briefing')!;
+  const group=sample.querySelector('.brief-choice')!;
+  for (const link of group.querySelectorAll('a')) {
+    const btn=document.createElement('button');
+    btn.type='button';
+    btn.textContent=link.textContent;
+    btn.setAttribute('aria-pressed','false');
+    btn.addEventListener('click',()=>{
+      group.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+      sample.querySelectorAll<HTMLElement>('[data-reply]').forEach(p=>p.hidden=p.dataset.reply!==link.dataset.answer);
+    });
+    link.replaceWith(btn);
+  }
+</script>

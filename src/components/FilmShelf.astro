@@ -1,0 +1,49 @@
+---
+import { films, filmMedia } from '../data/films';
+import { asset, L, type Lang } from '../lib/url';
+import FilmPlayer from './FilmPlayer.astro';
+interface Props { lang: Lang; listing?: boolean }
+const { lang, listing = false } = Astro.props;
+const en = lang === 'en';
+---
+<section class:list={['films', { 'section': !listing }]} id="films" aria-labelledby="films-title">
+  <div class:list={{wrap: !listing}}>
+    <div class="section-head">
+      <h2 id="films-title">{en ? 'Engineering tools in action' : '我做的研发工具'}</h2>
+      {!listing && <a class="more-link" href={L('/projects/',lang)}>{en ? 'All projects' : '全部作品'} →</a>}
+    </div>
+    <div class="film-shelf">
+      {films.map(film => {
+        const copy = film[lang];
+        const { video, poster } = filmMedia(film.slug);
+        const id = 'film-' + film.slug;
+        const url = L('/projects/'+film.slug+'/',lang);
+        return (
+          <article class="film-item">
+            <a class="film-poster" href={asset(video)} data-play-film={id} aria-haspopup="dialog" aria-controls={id}
+              aria-label={(en ? 'Play ' : '播放') + copy.name + ' · ' + film.duration}>
+              <img src={asset(poster)} width="1280" height="720" alt="" loading="lazy" decoding="async" />
+              <span><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1.5v13L14 8z"/></svg>{film.duration}</span>
+            </a>
+            <div class="film-info">
+              <h3><a href={url}>{copy.name} ↗</a></h3>
+              <strong>{copy.title}</strong>
+              <p>{copy.summary}</p>
+              <div class="film-links">
+                <a href={asset(video)} data-play-film={id} aria-haspopup="dialog" aria-controls={id}>{en ? 'Play video' : '播放视频'}</a>
+                <a href={url}>{en ? 'Project details' : '作品介绍'} →</a>
+              </div>
+            </div>
+            <dialog id={id} class="overlay demo-dialog film-dialog" aria-labelledby={id+'-title'} data-pagefind-ignore>
+              <div class="overlay-panel">
+                <button class="overlay-close" type="button" data-close aria-label={en ? 'Close video' : '关闭视频'}>×</button>
+                <h2 id={id+'-title'}>{copy.name}</h2>
+                <FilmPlayer lang={lang} slug={film.slug} />
+              </div>
+            </dialog>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>

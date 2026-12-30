@@ -1,0 +1,44 @@
+<article aria-labelledby="question">
+<header>
+<div class="brand">
+<svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 13-7 13 7-13 7ZM3 11v10l13 7 13-7V11M16 18v10"/><ellipse cx="16" cy="11" rx="5" ry="2.7"/><path d="m7 17 5 2.7m9 1.3 4-2.2"/></svg>
+<b>机研工作台</b><span>设计自动化</span>
+</div>
+<button id="theme" aria-label="切换配色">
+<svg id="sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+<svg id="moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9 9 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg>
+</button>
+</header>
+<div class="layout">
+<div class="copy">
+<h1 id="question"><span>一个 <em>0.5 mm</em> 的设计错误，</span><span>能不能在建模前发现？</span></h1>
+<p class="detail">工作台先拦下越界方案，等<span class="measure">工程师确认</span><span class="measure">将孔距从</span> <span class="measure">55 mm</span> 改为 <span class="measure">48 mm</span> 后，再生成可编辑的三维模型。</p>
+<p class="note"><strong>AI</strong> 可辅助梳理需求、找出遗漏的尺寸，<span class="rule">片中的问答、校验和建模都由本地规则完成。</span></p>
+<div class="actions">
+<button class="primary" id="watch" aria-haspopup="dialog"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.7c0-.6.6-.9 1.1-.6l10 6.3c.5.3.5.9 0 1.2l-10 6.3c-.5.3-1.1 0-1.1-.6Z"/></svg>看越界检查片段<time datetime="PT66S">01:06</time></button>
+<button class="secondary" id="ask" aria-haspopup="dialog">我也想提前查错<svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></button>
+</div>
+</div>
+<figure class="gallery" aria-label="机研工作台影片原帧">
+<button class="preview" id="zoom" aria-haspopup="dialog" aria-label="放大查看所选影片画面"><img id="hero" src="@BASE@/practice-files/jiyan/jiyan-cover-01m54s.jpg" width="1280" height="720" alt="孔边超出板边的原理示意图，左右两侧各超出 0.25 mm"><span class="expand"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></span></button>
+<div role="group" class="strip" aria-label="切换影片原帧">
+<button class="still" aria-pressed="false" data-desc="工作台给出孔边越界提示，要求复核板尺寸、孔径和孔距。"><img width="1280" height="720" alt="" src="@BASE@/practice-files/jiyan/review-b-84.jpg"><span><b>发现越界</b><time datetime="PT84S">01:24</time></span></button>
+<button class="still" aria-pressed="true" data-desc="几何原理示意图，对称布置时两侧各越界 0.25 mm，合计超出 0.5 mm。"><img width="1280" height="720" alt="" src="@BASE@/practice-files/jiyan/jiyan-cover-01m54s.jpg"><span><b>核对尺寸</b><time datetime="PT114S">01:54</time></span></button>
+<button class="still" aria-pressed="false" data-desc="工程师确认新孔距后生成的三维候选模型，四个孔均在板内。"><img width="1280" height="720" alt="" src="@BASE@/practice-files/jiyan/review-b-135.jpg"><span><b>查看模型</b><time datetime="PT135S">02:15</time></span></button>
+</div>
+</figure>
+</div></article>
+<dialog id="screen" closedby="any" aria-labelledby="screen-title">
+<div class="top"><h2 id="screen-title">机研工作台</h2><form method="dialog"><button class="close" aria-label="关闭预览" autofocus>✕</button></form></div>
+<div id="large" hidden><div class="image-scroll"><button id="inspect" aria-label="切换原图尺寸" aria-pressed="false"><img id="full" src="@BASE@/practice-files/jiyan/jiyan-cover-01m54s.jpg" alt="" width="1280" height="720"></button></div><p id="explain"></p></div>
+<video width="1280" height="720" controls playsinline preload="none" hidden aria-label="机研工作台孔位越界检查，原片含中文字幕"></video>
+<p id="error" hidden>当前浏览器无法播放视频，可关闭后切换下方三张画面查看过程。</p>
+</dialog>
+<dialog id="contact" closedby="any" aria-labelledby="ask-title">
+<div class="top"><h2 id="ask-title">聊聊设计自动化</h2><form method="dialog"><button class="close" aria-label="关闭咨询">✕</button></form></div>
+<label for="message">可以直接改这段话，先描述问题就好</label>
+<textarea rows="4" id="message" autofocus>你好，我看了机研工作台的孔位检查。我们有些设计错误要到出图后才发现，想请教哪些检查可以提前做。</textarea>
+<button class="primary" data-copy="message" aria-live="polite">复制开场白</button>
+<a class="send-email" id="send-email" href="mailto:@EMAIL@">@SEND@ ↗</a>
+<div class="wechat"><img loading="lazy" alt="Eric 的个人微信二维码" src="@BASE@/images/wechat-personal.jpg"><div><p>Eric 的个人微信</p><input readonly aria-label="微信号" id="wechat-id" value="@WECHAT@"><button data-copy="wechat-id" aria-live="polite">复制微信号</button></div></div>
+</dialog>

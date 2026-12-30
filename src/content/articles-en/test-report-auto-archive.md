@@ -22,7 +22,7 @@ Prerequisites: basic familiarity with scheduled tasks helps, but every step belo
 ## Materials
 
 1. WorkBuddy client logged in, with "自动化" (Automations) visible in the left sidebar.
-2. A fixed local folder for archives and logs, e.g. `C:/Users/<yourname>/Documents/report-archive`. This folder must exist on this machine; automations only read and write inside the working directory you specify.
+2. A fixed local folder for archives and logs, e.g. `C:/Work/report-archive`. This folder must exist on this machine; automations only read and write inside the working directory you specify.
 3. One sample source: an email with a CSV attachment, or a local CSV report. A five-row dummy durability table works too.
 4. A QQ Mail or Tencent Docs account for connectors (needed on Day 3, not earlier).
 
@@ -116,7 +116,7 @@ The official docs are explicit: automation configurations (name, prompt, schedul
 Use an absolute path on the local machine and verify it exists at task start:
 
 ```text
-Working directory is fixed to C:/Users/<yourname>/Documents/report-archive.
+Working directory is fixed to C:/Work/report-archive.
 Before starting, check the directory exists; create it if missing, then begin reading and writing.
 ```
 

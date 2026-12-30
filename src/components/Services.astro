@@ -1,0 +1,62 @@
+---
+import { SITE } from '../data/site';
+import { L, type Lang } from '../lib/url';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const en = lang === 'en';
+const services = [
+  {
+    intent:'consulting', href:'/practice/enterprise/',
+    zh:['企业 AI 咨询','哪件事值得先做？','选一项反复填表、核对或返工的任务，做出可试用的原型，和团队定好谁来复核、怎样验收。','看落地成果','聊聊试点'],
+    en:['AI consulting','Which task is worth a pilot?','Build a prototype for one recurring job. Agree who will verify the output and what counts as a pass.','See outcomes','Discuss a pilot'],
+  },
+  {
+    intent:'training', href:'/practice/executive/',
+    zh:['管理层实战','AI 给出结论，管理者怎么判断？','用三份模拟周报练习写简报、查证据、评估试点。带走简报模板、复核清单和验收表。','先试一节课','咨询管理层内训'],
+    en:['For leaders','Can you act on an AI summary?','Draft a brief, verify a claim and decide whether to scale a pilot. Take away a brief template and a pilot worksheet.','Try the lesson','Plan a workshop'],
+  },
+  {
+    intent:'training', href:'/practice/8d/',
+    zh:['研发团队内训','学完之后，同事能独立再做一次吗？','用脱敏报告、图纸或试验记录做实操。让学员换一份材料复做，留下操作指令和复核记录。','试做 8D 复核','定制团队内训'],
+    en:['Team training','Can colleagues repeat the task?','Practice on anonymized reports, drawings or test records. Repeat with new inputs and keep the prompts and review notes.','Try an 8D task','Plan training'],
+  },
+  {
+    intent:'coaching', href:'/practice/coaching/',
+    zh:['专家一对一','把多年的专业判断做成工具','从你熟悉的一条规则开始，学会让 AI 澄清需求、分步开发，再用自己的算例核对结果。','试写需求单','预约一对一'],
+    en:['1:1 coaching','Turn a decision rule into a tool','Use AI to clarify requirements and build a tool in stages. Test each step against your own reference cases.','Try a brief','Ask about coaching'],
+  },
+  {
+    intent:'training', href:'/courses/#engineering',
+    zh:['专业工程课','解决设计与试验中的具体难题','可独立讲授汽车智能执行器、电机研发和电动传动声学。结合岗位选择计算、设计复核或听音练习。','看专业选题','咨询工程课'],
+    en:['Engineering','Work through a design or test issue','Choose a course on smart actuators, motors or drivetrain acoustics. Practice calculations, design checks or listening tests.','Course topics','Discuss a course'],
+  },
+  {
+    intent:'speaking', href:'/talks/#speaker-kit',
+    zh:['主题演讲','让听众看到 AI 怎样参与真实研发','面向管理层、技术团队和行业活动，按听众的工作选题，配合现场演示。','讲师资料包','邀请演讲'],
+    en:['Speaking','Show AI at work in R&D','Choose a talk and live demonstration for executives, technical teams or an industry event.','Speaker kit','Invite Eric'],
+  },
+] as const;
+
+---
+<section class="section service-section" id="services" aria-labelledby="services-title">
+  <div class="wrap">
+    <h2 id="services-title">{en ? 'What can I help you with?' : '选适合你的合作方式'}</h2>
+    <div class="service-list">
+      {services.map(service => {
+        const [name, headline, body, proof, action] = service[lang];
+        return (
+          <article class="service-row">
+            <h3>{name}</h3>
+            <div class="service-copy"><strong>{headline}</strong><p>{body}</p></div>
+            <div class="service-actions">
+              <a href={L(service.href,lang)}>{proof} ↗</a>
+              <a class="btn btn-ghost" data-open-contact={service.intent} data-topic-label={name} aria-haspopup="dialog"
+                href={`mailto:${SITE.contacts.businessEmail}?subject=${encodeURIComponent(name)}`}>{action} →</a>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>

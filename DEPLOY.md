@@ -28,7 +28,7 @@
 ## 4. 中英文 URL 结构
 
 - 中文：原路径（`/`、`/works/`、`/works/<slug>/`、`/articles/<slug>/`）。
-- 英文：在中文路径前加 `/en/`（`/en/`、`/en/works/`、`/en/articles/<slug>/`）。共 54 中文 + 54 英文 = 108 页，其中实验室为 `/lab/`、`/lab/gear-train/`、`/lab/nvh-spectrum/`、`/lab/traceability/` 及英文镜像。
+- 英文在中文路径前加 `/en/`。v3.0 共 61 个中文页面和 61 个英文页面，合计 122 个 URL。每种语言包含六个 `/practice/<slug>/` 互动页。
 - 页头 `EN / 中文` 按钮跳到当前页的对应语言 URL，并把选择写入 `localStorage['edc-lang']`；英文页内所有链接都带 `/en` 前缀，跨页浏览保持英文状态。
 - 若希望 `sitemap.xml` 外链域名非默认域名，请在 workflow 或本地构建时设置 `SITE_ORIGIN`。
 
@@ -50,7 +50,7 @@ BASE_PATH=/test-repo/ SITE_ORIGIN=https://example.github.io npm run check
 
 ## 6. 内容维护入口
 
-- 站点基础信息、联系方式、二维码、视频、免费资源：`src/data/site.ts`。外部友链维护在 `SITE.friends`，自有站维护在 `SITE.links`。修改后检查中英文首页和 `/links/#friends`。
+- 作品视频信息见 `src/data/films.ts`。站点基础信息、联系方式、二维码、通用视频、免费资源：`src/data/site.ts`。外部友链维护在 `SITE.friends`，自有站维护在 `SITE.links`。修改后检查中英文首页和 `/links/#friends`。
 - 条目（案例、演讲、课程、橙皮书、项目）中文：`src/data/content.ts`，英文：`src/data/content-en.ts`
 - 首页、导航、页脚、按钮等固定文案中英：`src/data/i18n.ts`、`src/data/pages-text.ts`
 - 文章正文：中文 `src/content/articles/`，英文全文 `src/content/articles-en/`（两边按文件名 slug 对应）
@@ -60,7 +60,7 @@ BASE_PATH=/test-repo/ SITE_ORIGIN=https://example.github.io npm run check
 - 选题在 `src/data/syllabi.ts`，徽章及官方核验链接在 `src/data/academy.json`。微信联系区共用 `src/components/WeChatPanel.astro`。
 
 
-## 7. v2.6 发布检查
+## 7. v3.0 发布检查
 
 - Node 22 与 npm ci 沿用现有工作流。构建顺序为 Astro、Pagefind、全文 RSS 和 Markdown，最后运行 npm run check。
 - RSS 使用 content 命名空间。页面地址、canonical、语言切换、订阅、sitemap 与分享图须使用相同来源和路径前缀。
@@ -69,5 +69,14 @@ BASE_PATH=/test-repo/ SITE_ORIGIN=https://example.github.io npm run check
 - 上线后测试首页 56 秒视频、内训邮件主题、微信页签、DVP 中英文搜索以及 /links/#free 提取码。
 - 检查首页三个案例均可在整机与爆炸图间切换，放大后可切换与查看 2× 细节。另测 `/lab/` 四个练习、首页 `#quadrant` 四象限及双语分享图。
 - 课程页有 3 类共 8 个选题，咨询时带入课名。证据页的 12 枚 Claude Academy 课程结业徽章各自指向核验页。检查中英文讲师名片、主题切换、手机端加微信和二维码放大。
+- 首页 `#services` 的六项服务分别指向企业咨询、管理层实战、团队内训、专家辅导、专业工程课和主题演讲。检查对应咨询来意、视频咨询入口及页头微信入口。核对 `/evidence/#openai` 中 3 张路径结业证书和 14 枚课程徽章的核验链接、签发日期和有效期。凭证仅用网页展示版，原始证件、成绩单和压缩包不入库。
 - v2.4 新增两篇脱敏案例：`/works/manufacturing-rd-ai-rollout-desensitized/`、`/works/domain-expert-ai-coaching-desensitized/`，以及两份清单 `/checklists/rd-ai-rollout.txt`、`/checklists/expert-coaching.txt`。案例详情支持分节 `table`。
 - 红线检查读取站点根目录的 `.redlines.local.txt`（已忽略，不入库）。该文件列出不得公开的企业、人员和网址。换电脑部署时没有这份文件，检查仍会通过，但只覆盖公开词表。
+
+## 8. 互动作品与资料
+
+- 首页展示制造业 AI 咨询与实战培训。首屏模拟发货判断须区分完工 1,000 件和放行 820 件。企业案例的项目数按团队填报，学员反馈和课堂模拟分开描述。
+- `/#films` 是六件作品的稳定入口。两种语言共用 `src/data/practice.ts`、`src/components/views/PracticeView.astro` 和 `src/practice/`，英文文案在 `src/practice/english.json`。检查 enterprise、executive、8d、coaching、jiyan、acoustics 六条路径及对应英文页。
+- `public/practice-files/` 中有 20 项静态资源。`/links/#practice-files` 提供八份中文资料，英文镜像也使用原文件。影片节选与完整版分开，完整版在 `/projects/jiyan-workbench/` 和 `/projects/autoacoustics-pro/`。检查两段合成样音、播放与暂停、章节跳转和下载。
+- 两种语言的首页及 `/links/#friends` 均须保留鸿渐Space、鸿枫 hongmaple、小山学堂三条友链。新友链目标是 `https://xueai.miyang.cn/slides/home.html`。
+- 对外只发布静态构建结果。不得带入可编辑影片工程、客户原件、私有词表、聊天记录或交接包。

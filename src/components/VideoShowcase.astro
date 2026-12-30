@@ -15,9 +15,14 @@ const video = SITE.videos[1];
       <source src={asset(video.src)} type="video/mp4"/>
     </video>
     <p>{en ? video.descEn : video.desc}</p>
-    <a class="more-link" href={L('/works/ai-modeling-training-desensitized/', lang)}>
-      {en ? 'Watch the SOLIDWORKS walkthrough and get the checklist' : '看 SOLIDWORKS 建模实操，下载验收清单'} →
-    </a>
+    <div class="btn-row">
+      <a class="btn btn-primary" href={L('/#contact', lang)} data-open-contact="consulting" data-topic-label={en ? video.titleEn : video.title} aria-haspopup="dialog">
+        {en ? 'Try this with my team' : '聊聊我的研发流程'} →
+      </a>
+      <a class="more-link" href={L('/works/ai-modeling-training-desensitized/', lang)}>
+        {en ? 'View CAD demo and checklist' : '看建模实操和验收清单'} →
+      </a>
+    </div>
   </div>
 </dialog>
 <script>

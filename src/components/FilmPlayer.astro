@@ -1,0 +1,65 @@
+---
+import { films, filmMedia, timecode } from '../data/films';
+import { asset, L, type Lang } from '../lib/url';
+interface Props { lang: Lang; slug: string; inline?: boolean }
+const { lang, slug, inline = false } = Astro.props;
+const film = films.find(f => f.slug === slug)!;
+const copy = film[lang];
+const { video, poster } = filmMedia(slug);
+const en = lang === 'en';
+---
+<div class="film-player" data-film-player>
+  <video controls playsinline width="1280" height="720" preload="none" poster={inline ? asset(poster) : undefined}
+    aria-label={copy.name + ' · ' + copy.title}>
+    <source src={asset(video)} type="video/mp4" />
+    <a href={asset(video)}>{en ? 'Open video' : '打开视频文件'}</a>
+  </video>
+  <nav class="film-chapters" aria-label={en ? 'Video chapters' : '视频章节'}>
+    {film.seconds.map((s,i) => <a href={asset(video) + '#t=' + s} data-seconds={s}><time datetime={'PT'+s+'S'}>{timecode(s)}</time>{copy.chapters[i]}</a>)}
+  </nav>
+  <div class="film-caption">
+    <span>{en ? 'Mandarin audio and on-screen Chinese captions' : '中文讲解 · 画面含字幕'} · {film.duration}</span>
+    <a href={asset(video)} target="_blank" rel="noopener">{en ? 'Open MP4' : '单独打开视频'} ↗</a>
+  </div>
+  <div class="btn-row">
+    <a class="btn btn-primary" href={L('/#contact',lang)} data-open-contact="consulting" data-topic-label={copy.name} aria-haspopup="dialog">{copy.contact} →</a>
+    {inline ? <a class="more-link" href={L('/#films',lang)}>{en ? 'More demos' : '看其他作品'} →</a>
+     : <a class="more-link" href={L('/projects/'+slug+'/',lang)}>{en ? 'How it works' : '查看作品介绍'} →</a>}
+  </div>
+</div>
+<script>
+  for (const panel of document.querySelectorAll<HTMLElement>('[data-film-player]')) {
+    const player = panel.querySelector('video')!;
+    const dialog = panel.closest('dialog');
+    const pause = () => player.pause();
+    window.addEventListener('pagehide', pause);
+    if (dialog) {
+      dialog.addEventListener('close', pause);
+      for (const trigger of document.querySelectorAll<HTMLAnchorElement>('[data-play-film="' + dialog.id + '"]')) {
+        trigger.addEventListener('click', event => {
+          if (!dialog.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          dialog.showModal();
+          player.play().catch(() => { player.controls = true; });
+        });
+      }
+    }
+    const links = Array.from(panel.querySelectorAll<HTMLAnchorElement>('[data-seconds]'));
+    for (const link of links) {
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        player.currentTime = Number(link.dataset.seconds);
+        player.play().catch(() => { player.controls = true; });
+      });
+    }
+    player.addEventListener('timeupdate', () => {
+      const active = links.filter(link => Number(link.dataset.seconds) <= player.currentTime).at(-1);
+      for (const link of links) {
+        if (link === active) link.setAttribute('aria-current','time');
+        else link.removeAttribute('aria-current');
+      }
+    });
+    panel.querySelector('[data-open-contact]')?.addEventListener('click', pause);
+  }
+</script>

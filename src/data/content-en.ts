@@ -1,3 +1,4 @@
+import { films } from './films';
 import type { EntryText } from './content';
 
 export const EN_TEXT: Record<string, EntryText> = {
@@ -71,118 +72,104 @@ export const EN_TEXT: Record<string, EntryText> = {
 
   // Works
   'manufacturing-rd-ai-rollout-desensitized': {
-    title: 'Coaching a Manufacturer’s R&D Team on AI: From Configuration Tables to an Internal Tool Community',
-    eyebrow: 'Case · Anonymized',
-    status: 'Delivered',
-    summary: 'I coached the R&D team of a manufacturing company as it brought AI into daily work. In about six months, configuration tables and quote sheets started to come out in bulk, several R&D departments built an internal AI tool community together, and engineers began teaching their colleagues. This page covers only what has been achieved.',
-    practice: 'Every result states how far it has got: used on projects, live, or handed over.',
-    deliverable: 'R&D tools in use or live, a division of work for R&D AI, an internal AI tool community, a training series and an in-house instructor program',
-    boundary: 'No company name, sub-sector, products, locations, organization chart, staff, internal system names or exact dates. Figures are rounded',
-    facts: [
-      ['Context', 'The R&D organization of a manufacturing company, with several R&D departments taking part'],
-      ['Coaching period', 'About six months'],
-      ['Project use', 'The configuration table tool has been used on more than 10 projects'],
-      ['Internal community', 'Built by several R&D departments, with more than 60 tools, skills and apps listed'],
-      ['Training', 'Nearly 20 open classes, roundtables and focused sessions. The design and simulation sessions drew about 200 attendances'],
-      ['Boundary', 'No company name, sub-sector, products, locations, organization chart, staff, internal system names or exact dates. Figures are rounded'],
+    "title": "From manual entry to batch configuration tables",
+    "eyebrow": "Enterprise AI · Anonymized",
+    "status": "In use",
+    "summary": "I coached an R&D team on dividing configuration changes among AI, rule-based software and engineers. The team reports using its table generator on at least ten projects.",
+    "practice": "Compare with an approved reference table. Have a colleague repeat the task with a fresh input and flag any step that still needs the original author.",
+    "deliverable": "Batch tables, engineering review and peer training",
+    "boundary": "Project counts come from the team. No assumptions about time or financial returns.",
+    "facts": [
+      [
+        "Use",
+        "Team-reported use on 10+ projects"
+      ],
+      [
+        "Verification",
+        "Engineers reviewed the corrected mesh"
+      ],
+      [
+        "Training",
+        "Dozens of shared tools and skills, plus peer teaching"
+      ]
     ],
-    sections: [
-      { title: 'It starts with a configuration change', paragraphs: [
-        'A customer changes one product option. How does the quote change? What has to be redesigned? Which tests must be repeated? Those questions pull in quoting, design and validation at once. The coaching started there, aiming for shorter development cycles, less design rework and lower R&D cost.',
-        'After about six months, the following is in place.',
-      ]},
-      { title: 'What has already changed', bullets: [
-        'Configuration tables: engineers used to enter quantities and look up customer part numbers one by one in PLM. Configuration tables are now generated automatically and have been used on more than 10 projects. Customer part numbers and supply modes can be maintained in bulk, and engineers review every result.',
-        'Cost quotes: a full engineering BOM (EBOM) is split into quote sheets automatically, and row order, quantities and headers all pass their checks.',
-        '3D modeling: two projects completed more than 20 parts with AI-assisted modeling.',
-        'Simulation meshes: a part with many fine features passed the element quality check, yet the mesh did not follow the part surface. An engineer remeshed it against the CAD model, and the department then confirmed the mesh quality of the whole model. AI can produce the first mesh. An engineer still decides whether it is right.',
-      ]},
-      { title: 'Tools in use or live', table: {
-        head: ['Status', 'Tool', 'Result so far'],
-        rows: [
-          ['In use', 'Configuration table generator', 'Used on more than 10 projects, with operator training held'],
-          ['In use', 'Customer part number and supply mode tool', 'Maintains part numbers and supply modes in bulk, used on several projects'],
-          ['In use', 'Cost BOM converter', 'Splits a full EBOM into quote sheets, with all checks passed'],
-          ['Live', 'Regulation monitor', 'Tracks regulation updates automatically'],
-          ['Live', 'Internal AI tool community', 'One place to find tools, post requests and learn'],
-          ['Handed over', 'Project progress and risk reporting client', 'Handed to the department that uses it'],
-        ],
-      }},
-      { title: 'Division of work: AI drafts, engineers sign off', paragraphs: [
-        'Agents are split by purpose. Some parse requirements and generate documents, some gather information, and some handle engineering design and simulation analysis. Standards and project data are served by permission. Whatever the agent, engineers review and sign off its output.',
-        'R&D scenarios are broken down along the process into tasks that can be accepted. A simulation model pre-check, for example, becomes four tasks: check for cracked faces and assembly penetration; check materials and thickness; check contacts, constraints and load cases; and produce a repair list for an engineer to review.',
-      ]},
-      { title: 'The internal tool community: find tools, post requests, learn', bullets: [
-        'Tool library: authors submit a description and verification records, a domain expert reviews them and an administrator approves the listing. More than 60 entries are listed, covering skills, tools, websites, web apps and plugins.',
-        'Request bounties: an engineer posts a need, a colleague takes it on and the requester tests and accepts the result. Bounties have already been delivered.',
-        'Video classroom: engineers record how-to videos, which are published after review.',
-      ]},
-      { title: 'In-house instructors, found in the sessions themselves', paragraphs: [
-        'Nearly 20 sessions ran from tool basics to hands-on work, drawing reading, configuration management and automation. The design and simulation sessions drew about 200 attendances.',
-        'Instructors are found in these sessions. The team collects hard problems, invites colleagues with working tools to present, and asks the best presenters to teach open classes. Engineers have already gone from a roundtable demo to teaching an open class. Topics are set in advance and slides reviewed before class. Afterward, questions are answered in the group chat and practice videos are shared.',
-      ]},
-      { title: 'How the figures are counted', bullets: [
-        'Project counts come from team members’ reports, and the two configuration tools may share projects.',
-        'Labor savings have not been measured, so this page gives no efficiency percentages.',
-      ]},
+    "sections": [
+      {
+        "title": "Who verifies a change?",
+        "paragraphs": [
+          "Engineers used to look up each part number and enter quantities manually. I helped the team define inputs, rules and review items. AI assists with requirements, software builds tables and engineers verify each row.",
+          "Use an approved reference to check part numbers, quantities and omissions. The reported count measures adoption."
+        ]
+      },
+      {
+        "title": "Why engineers rebuilt a mesh that passed",
+        "paragraphs": [
+          "An AI-assisted mesh passed element quality checks. Engineers compared it with the original part, found a local gap and rebuilt the mesh. The review covered mesh quality. Simulation results need their own validation."
+        ]
+      },
+      {
+        "title": "Can someone else do it?",
+        "paragraphs": [
+          "The team shared dozens of tools and skills. An engineer went from demonstrating a tool to teaching colleagues, with recordings for later practice. The team also delivered tools requested by peers.",
+          "I recommend having a colleague repeat the task with fresh inputs and recording where they need help."
+        ]
+      }
     ],
-    review: [
-      'Label each AI result in your team by status: used on projects, live or handed over.',
-      'Break one R&D scenario into tasks that can be accepted, and write down each task’s input, output and reviewer.',
-      'Before a tool is listed, require the author’s verification records and a domain expert’s review.',
-    ],
+    "review": [
+      "Define the input, output, scope and reviewer.",
+      "Check a known defect against both software rules and engineering constraints.",
+      "Record differences and have a colleague repeat the test."
+    ]
   },
   'domain-expert-ai-coaching-desensitized': {
-    title: 'Coaching a Senior Manufacturing Expert: Years of Tools Turned into Products in a Day and a Night',
-    eyebrow: 'Case · Anonymized',
-    status: 'Anonymized',
-    summary: 'A senior expert in manufacturing spent one intensive day and night learning with me. Using AI agents, he turned more than ten specialist tools he had built over the years into software and set up a video pipeline and his own website. Halfway through, he nearly shipped single-user tools as web apps. How he caught and fixed that is the most reusable lesson.',
-    practice: 'Before handing work to AI, settle the delivery form: for yourself, distributed as a desktop app, or shared by a whole department.',
-    deliverable: 'A video pipeline, more than ten specialist tools turned into products, a personal website, and a way to confirm the delivery form',
-    boundary: 'No name, specialty, employer, website address, tool names or chat text from the expert',
-    facts: [
-      ['Learner', 'A senior expert in manufacturing (anonymized)'],
-      ['Coaching time', 'One intensive day and night'],
-      ['Three skills learned', 'Setting up a video pipeline, turning his own tools into products, and building his own website'],
-      ['Method', 'The superpowers plugin and the Grill me skill for directing AI agents'],
-      ['Result', 'More than ten specialist tools built as software and switched to local desktop clients the same day. His website is live'],
-      ['Boundary', 'No name, specialty, employer, website address, tool names or chat text from the expert'],
+    "title": "From specialist knowledge to software with AI",
+    "eyebrow": "1:1 coaching · Anonymized",
+    "status": "Learner feedback",
+    "summary": "After coaching, a senior specialist reported turning over ten personal tools into web versions with AI, building a website and learning to produce demo videos.",
+    "practice": "Start with reference cases. Have AI clarify rules and exceptions. Verify each result yourself.",
+    "deliverable": "Web tools, a personal site, video skills and a development brief",
+    "boundary": "Based on learner feedback. A desktop version became the development goal. No release or sales were verified.",
+    "facts": [
+      [
+        "Starting point",
+        "Personal calculation methods"
+      ],
+      [
+        "Reported result",
+        "Over ten web tools"
+      ],
+      [
+        "Delivery decision",
+        "A shift toward offline desktop use"
+      ]
     ],
-    sections: [
-      { title: 'What a day and a night covered', paragraphs: [
-        'This expert has worked in his field for many years and built a set of specialist calculation tools that he only ever used himself. In one intensive day and night, I taught him three things: setting up a video pipeline, turning his tools into products and building his own website.',
-        'All three rest on the same base. The Grill me skill makes the AI keep asking about the requirements and design before it starts, until both sides agree. The superpowers plugin adds workflow skills for brainstorming, planning, test-driven development and debugging, so the agent works to a plan and is checked against tests.',
-      ]},
-      { title: 'What he built', bullets: [
-        'More than ten specialist tools, all developed with AI agents. He judged whether each one calculated correctly.',
-        'One lead agent handed out the work, and several development tasks ran in parallel.',
-        'His website is live, and the content keeps being updated.',
-      ]},
-      { title: 'The step that nearly went wrong: desktop tools built as web apps', paragraphs: ['All of these tools were first built as web apps. The same day, he realized the mistake: the tools are for his own use and for desktop distribution, so they should be local clients. The rule I gave him is simple. You only need a web app when everyone in a company or department shares it. The two forms differ like this.'], table: {
-        head: ['', 'Local desktop client', 'Web app'],
-        rows: [
-          ['Who uses it', 'You, or users of the desktop version', 'Everyone in a company or department'],
-          ['Data', 'Stored mainly on the computer, works offline', 'Stored on a server, needs accounts and permissions'],
-          ['Licensing', 'One code per machine, suited to desktop distribution', 'Per account or per team'],
-          ['Updates', 'Ship a new installer', 'Update the server once for everyone'],
-          ['Extra work', 'Installer and license checks', 'Servers, backups, permissions and ongoing operations'],
-        ],
-      }, after: ['The fix was easy because the core calculations and golden samples (reference cases used to check results) had always been kept apart from the interface. Only the outer layer had to change. The lesson is that the delivery form is part of the requirement and has to be settled before work is handed to AI.'] },
-      { title: 'Why a day and a night was enough', paragraphs: [
-        'This expert already knew the domain. What each tool calculates, and how to tell a right answer from a wrong one, comes from his years of experience. He was missing only the ability to turn that experience into software, and AI agents filled that gap. It is the move from the bottom-left to the bottom-right of the four quadrants on the home page.',
-        'Time limited this session to three skills. With two to three days, I can help people in manufacturing learn to direct AI agents of all kinds and build what they want from their own knowledge and experience.',
-      ]},
-      { title: 'How the results are reported', bullets: [
-        'The results come from the learner’s feedback. I keep the chat record, which contains personal details and is not published.',
-        'The coaching time and what was taught are my own account.',
-        'Later completion and release of these clients have not been verified.',
-      ]},
+    "sections": [
+      {
+        "title": "Make judgment explicit",
+        "paragraphs": [
+          "We first clarified users, inputs and common errors. AI agents asked about missing rules and divided development into tasks. The specialist tested the results against familiar examples."
+        ]
+      },
+      {
+        "title": "Catch a plausible mistake",
+        "paragraphs": [
+          "Consider an independent teaching example. Units cost CNY 10, with a 10% discount starting at 100. If the code requires more than 100, orders of 99 and 101 pass but exactly 100 costs CNY 100 too much.",
+          "Write down expected values below, at and above the threshold before development."
+        ]
+      },
+      {
+        "title": "Choose the delivery format",
+        "paragraphs": [
+          "The learner made web versions, then identified the need for offline use and redirected development toward desktop software. Saving business rules and reference cases separately lets you test again after changing the interface.",
+          "This account is based on learner feedback. The pricing exercise uses separate teaching data."
+        ]
+      }
     ],
-    review: [
-      'For each tool you want to build, write down who uses it, where it runs, where its data lives, and how it is licensed and updated.',
-      'Before handing work to AI, use questioning in the style of Grill me to put the delivery form into the requirement.',
-      'Keep the core calculations and golden samples separate, with the interface and installer as their own layer.',
-    ],
+    "review": [
+      "Decide who uses the tool, where data lives and how updates work.",
+      "Record rules, limits and expected results.",
+      "Have the specialist check each step."
+    ]
   },
   'summit-live-practice': {
     title: 'How I Prepared a Live Summit Demo',
@@ -472,13 +459,40 @@ export const EN_TEXT: Record<string, EntryText> = {
     facts: [['Format', 'Open on GitHub'], ['Type', 'Learning path tool']],
     sections: [{ title: 'Design', bullets: ['Explicit input and output per level', 'Dependencies between levels', 'Reusable files produced on completion'] }],
   },
+  'jiyan-workbench': {
+    title: 'Jiyan Workbench', eyebrow: 'Engineering tools · CAD automation', status: 'Video demo',
+    summary: films[0].en.summary,
+    practice: 'A plate is 60 mm long. The hole pitch is 55 mm and each hole is 5.5 mm across. Will the pattern fit?',
+    facts: [['Input', '60 × 40 × 6 mm plate, 5.5 mm holes and 28 mm vertical pitch'], ['Output after review', 'Editable FreeCAD model (FCStd) with a 48 mm horizontal pitch'], ['Geometry check', 'One solid, four through holes. Model volume matches the calculation.']],
+    sections: [
+      { title: 'Ask for the missing dimensions', paragraphs: [
+        'The first request specifies the plate and hole sizes. Many patterns satisfy those dimensions. The workbench asks for both pitches before it proposes a model.',
+        'The 55 mm pitch runs between centers. Add a radius at each end and the pattern spans 60.5 mm. Center it on the plate and it overhangs by 0.25 mm per side. The workbench flags this before creating a solid.'] },
+      { title: 'An engineer chooses the change', paragraphs: [
+        'A revised pitch of 48 mm leaves 3.25 mm on each side. An engineer confirms the proposal before the tool builds a candidate. The holes fit, but load capacity, fatigue and manufacturing constraints still need separate checks.',
+        'In a second example a pin grows by 2 mm. The linked drawing updates but the old PDF remains. The next reviewer needs the change reason, revision and open checks together.'] },
+      { title: 'Where AI fits', paragraphs: [
+        'I separate three jobs. AI can extract constraints and draft questions. Geometry rules check dimensions. An engineer chooses the design.',
+        'The recorded plate workflow uses local rules without an external model call. The final sequence about AI comparing alternatives illustrates a design concept.'] },
+    ],
+  },
   'autoacoustics-pro': {
-    title: 'AutoAcoustics-Pro',
+    title: 'AutoAcoustics Pro',
     eyebrow: 'Open source · Acoustics tool', status: 'Open source',
-    summary: 'Acoustic test data organization and analysis tool keeping spectra, test conditions and anomaly markers in one traceable record.',
-    practice: 'An anomaly peak must trace back to a spectrum and test conditions; no unsourced automated verdicts.',
-    facts: [['Format', 'Open on GitHub'], ['Domain', 'Acoustic data analysis']],
-    sections: [{ title: 'Main features', bullets: ['Spectrum import and unified fields', 'Peak annotation and review', 'Reports retaining original sources'] }],
+    summary: films[1].en.summary,
+    practice: 'The two synthetic clips both measure −14 dBFS RMS. Listen for when they start to sound different.',
+    facts: [['Input', 'WAV recordings and test conditions'], ['Human review', 'Listening scores and comments for each segment'], ['Output', 'An offline HTML report tied to the original recording']],
+    sections: [
+      { title: 'Listen to one phase at a time', paragraphs: [
+        'A single average can mask a short whine or jolt. I separate startup, steady running and braking, measure each phase and ask the engineer to listen to the interval in question.',
+        'The opening comparison uses synthetic clips. Clip B adds a simulated anomaly during steady running. Equal digital levels can still sound quite different.'] },
+      { title: 'Keep the rating with the recording', paragraphs: [
+        'The software handles segmentation and calculations. Engineers record listening scores and reasons. If a different file has the same name, a check on the audio and sample rate prevents reuse of the old scores.',
+        'An unchanged recording can be relinked after a move or rename. A colleague can open the report offline and check the results.'] },
+      { title: 'Try this with your own process', paragraphs: [
+        'Start with an anonymized recording and an existing review. Agree on phase boundaries, scoring criteria and mismatches to block. AI can help organize notes and draft review questions. Check them against the original recording.',
+        'The video demonstrates an engineering tool with human scoring. Sound pressure measurements require a suitable recording chain, calibration and controlled conditions.'] },
+    ],
   },
   'ai-trainer-skill': {
     title: 'ai-trainer-skill',

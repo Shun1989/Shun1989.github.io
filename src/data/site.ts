@@ -25,8 +25,8 @@ export const SITE = {
   personShort: { zh: '郭玉铜', en: 'Guo Yutong (Eric)' },
   url: 'https://shun1989.github.io',
   description: {
-    zh: '郭玉铜（Eric），' + profile.zh.position + '，' + profile.zh.mentor + '，' + profile.zh.degree + '。' + profile.zh.role + '，拥有 ' + experience.zh + '，专注' + focus.zh + '。分享工程案例、课程与企业内训。',
-    en: 'Eric Guo · ' + positions.en + '. ' + profile.en.degree + '. ' + profile.en.role + ' with ' + experience.en + '. Explore actuator design, motors, NVH and AI training.',
+    zh: '郭玉铜（Eric），' + profile.zh.position + '，' + profile.zh.mentor + '，' + profile.zh.degree + '。' + profile.zh.role + '，拥有 ' + experience.zh + '，专注' + focus.zh + '。提供制造业 AI 落地咨询、管理层实战课、研发团队内训、业务专家一对一辅导和主题演讲。',
+    en: 'Eric Guo · ' + positions.en + '. ' + profile.en.degree + '. ' + profile.en.role + ' with ' + experience.en + '. Manufacturing AI consulting, executive workshops, R&D training, 1:1 coaching and talks.',
   },
   snapshotDate: '2026-12-27',
   snapshot: [
@@ -57,6 +57,12 @@ export const SITE = {
       desc: 'SCALE OS 与 Memloom 作者，分享 AI 工程实践、记忆系统和开源作品。',
       descEn: 'Creator of SCALE OS and Memloom. Explore AI engineering, memory systems and open-source projects.',
     },
+    {
+      name: '小山学堂',
+      url: 'https://xueai.miyang.cn/slides/home.html',
+      desc: '从大模型基础学到 AI 产品设计，跟着课程做情境练习，随课提问。',
+      descEn: 'Xiaoshan Academy offers Chinese-language lessons on AI fundamentals and product design, with guided practice and in-lesson Q&A.',
+    },
   ],
   links: [
     { name: '随机转盘', nameEn: 'Spin Wheel', url: 'https://qiyanagent.org.cn', desc: '一个随手能做决定的网页小工具。', descEn: 'A lightweight decision wheel for everyday choices.' },
@@ -82,15 +88,17 @@ export const SITE = {
     },
   ],
   nav: [
-    { label: '实验室', labelEn: 'Lab', href: '/lab/' },
+    { label: '服务', labelEn: 'Services', href: '/#services' },
+    { label: '作品', labelEn: 'Demos', href: '/#films' },
     { label: '案例', labelEn: 'Cases', href: '/works/' },
-    { label: '文章', labelEn: 'Articles', href: '/articles/' },
-    { label: '演讲', labelEn: 'Talks', href: '/talks/' },
     { label: '课程', labelEn: 'Courses', href: '/courses/' },
+    { label: '演讲', labelEn: 'Talks', href: '/talks/' },
+    { label: '实验室', labelEn: 'Lab', href: '/lab/' },
+    { label: '关于', labelEn: 'About', href: '/about/' },
+    { label: '文章', labelEn: 'Articles', href: '/articles/' },
     { label: '手册', labelEn: 'Books', href: '/books/' },
     { label: '项目', labelEn: 'Projects', href: '/projects/' },
     { label: '资料', labelEn: 'Resources', href: '/links/' },
-    { label: '关于', labelEn: 'About', href: '/about/' },
   ],
   evidenceUrl: 'https://live.photoplus.cn/live/pc/19093113/',
   freeResources: [

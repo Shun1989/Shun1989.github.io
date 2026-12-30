@@ -1,0 +1,149 @@
+---
+import tokens from '../../styles/tokens.css?raw';
+import shared from '../../practice/shared.css?raw';
+import english from '../../practice/english.json';
+import { practice, practiceLink, type Practice } from '../../data/practice';
+import { SITE } from '../../data/site';
+import { L, BASE, asset, type Lang } from '../../lib/url';
+
+interface Props { item: Practice; lang: Lang }
+const { item, lang } = Astro.props;
+const en = lang === 'en';
+const [name, title, description, , source] = item[lang];
+const path = practiceLink(item.slug);
+const origin = Astro.site?.origin || SITE.url;
+const image = origin + asset('frame' in item ? '/practice-files/'+item.slug+'/'+item.frame : '/images/share-'+lang+'.png');
+const next = practice[practice.findIndex(p => p.slug === item.slug) + 1];
+const all = import.meta.glob('../../practice/*.{html,js,css}', { query:'?raw', import:'default', eager:true }) as Record<string,string>;
+const copy: Record<string,string> = english;
+const phrases = Object.keys(copy).sort((a,b)=>b.length-a.length);
+// Only trusted, versioned examples are expanded at build time. No visitor data enters the templates.
+function part(ext: string) {
+  let raw = all['../../practice/'+item.slug+'.'+ext];
+  if (!raw) throw Error('Missing practice asset: '+item.slug+'.'+ext);
+  if (en && ext !== 'css') {
+    for (const phrase of phrases) raw = raw.replaceAll(phrase, () => copy[phrase]);
+    if (/\p{Script=Han}/u.test(raw)) throw Error('Missing translation: '+item.slug+'.'+ext);
+  }
+  return raw.replaceAll('@BASE@', BASE).replaceAll('@WECHAT@',SITE.contacts.wechatId)
+    .replaceAll('@EMAIL@',SITE.contacts.businessEmail).replaceAll('@SEND@',en ? 'Send by email' : '用这段话发邮件');
+}
+const fullTitle = [title, name, SITE.shortBrand[lang]].join(' · ');
+const metadata = {
+  '@context':'https://schema.org', '@type':'WebPage', name:title, description, inLanguage:en?'en':'zh-CN',
+  url:origin + L(path,lang), image, author:{'@type':'Person', '@id': origin + asset('/')+'#person', name:SITE.personShort[lang], jobTitle:SITE.profile[lang].position},
+};
+---
+<!doctype html>
+<html lang={en ? 'en' : 'zh-CN'} data-practice={item.slug}>
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      try { const t=localStorage.getItem('edc-theme'); if(t==='dark'||t==='light')document.documentElement.dataset.mode=t }catch{}
+    </script>
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={origin+L(path,lang)}/>
+    <link rel="alternate" hreflang="zh-CN" href={origin+L(path,'zh')}/>
+    <link rel="alternate" hreflang="en" href={origin+L(path,'en')}/>
+    <link rel="alternate" hreflang="x-default" href={origin+L(path,'zh')}/>
+    <meta property="og:url" content={origin+L(path,lang)}/>
+    <meta property="og:title" content={fullTitle}/>
+    <meta property="og:description" content={description}/>
+    <meta property="og:image" content={image}/>
+    <meta property="og:type" content="website"/>
+    <meta name="twitter:card" content="summary_large_image"/>
+    <script type="application/ld+json" set:html={JSON.stringify(metadata).replace(/</g,'\\u003c')}/>
+    <style is:inline set:html={tokens+'\n'+shared+'\n'+part('css')}/>
+  </head>
+  <body>
+    <main>
+      <nav class="context-nav" aria-label={en ? 'Site navigation' : '站点导航'}>
+        <a href={L('/',lang)}><b>E/</b> {SITE.shortBrand[lang]}</a>
+        <a class="back" href={L('/#films',lang)}>{en ? 'All demos' : '全部作品'}</a>
+        <a id="change-lang" href={L(path,en?'zh':'en')} lang={en?'zh-CN':'en'}>{en ? '中文' : 'EN'}</a>
+      </nav>
+      <div data-pagefind-body><Fragment set:html={part('html')}/></div>
+      <nav class="context-nav onward" aria-label={en ? 'Continue exploring' : '延伸阅读'}>
+        <a href={L(item.source,lang)}>{source} ↗</a>
+        {next ? <a href={L(practiceLink(next.slug),lang)}>{en ? 'Next · ' : '下一件 · '}{next[lang][0]} →</a>
+        : <a href={L('/#services',lang)}>{en ? 'Consulting and training' : '咨询与内训'} →</a>}
+      </nav>
+    </main>
+    <script is:inline set:html={'(()=>{\n'+part('js')+'\n})();'} />
+    <script>
+      const doc = document.documentElement;
+      const en = doc.lang === 'en';
+      const mode = matchMedia('(prefers-color-scheme: dark)');
+      const toggle = document.querySelector<HTMLButtonElement>('#theme')!;
+      const setTheme = (dark:boolean) => {
+        doc.dataset.mode = dark ? 'dark':'light';
+        document.getElementById('sun')!.toggleAttribute('hidden', !dark);
+        document.getElementById('moon')!.toggleAttribute('hidden', dark);
+        const label = dark ? (en?'Use light mode':'切换到日间模式') : (en?'Use dark mode':'切换到夜间模式');
+        toggle.setAttribute('aria-label',label);
+        toggle.title = label;
+      };
+      function restore(){
+        let t: string | null = null;
+        try { t = localStorage.getItem('edc-theme') } catch {}
+        setTheme(t === 'dark' || (t !== 'light' && mode.matches));
+      }
+      restore();
+      window.addEventListener('pageshow',restore);
+      window.addEventListener('storage',restore);
+      mode.addEventListener('change',restore);
+      toggle.onclick = () => {
+        const dark = doc.dataset.mode !== 'dark';
+        setTheme(dark);
+        try {
+          if (dark === mode.matches) localStorage.removeItem('edc-theme');
+          else localStorage.setItem('edc-theme',doc.dataset.mode!);
+        } catch {}
+      };
+      document.getElementById('change-lang')!.onclick=()=>{
+        try {localStorage.setItem('edc-lang',en?'zh':'en')} catch {}
+      };
+      const email = document.querySelector<HTMLAnchorElement>('#send-email')!;
+      const addr = email.href;
+      const msg = document.querySelector<HTMLTextAreaElement>('#message')!;
+      email.addEventListener('click',()=>{
+        email.href = addr+'?subject='+encodeURIComponent(document.querySelector('.brand b')!.textContent || document.title)+'&body='+encodeURIComponent(msg.value);
+      });
+      for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+        let timer = 0;
+        let idle = button.textContent;
+        function reset() {
+          window.clearTimeout(timer);
+          if (timer) button.textContent=idle;
+          timer=0;
+        }
+        button.onclick=async()=>{
+          reset();
+          idle=button.textContent;
+          const field = document.getElementById(button.dataset.copy!) as HTMLInputElement | HTMLTextAreaElement;
+          try {
+            await navigator.clipboard.writeText(field.value);
+            button.textContent=en?'Copied':'已复制';
+          } catch {
+            field.focus();field.select();
+            button.textContent=en?'Selected. Copy manually.':'已选中，请手动复制';
+          }
+          timer=window.setTimeout(reset,2100);
+        };
+        button.closest('dialog')?.addEventListener('close',reset);
+        document.getElementById('examples')?.addEventListener('change',()=>{window.clearTimeout(timer);timer=0});
+      }
+      const openTab=()=>{
+        if(!location.hash) return;
+        const tab=Array.from(document.querySelectorAll<HTMLButtonElement>('[role=tab]')).find(b=>b.getAttribute('aria-controls')===location.hash.slice(1));
+        tab?.click();
+      };
+      openTab();
+      window.addEventListener('hashchange',openTab);
+      window.addEventListener('pagehide',()=>document.querySelectorAll('video,audio').forEach(el=>(el as HTMLMediaElement).pause()));
+    </script>
+  </body>
+</html>

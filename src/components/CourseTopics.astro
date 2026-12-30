@@ -7,6 +7,12 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const en = lang === 'en';
 ---
+<section class="course-sample">
+  <div><h2>{en ? 'AI for business leaders' : '企业家与管理者 AI 实战'}</h2>
+  <p>{en ? 'Draft a brief, verify a shipping promise and evaluate a pilot with simulated reports.' : '用三份模拟周报练习做简报、查证据、定试点。可下载一页课程单和验收表。'}</p></div>
+  <a class="btn btn-ghost" href={L('/practice/executive/',lang)}>{en ? 'Try the lesson' : '进入管理层试学'} →</a>
+</section>
+
 <nav class="topic-nav" aria-label={en ? 'Course areas' : '课程方向'}>
   {syllabi.map(group => <a href={'#' + group.id}>{group[lang][0]} ↓</a>)}
   <a href="#catalog">{en ? 'Existing courses' : '现有课程'} ↓</a>

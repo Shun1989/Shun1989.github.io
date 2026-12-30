@@ -1,0 +1,87 @@
+---
+import { L, type Lang } from '../lib/url';
+import { STRUT, spectrum, nvhPeaks } from '../lib/engineering';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const en = lang === 'en';
+const tasks = en ? [
+  ['Test data', 'Which noise peak needs a second look?', 'The peak at 820 Hz looks like gear mesh at first glance.', 'At two speeds, the mesh peak shifts but 820 Hz stays put. Check the structure before changing the gears.', 'Change the speed', '/lab/nvh-spectrum/'],
+  ['Drawings', 'Did the exported drawing change too?', 'The model shows 12 mm. The exported PDF still says 8 mm.', 'Hold the drawing. Update its link, export again and check the revision before release.', 'Try a drawing check', '/lab/#drawing-check'],
+  ['8D reports', 'Can we accept the fix?', 'Report 3 says closed. The stated cause is “improve management”.', 'Keep the recorded status and flag the missing failure mechanism separately. Ask for test evidence.', 'Try two 8D reviews', '/practice/8d/'],
+] : [
+  ['试验分析', '异响来自齿轮吗？', '标出 820 Hz 异常峰，初步怀疑是齿轮啮合。', '降速后，啮合峰移动。820 Hz 不动，先查结构共振。', '拖动转速，自己验证', '/lab/nvh-spectrum/'],
+  ['图纸复核', '模型改了，旧图纸还能发吗？', '比对两份文件，模型厚度为 12 mm，导出的 PDF 仍写着 8 mm。', '拦下旧图，更新关联尺寸。重新导出后，复查板厚和版本号。', '试一次图纸同步', '/lab/#drawing-check'],
+  ['8D 报告', '已关闭就能通过验收吗？', '第 3 份标为已关闭，根因只写了“加强管理”。', '保留原始状态，另标根因待补。请负责人说明失效原因，提供验证数据。', '复核两份报告', '/practice/8d/'],
+];
+const traces = [STRUT.motorRpm, STRUT.slowRpm].map((rpm, index) => {
+  const base = 82 + index * 76;
+  const mesh = nvhPeaks(rpm).find(p => p.id === 'mesh1')!;
+  const x = (hz: number) => 20 + (hz - 500) * 0.72;
+  const y = (db: number) => base - (db - 22) * 1.24;
+  const path = spectrum(rpm, 1250, 500).filter(([hz]) => hz >= 500)
+    .map(([hz,db]) => x(hz).toFixed(1) + ',' + y(db).toFixed(1)).join(' ');
+  return { rpm, path, base, frequency: Math.round(mesh.frequency), mx: x(mesh.frequency), my: y(mesh.level) };
+});
+---
+<div class="ai-review">
+  <div class="ai-mast">
+    <strong><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M1 12h4l3-8 5 16 3-12 3 4h4" /></svg>
+      {en ? 'AI in R&D' : 'AI 研发助手'}</strong>
+    <span>{en ? 'Worked examples' : '教学样例'}</span>
+  </div>
+  <fieldset class="ai-switch">
+    <legend class="visually-hidden">{en ? 'Choose a review task' : '选择研发任务'}</legend>
+    {tasks.map(([label],i) => <label><input type="radio" name="ai-sample" value={i} checked={i===0} aria-controls={'sample-'+i} /><span>{label}</span></label>)}
+  </fieldset>
+  {tasks.map(([label,question,first,review,cta,url],i) => (
+    <div id={'sample-'+i} class="ai-sample">
+      <p class="ai-question">{question}</p>
+      {i === 0 && (
+        <svg class="ai-plot" viewBox="0 0 580 176" role="img" aria-label={en ? 'Two simulated spectra. The 820 Hz peak stays fixed as speed drops from 7800 to 6500 rpm.' : '两条模拟频谱，转速从 7800 降至 6500 rpm，820 Hz 峰位置不变。'}>
+          <defs>
+            <pattern id="plot-grid" width="27" height="19" patternUnits="userSpaceOnUse"><path d="M27 0H0V19" fill="none" stroke="currentColor" opacity=".16"/></pattern>
+            <linearGradient id="plot-fill" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".48"/><stop offset="1" stop-color="currentColor" stop-opacity=".02"/></linearGradient>
+          </defs>
+          <rect x="0" y="0" width="580" height="176" fill="url(#plot-grid)"/>
+          <path d="M250.4 27V164" stroke="var(--accent-hover)" stroke-dasharray="4 4" stroke-width="2"/>
+          <text x="250.4" y="21" text-anchor="middle" fill="var(--accent-hover)">820 Hz</text>
+          {traces.map(t => (
+            <g>
+              <text x="18" y={t.base-43} fill="var(--text-2)">{t.rpm} rpm</text>
+              <polygon points={'20,'+t.base+' '+t.path+' 560,'+t.base} fill="url(#plot-fill)"/>
+              <polyline points={t.path} stroke="currentColor" fill="none" stroke-linejoin="round" stroke-width="2.6"/>
+              <circle cx={t.mx} cy={t.my} r="4.5" fill="currentColor"/>
+              <text x={t.mx+14} y={t.my+4} fill="currentColor">{t.frequency} Hz</text>
+            </g>
+          ))}
+        </svg>
+      )}
+      {i === 1 && (
+        <svg class="ai-plot" viewBox="0 0 580 176" aria-hidden="true">
+          {[12,8].map((mm,n) => (
+            <g transform={'translate('+(n*280+20)+' 0)'}>
+              <text x="120" y="32" text-anchor="middle" fill="var(--text-2)">{n ? 'PDF' : 'CAD'}</text>
+              <g stroke={n ? 'var(--accent-hover)' : 'currentColor'} stroke-width="2">
+                <rect x="12" y={115-mm*5} width="216" height={mm*5} fill="currentColor" fill-opacity=".13"/>
+                {[36,190].map(x => <path d={'M'+x+' '+(115-mm*5)+'v'+mm*5+'m18 0v-'+mm*5} stroke-dasharray="4 3"/>)}
+              </g>
+              <text x="120" y="150" text-anchor="middle" fill={n ? 'var(--accent-hover)' : 'currentColor'}>{mm} mm</text>
+            </g>
+          ))}
+        </svg>
+      )}
+      {i === 2 && (
+        <div class="ai-extract">
+          <span>{en ? '8D record' : '8D 整改跟踪表'}</span><span>{en ? 'Review needed' : '待核实'}</span>
+          <span>{en ? 'Root cause' : '根因'}</span><strong>{en ? '“Improve management”' : '“加强管理”'}</strong>
+          <span>{en ? 'Status' : '原始状态'}</span><strong>{en ? 'Closed' : '已关闭'}</strong>
+        </div>
+      )}
+      <dl>
+        <div><dt>{en ? 'AI draft' : 'AI 初判'}</dt><dd>{first}</dd></div>
+        <div><dt>{en ? 'Review' : '我的复核'}</dt><dd>{review}</dd></div>
+      </dl>
+      <a href={L(url,lang)}>{cta} →</a>
+    </div>
+  ))}
+</div>

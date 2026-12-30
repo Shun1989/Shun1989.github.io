@@ -1,6 +1,9 @@
 ---
+import AiExamples from '../AiExamples.astro';
+import PracticeShelf from '../PracticeShelf.astro';
+import ExecutiveSample from '../ExecutiveSample.astro';
 import Base from '../../layouts/Base.astro';
-import badges from '../../data/academy.json';
+import Services from '../Services.astro';
 import WeChatPanel from '../WeChatPanel.astro';
 import LabList from '../LabList.astro';
 import ProductAnatomy from '../ProductAnatomy.astro';
@@ -27,16 +30,17 @@ const articles = (await getCollection(en ? 'articlesEn' : 'articles'))
   .filter(a => picked.includes(a.id)).sort((a,b) => picked.indexOf(a.id) - picked.indexOf(b.id));
 const resources = [
   [books.length, H.books, '/books/', 'Claude Code · Codex · Harness Engineering'],
-  [projects.length, H.projects, '/projects/', 'AutoAcoustics-Pro · WorkBuddy · ai-trainer-skill'],
+  [projects.length, H.projects, '/projects/', en ? 'Jiyan Workbench · AutoAcoustics Pro · WorkBuddy' : '机研工作台 · AutoAcoustics Pro · WorkBuddy'],
   [works.filter(w => w.checklist).length, H.checklist, '/links/#checklists', en ? 'CAD reviews · Team training · Agent templates' : '建模验证 · 企业内训 · Agent 模板'],
 ];
 ---
 <Base title={H.title} description={SITE.description[lang]} lang={lang}>
-  <section class="hero">
-    <div class="wrap">
-      <div class="hero-head">
+
+  <section class="hero sales-hero">
+    <div class="wrap sales-layout">
+      <div class="sales-copy">
         <a class="byline" href={L('/about/',lang)}>
-          <img src={asset('/images/eric-portrait.webp')} alt="" width="64" height="64" fetchpriority="high" />
+          <img src={asset('/images/eric-portrait.webp')} alt="" width="64" height="64" decoding="async" />
           <span class="byline-profile">
             <strong>{en ? 'Eric Guo' : '郭玉铜'} <small>{en ? '郭玉铜' : 'Eric Guo'}</small></strong>
             <span class="byline-roles"><span>{H.byline}</span><span>{SITE.profile[lang].mentor}</span></span>
@@ -44,95 +48,23 @@ const resources = [
           </span>
         </a>
         <h1><span>{Hero.title[0]}</span> <span>{Hero.title[1]}</span></h1>
-        <div class="hero-sub">
-          <p class="hero-position">{Hero.intro}</p>
-          <div>
-            <div class="btn-row hero-actions">
-              <a class="btn btn-primary" href={asset(SITE.videos[1].src)} data-demo aria-haspopup="dialog">
-                <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1.5v13L14 8z"/></svg>{H.primary}
-              </a>
-              <a class="btn btn-ghost" href="#lab">{Hero.lab} ↓</a>
-            </div>
-            <div class="intro-links">
-              <a href={L('/courses/', lang)}>{en ? 'Course topics' : '可讲课程'} →</a>
-              <a href={L('/evidence/#academy', lang)}>{en ? `${badges.length} AI course badges` : `${badges.length} 枚 AI 结业徽章`} →</a>
-              <a href="#work">{H.secondary} ↓</a>
-              <a href="#contact" data-open-contact aria-haspopup="dialog">{H.contact} →</a>
-            </div>
-          </div>
+        <p class="hero-position">{Hero.intro}</p>
+        <a class="sales-proof" href={L('/practice/enterprise/',lang)}>
+          {en ? 'Team-reported use on 10+ projects · Read the case' : '配置表工具已用于 10 个以上项目（团队填报）'} →
+        </a>
+        <div class="btn-row hero-actions">
+          <a class="btn btn-primary" href="#contact" data-open-contact="consulting" aria-haspopup="dialog">{en ? 'Discuss a pilot' : '咨询企业 AI 落地'} →</a>
+          <a class="btn btn-ghost" href={L('/courses/',lang)} data-open-contact="training" aria-haspopup="dialog">{en ? 'Plan team training' : '了解企业内训'}</a>
         </div>
+        <a class="sales-jump" href="#films">{en ? 'Explore six hands-on examples' : '看 6 件互动作品与案例'} ↓</a>
       </div>
-      <ProductAnatomy lang={lang} />
+      <ExecutiveSample lang={lang} />
     </div>
   </section>
   <VideoShowcase lang={lang} />
+  <PracticeShelf lang={lang} />
 
-  <section class="section team" id="team">
-    <div class="wrap">
-      <h2>{Team.title}</h2>
-      <p class="section-lead">{Team.lead} <a href="#quadrant">{H.quadrant} ↓</a></p>
-      <div class="table-wrap">
-        <table class="team-table">
-          <thead><tr>{Team.head.map(head => <th scope="col">{head}</th>)}<th scope="col"><span class="visually-hidden">{Team.try}</span></th></tr></thead>
-          <tbody>
-            {Team.rows.map(([work, owner, ai, check, slug]) => (
-              <tr>
-                <th scope="row">{work}</th><td>{owner}</td><td>{ai}</td><td>{check}</td>
-                <td>{slug && <a href={L(labHref(slug), lang)} aria-label={`${Team.try}, ${work}`}>{Team.try} →</a>}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <section class="section lab-home" id="lab">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>{Lab.title}</h2>
-        <a class="more-link" href={L('/lab/', lang)}>{Lab.all} →</a>
-      </div>
-      <p class="section-lead">{Lab.lead}</p>
-      <LabList lang={lang} />
-    </div>
-  </section>
-
-  <section class="section quadrant" id="quadrant">
-    <div class="wrap quadrant-layout">
-      <figure class="quadrant-figure">
-        <div class="quadrant-image">
-          <img src={asset('/images/vibe-coding-quadrants.webp')} srcset={`${asset('/images/vibe-coding-quadrants-640.webp')} 640w, ${asset('/images/vibe-coding-quadrants.webp')} 924w`} sizes="(max-width: 671px) 92vw, 46vw" alt={Quad.alt} width="924" height="919" loading="lazy" />
-          <svg viewBox="0 0 924 919" aria-hidden="true" focusable="false">
-            <rect x="528" y="544" width="389" height="368" rx="6" class="target-box" />
-            <path d="M300 902C400 884 480 884 588 898" class="target-arrow" marker-end="url(#quadrant-arrow)" />
-            <defs><marker id="quadrant-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10Z" /></marker></defs>
-          </svg>
-        </div>
-        <figcaption><strong>{Quad.target}</strong> {Quad.caption}</figcaption>
-      </figure>
-      <div class="quadrant-copy">
-        <h2>{Quad.title}</h2>
-        <p class="section-lead">{Quad.lead}</p>
-        <ul class="quadrant-cells">
-          {Quad.cells.map(([position, who, result], index) => (
-            <li data-target={index === 3 ? '' : undefined}>
-              <span>{position}</span>
-              <strong>{who}</strong>
-              <p>{result}</p>
-            </li>
-          ))}
-        </ul>
-        <p class="quadrant-statement">{Quad.statement}</p>
-        <a class="quadrant-case" href={L('/works/domain-expert-ai-coaching-desensitized/', lang)}>{Quad.example} →</a>
-        <ol class="quadrant-steps">{Quad.steps.map(step => <li>{step}</li>)}</ol>
-        <div class="btn-row">
-          <a class="btn btn-primary" href={`mailto:${SITE.contacts.businessEmail}?subject=${encodeURIComponent(Quad.training)}`} data-open-contact="training" aria-haspopup="dialog">{Quad.training}</a>
-          <a class="btn btn-ghost" href={L('/courses/', lang)}>{Quad.courses} →</a>
-        </div>
-      </div>
-    </div>
-  </section>
+  <Services lang={lang} />
 
   <section class="section" id="work">
     <div class="wrap">
@@ -162,6 +94,109 @@ const resources = [
               <span aria-hidden="true">→</span>
             </a>
           ))}
+        </div>
+      </div>
+      <div class="intro-links proof-links">
+        <a href={asset(SITE.videos[1].src)} data-demo aria-haspopup="dialog">▷ {H.primary}</a>
+        <a href="#models">{en ? 'Three CAD assemblies and exploded views' : '三组整机与爆炸图'} ↓</a>
+        <a href={L('/evidence/#openai',lang)}>OpenAI Academy · {en ? '3 certificates and 14 badges' : '3 张结业证书与 14 枚徽章'} ↗</a>
+        <a href={L('/evidence/#academy',lang)}>Claude Academy · {en ? '12 badges' : '12 枚徽章'} ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="wrap field-layout">
+      <div>
+        <h2>{H.cooperate}</h2><p>{H.details}</p>
+        <blockquote class="first-message">{en ? '“We check the same drawings every week. Could AI flag what changed between revisions?”' : '“我们每周都要核对一批图纸，能让 AI 先找出版本之间的差异吗？”'}</blockquote>
+        <div class="btn-row">
+          {([['need', H.need], ['training', H.training], ['consulting', H.consulting], ['coaching', en ? 'Expert coaching' : '专家辅导'], ['speaking', H.speaking]] as const).map(([intent, label], i) => (
+            <a href={`mailto:${SITE.contacts.businessEmail}?subject=${encodeURIComponent(label)}`} class={`btn ${i === 0 ? 'btn-primary' : 'btn-ghost'}`} data-open-contact={intent} aria-haspopup="dialog">{label}</a>
+          ))}
+        </div>
+        <div class="intro-links">
+          <a href={L('/talks/#speaker-kit', lang)}>{H.kit} →</a>
+          <a href={L('/links/#practice-files',lang)}>{en ? 'Workshop files' : '下载课程与试点资料'}</a>
+          <a href={L('/courses/', lang)}>{en ? 'Courses' : '查看课程'}</a>
+          <a href={L('/about/', lang)}>{H.more}</a>
+          <a href={SITE.contacts.github} target="_blank" rel="noopener">GitHub ↗</a>
+          <a href={SITE.contacts.x} target="_blank" rel="noopener">X ↗</a>
+        </div>
+      </div>
+      <div>
+        <WeChatPanel lang={lang} />
+        <a class="contact-mail" href={`mailto:${SITE.contacts.businessEmail}`}>{SITE.contacts.businessEmail}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section models-section">
+    <div class="wrap">
+      <ProductAnatomy lang={lang} />
+      <details class="model-checks team" id="team">
+        <summary>{Team.title}</summary>
+      <p class="section-lead">{Team.lead} <a href="#quadrant">{H.quadrant} ↓</a></p>
+      <div class="table-wrap">
+        <table class="team-table">
+          <thead><tr>{Team.head.map(head => <th scope="col">{head}</th>)}<th scope="col"><span class="visually-hidden">{Team.try}</span></th></tr></thead>
+          <tbody>
+            {Team.rows.map(([work, owner, ai, check, slug]) => (
+              <tr>
+                <th scope="row">{work}</th><td>{owner}</td><td>{ai}</td><td>{check}</td>
+                <td>{slug && <a href={L(labHref(slug), lang)} aria-label={`${Team.try}, ${work}`}>{Team.try} →</a>}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="section lab-home" id="lab">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>{Lab.title}</h2>
+        <a class="more-link" href={L('/lab/', lang)}>{Lab.all} →</a>
+      </div>
+      <p class="section-lead">{Lab.lead}</p>
+      <LabList lang={lang} />
+      <details class="model-checks extra-examples"><summary>{en ? "Try three more AI review examples" : "再看三个 AI 初判与人工复核样例"}</summary><AiExamples lang={lang} /></details>
+    </div>
+  </section>
+
+  <section class="section quadrant" id="quadrant">
+    <div class="wrap quadrant-layout">
+      <figure class="quadrant-figure">
+        <div class="quadrant-image">
+          <img src={asset('/images/vibe-coding-quadrants.webp')} srcset={`${asset('/images/vibe-coding-quadrants-640.webp')} 640w, ${asset('/images/vibe-coding-quadrants.webp')} 924w`} sizes="(max-width: 671px) 92vw, 46vw" alt={Quad.alt} width="924" height="919" loading="lazy" />
+          <svg viewBox="0 0 924 919" aria-hidden="true" focusable="false">
+            <rect x="528" y="544" width="389" height="368" rx="6" class="target-box" />
+            <path d="M300 902C400 884 480 884 588 898" class="target-arrow" marker-end="url(#quadrant-arrow)" />
+            <defs><marker id="quadrant-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10Z" /></marker></defs>
+          </svg>
+        </div>
+        <figcaption><strong>{Quad.target}</strong> {Quad.caption}</figcaption>
+      </figure>
+      <div class="quadrant-copy">
+        <h2>{Quad.title}</h2>
+        <p class="section-lead">{Quad.lead}</p>
+        <ul class="quadrant-cells">
+          {Quad.cells.map(([position, who, result], index) => (
+            <li data-target={index === 3 ? '' : undefined}>
+              <span>{position}</span>
+              <strong>{who}</strong>
+              <p>{result}</p>
+            </li>
+          ))}
+        </ul>
+        <p class="quadrant-statement">{Quad.statement}</p>
+        <a class="quadrant-case" href={L('/practice/coaching/', lang)}>{Quad.example} →</a>
+        <ol class="quadrant-steps">{Quad.steps.map(step => <li>{step}</li>)}</ol>
+        <div class="btn-row">
+          <a class="btn btn-primary" href={`mailto:${SITE.contacts.businessEmail}?subject=${encodeURIComponent(en ? 'Expert coaching' : '专家辅导')}`} data-open-contact="coaching" aria-haspopup="dialog">{en ? 'Discuss expert coaching' : '咨询专家辅导'}</a>
+          <a class="btn btn-ghost" href={L('/courses/', lang)}>{Quad.courses} →</a>
         </div>
       </div>
     </div>
@@ -196,33 +231,6 @@ const resources = [
         <a href={L('/evidence/',lang)}>{H.sources} →</a>
       </div>
     </div>
-  </section>
-
-  <section class="section" id="contact">
-    <div class="wrap field-layout">
-      <div>
-        <h2>{H.cooperate}</h2><p>{H.details}</p>
-        <ol class="contact-how">
-          {H.how.map(([head, text]) => <li><span><b>{head}</b>{text}</span></li>)}
-        </ol>
-        <div class="btn-row">
-          {([['need', H.need], ['training', H.training], ['consulting', H.consulting], ['speaking', H.speaking]] as const).map(([intent, label], i) => (
-            <a href={`mailto:${SITE.contacts.businessEmail}?subject=${encodeURIComponent(label)}`} class={`btn ${i === 0 ? 'btn-primary' : 'btn-ghost'}`} data-open-contact={intent} aria-haspopup="dialog">{label}</a>
-          ))}
-        </div>
-        <div class="intro-links">
-          <a href={L('/talks/#speaker-kit', lang)}>{H.kit} →</a>
-          <a href={L('/courses/', lang)}>{en ? 'Courses' : '查看课程'}</a>
-          <a href={L('/about/', lang)}>{H.more}</a>
-          <a href={SITE.contacts.github} target="_blank" rel="noopener">GitHub ↗</a>
-          <a href={SITE.contacts.x} target="_blank" rel="noopener">X ↗</a>
-        </div>
-      </div>
-      <div>
-        <WeChatPanel lang={lang} />
-        <a class="contact-mail" href={`mailto:${SITE.contacts.businessEmail}`}>{SITE.contacts.businessEmail}</a>
-      </div>
-    </div>
     <div class="wrap">
       <div class="inventory">
         <span>{u.friends}</span>
@@ -234,4 +242,5 @@ const resources = [
       </div>
     </div>
   </section>
+
 </Base>

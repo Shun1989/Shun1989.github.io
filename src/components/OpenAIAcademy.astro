@@ -1,0 +1,58 @@
+---
+import credentials from '../data/openai-academy.json';
+import { L, asset, type Lang } from '../lib/url';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const en = lang === 'en';
+const paths = credentials.filter(item => item.key.startsWith('path-'));
+const courses = credentials.filter(item => !item.key.startsWith('path-'));
+const fields = [
+  ['Foundations', en ? 'AI at work' : 'AI 办公与工作流'],
+  ['Codex', en ? 'Codex' : 'Codex 开发与协作'],
+  ['API', en ? 'OpenAI API' : 'OpenAI API 与智能体'],
+  ['独立课程', en ? 'Leadership and education' : '领导力与教育'],
+];
+---
+<section class="academy openai-academy" id="openai" aria-labelledby="openai-title">
+  <h2 id="openai-title">OpenAI Academy</h2>
+  <p class="section-lead">{en
+    ? `${paths.length} pathway completion certificates and ${courses.length} course badges issued to Eric Guo. Open a credential to check the issuer and dates.`
+    : `我完成了 ${paths.length} 条学习路径，获得 ${paths.length} 张结业证书和 ${courses.length} 枚课程徽章。点击凭证可查看签发方、持有人和有效期。`}</p>
+  <div class="pathway-list">
+    {paths.map(item => (
+      <article>
+        <a href={item.url} rel="noopener noreferrer" target="_blank">
+          <img src={asset('/images/openai-academy/' + item.key + '.webp')} alt={item.name} width="1109" height="857" loading="lazy" />
+          <h3>{en ? item.name.replace(' Pathway Completion','') : item.zh}</h3>
+          <span>{en ? 'Verify certificate' : '核验结业证书'} ↗</span>
+        </a>
+        <p>{en ? 'Issued' : '签发'} {item.issued} · {en ? 'Expires' : '到期'} {item.expires}</p>
+      </article>
+    ))}
+  </div>
+  <h3>{en ? 'Course badges' : '课程徽章'}</h3>
+  <p class="small muted">{en ? 'Issued' : '签发'} {courses[0].issued} · {en ? 'Expires' : '到期'} {courses[0].expires}</p>
+  {fields.map(([id,label]) => (
+    <div class="credential-line">
+      <h4>{label}</h4>
+      <ul>
+        {courses.filter(item=>item.group===id).map(item => (
+          <li>
+            <a href={item.url} rel="noopener noreferrer" target="_blank">
+              <img src={asset('/images/openai-academy/' + item.key + '.webp')} width="400" height="400" loading="lazy" alt="" />
+              <span>{en ? item.name : item.zh} ↗{!en && <small lang="en">{item.name}</small>}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+  <div class="cta-strip">
+    <p>{en ? 'See how a team can apply these skills to a real task.' : '想把这些能力用到团队的实际工作里？'}</p>
+    <div class="btn-row">
+      <a href={L('/courses/#applied-ai',lang)} class="btn btn-ghost">{en ? 'Browse courses' : '看 AI 实操课程'}</a>
+      <a href={L('/#contact',lang)} data-open-contact="training" aria-haspopup="dialog" class="btn btn-primary">{en ? 'Plan training' : '咨询企业内训'}</a>
+    </div>
+  </div>
+</section>

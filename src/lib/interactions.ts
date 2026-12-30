@@ -161,7 +161,9 @@ function setIntent(intent: string, reset = false) {
 radios.forEach(r => r.addEventListener('change', () => setIntent(r.value)));
 opener.addEventListener('input', syncEmail);
 const jump = contact.querySelector<HTMLButtonElement>('.jump-wechat')!;
+const copied = contact.querySelector<HTMLElement>('#message-copied')!;
 function showWeChatOnly(active: boolean) {
+  copied.hidden = true;
   contact.classList.toggle('show-wechat', active);
   jump.textContent = active ? (en ? 'Message' : '写开场白') : (en ? 'WeChat' : '加微信');
   contact.querySelector<HTMLElement>('.overlay-panel')!.scrollTop = 0;
@@ -174,6 +176,12 @@ document.querySelectorAll<HTMLElement>('[data-open-contact]').forEach(el => {
     e.preventDefault();
     if (nav.contains(el)) { showMenu(false); menu.focus(); }
     const mode = el.dataset.openContact || '';
+    el.closest<HTMLDialogElement>('dialog.demo-dialog')?.close();
+    if (mode === 'wechat') {
+      showWeChatOnly(true);
+      contact.showModal();
+      return;
+    }
     if (mode === 'follow') {
       contact.querySelector<HTMLAnchorElement>('[data-view="official"]')!.click();
       return;
@@ -213,6 +221,13 @@ document.querySelectorAll<HTMLButtonElement>('[data-copy], [data-copy-from]').fo
       btn.focus({ preventScroll: true });
     }
     const message = ok ? (en ? 'Copied ✓' : '已复制 ✓') : (en ? 'Copy failed' : '复制失败');
+    if (ok && source === opener && contact.open && jump.getClientRects().length) {
+      showWeChatOnly(true);
+      copied.hidden = false;
+      jump.focus({ preventScroll: true });
+    } else if (ok && btn.closest('.contact-wechat')) {
+      copied.hidden = true;
+    }
     feedback.textContent = message;
     btn.setAttribute('aria-label', message);
     window.setTimeout(() => {

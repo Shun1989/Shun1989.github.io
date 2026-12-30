@@ -24,13 +24,14 @@ const urls = allLogical.filter(u => u !== '/en' && !u.startsWith('/en/'));
 
 const groups = [
   ['首页与栏目', urls.filter(u => u === '/' || /^\/([^/]+)\/$/.test(u))],
+  ['互动作品与管理层试学', urls.filter(u => u.startsWith('/practice/'))],
   ['工程实验室（通用教学示例）', urls.filter(u => u.startsWith('/lab/') && u !== '/lab/')],
   ['文章', urls.filter(u => u.startsWith('/articles/') && u !== '/articles/')],
   ['演讲', urls.filter(u => u.startsWith('/talks/') && u !== '/talks/')],
   ['落地案例（脱敏）', urls.filter(u => u.startsWith('/works/') && u !== '/works/')],
   ['课程', urls.filter(u => u.startsWith('/courses/') && u !== '/courses/')],
   ['橙皮书', urls.filter(u => u.startsWith('/books/') && u !== '/books/')],
-  ['开源项目', urls.filter(u => u.startsWith('/projects/') && u !== '/projects/')],
+  ['研发作品与开源项目', urls.filter(u => u.startsWith('/projects/') && u !== '/projects/')],
 ];
 
 const publicBase = origin + basePrefix;
@@ -43,7 +44,12 @@ const lines = [
   '',
   '> 郭玉铜（Eric），' + profile.zh.position + '，' + profile.zh.mentor + '，' + profile.zh.degree + '。' + profile.zh.role + '，常驻上海。拥有 ' + profile.years + ' 年以上汽车零部件研发经验，专注' + profile.zh.fields.join('、') + '。独立讲授汽车智能执行器、电机研发、电动传动声学与 AI 实操，也提供跨领域工作坊。',
   '',
+  '- 六项互动作品、企业落地成果与管理层试学：' + publicBase + '/#films',
+  '- 机研工作台（设计约束、参数化建模与版本复核）：' + publicBase + '/projects/jiyan-workbench/',
+  '- AutoAcoustics Pro（分段分析、听感评分与录音核对）：' + publicBase + '/projects/autoacoustics-pro/',
   '- 课程选题与适合人群：' + publicBase + '/courses/',
+  '- OpenAI Academy 学习路径结业证书和课程徽章：' + publicBase + '/evidence/#openai',
+  '- 制造业 AI 落地咨询、管理层实战、团队内训、专家辅导、工程课程与主题演讲：' + publicBase + '/#services',
   '- Claude Academy 课程结业徽章与核验入口：' + publicBase + '/evidence/#academy',
   '',
   '- 中文网站：' + publicBase + '/',

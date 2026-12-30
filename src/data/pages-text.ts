@@ -7,10 +7,10 @@ export const SECTION_TEXT = {
     works: { eyebrow: 'CASES · 脱敏案例', title: '落地案例', lead: '这里记录了 8 次工程演示、企业落地、培训与辅导。每篇都列出交付内容和复核方法，附可下载的验收清单。客户与学员信息已隐去。' },
     courses: { eyebrow: 'COURSES · 课程与内训', title: '汽车零部件研发与 AI 课程', lead: '工程课和 AI 课都能独立开讲，也可以围绕团队的实际难题设计工作坊。以下是部分选题。' },
     books: { eyebrow: 'ORANGE BOOKS · 开源手册', title: '橙皮书', lead: '8 本开源手册，拆 Claude Code、Codex、Harness 与任务循环。主线 5 本讲使用方法与实现拆解，另外 3 本是延伸探索。', mainH: '主线 · 5 本', otherH: '其他探索 · 3 本' },
-    projects: { eyebrow: 'OPEN SOURCE · 开源项目', title: '开源项目', lead: '从 14 个原创 GitHub 仓库里挑出 8 个代表项目，外加我维护的三座独立站。代码、手册与使用说明全部公开。', sitesH: '三座独立站', siteKicker: '独立站', siteExt: '外部链接 ↗' },
+    projects: { eyebrow: 'PROJECTS · 作品', title: '研发作品与开源项目', lead: '先看设计和试验中的两个具体问题，再按需查阅开源工具、实操手册与独立站。', sitesH: '三座独立站', siteKicker: '独立站', siteExt: '外部链接 ↗' },
     links: { eyebrow: 'LINKS & RESOURCES', title: '资料与友链', lead: '免费实战资料、16 个公开仓库直达、8 本橙皮书、脱敏清单与演示视频，集中在这里。' },
     about: { eyebrow: 'ABOUT · 关于我', title: '郭玉铜（Eric）', lead: SITE.positions.zh + '。' + SITE.profile.zh.degree + '，拥有 ' + SITE.experience.zh + '，专注' + SITE.focus.zh + '。' },
-    evidence: { eyebrow: 'EVIDENCE & METHODOLOGY', title: '证据与来源核验', lead: '可查阅 Claude Academy 课程结业徽章、演讲现场和公开作品记录。涉及企业的案例只公开脱敏后的部分，第三方身份表述保留原始出处。' },
+    evidence: { eyebrow: 'EVIDENCE & METHODOLOGY', title: '证据与来源核验', lead: '可查阅 OpenAI Academy 与 Claude Academy 的课程凭证、演讲现场和公开作品记录。涉及企业的案例只公开脱敏后的部分，第三方身份表述保留原始出处。' },
   },
   en: {
     articles: { eyebrow: 'WRITING · Engineering notes', title: 'Articles', lead: 'Pick a task, from tracking 8D reports to analyzing NVH spectra. Follow the worked example and check your results.', mainTitle: 'Filter by topic', footNote: 'Subscribe via' },
@@ -18,10 +18,10 @@ export const SECTION_TEXT = {
     works: { eyebrow: 'CASES · Anonymized', title: 'Case studies', lead: 'Eight examples of engineering demos, a company rollout, training and coaching. Each includes the deliverables, review steps and a downloadable checklist in Chinese. Client and learner details have been removed.' },
     courses: { eyebrow: 'COURSES · Training', title: 'Automotive R&D and applied AI courses', lead: 'Choose an engineering topic, start with applied AI, or combine both in a workshop built around a task your team faces. These are examples of what I teach.' },
     books: { eyebrow: 'ORANGE BOOKS · Open manuals', title: 'Orange Books', lead: 'Eight open manuals on Claude Code, Codex, harness engineering and task loops. Five core titles cover practice and source code; three explore adjacent territory.', mainH: 'Core · 5 books', otherH: 'Explorations · 3 books' },
-    projects: { eyebrow: 'OPEN SOURCE · Projects', title: 'Open-source projects', lead: 'Eight flagship projects selected from 14 original GitHub repositories, plus three independent sites I maintain. Code, manuals and docs are all public.', sitesH: 'Three independent sites', siteKicker: 'Independent site', siteExt: 'External ↗' },
+    projects: { eyebrow: 'PROJECTS', title: 'Engineering tools and open source', lead: 'Watch two engineering workflows, then explore the open-source tools, practical guides and independent sites.', sitesH: 'Three independent sites', siteKicker: 'Independent site', siteExt: 'External ↗' },
     links: { eyebrow: 'LINKS & RESOURCES', title: 'Links & resources', lead: 'The free practice pack, direct links to 16 public repositories, 8 Orange Books, review checklists and demo videos, all in one place.' },
     about: { eyebrow: 'ABOUT · Biography', title: 'Guo Yutong (Eric)', lead: SITE.positions.en + '. ' + SITE.profile.en.degree + '. I have ' + SITE.experience.en + ', focusing on ' + SITE.focus.en + '.' },
-    evidence: { eyebrow: 'EVIDENCE & METHODOLOGY', title: 'Evidence & sources', lead: 'Explore Claude Academy course badges, talks and open-source work. Client cases are published only in anonymized form, and third-party job titles are cited verbatim.' },
+    evidence: { eyebrow: 'EVIDENCE & METHODOLOGY', title: 'Evidence & sources', lead: 'Explore OpenAI Academy and Claude Academy credentials, talks and open-source work. Client cases are published only in anonymized form, and third-party job titles are cited verbatim.' },
   },
 };
 
@@ -50,8 +50,9 @@ export const ABOUT_TEXT = {
       '这也是我的授课方式。讲执行器、电机和电动传动声学，我把模型拆给大家看。讲 AI 智能体，我让学员带着一包原始资料上手，最后拿出能追溯来源、能交给同事复用的成果。',
     ],
     trail: [
+      ['看两部研发工具演示', '/#films'],
       ['查看课程与内训', '/courses/'],
-      ['查看 AI 结业徽章', '/evidence/#academy'],
+      ['查看 AI 课程凭证', '/evidence/#openai'],
       ['复核一次频谱', '/lab/nvh-spectrum/'],
       ['看深圳演讲现场', '/talks/2026-12-26-cost-reduction-summit/'],
     ],
@@ -97,8 +98,9 @@ export const ABOUT_TEXT = {
       'That is how I teach, too. I take an assembly apart to explain actuators, motors and acoustics. In AI workshops, participants start with source files and finish with something a colleague can verify and reuse.',
     ],
     trail: [
+      ['Watch my engineering demos', '/#films'],
       ['Explore courses', '/courses/'],
-      ['See AI course badges', '/evidence/#academy'],
+      ['AI course credentials', '/evidence/#openai'],
       ['Investigate a noise peak', '/lab/nvh-spectrum/'],
       ['Shenzhen talk', '/talks/2026-12-26-cost-reduction-summit/'],
     ],
@@ -135,7 +137,7 @@ export const EVIDENCE_TEXT = {
       ['3 座', '自有独立站，均实测 HTTP 200', '快照', 'qiyanagent.org.cn / qiyanagent.cn / autodevai.cn，2026-12-27'],
       ['47 个', '站点静态页面快照基线（2026-12-27 记录值）', '快照', '本站 sitemap.xml，2026-12-27'],
     ],
-    snapNote: '快照按统计日期记录，不随日常改动回改。快照之后新增的页面与英文镜像页（共 108 个 URL）计入 sitemap 与全文检索，但快照数字保持 47 不变。口径制度借鉴了 immilesma.com 的「HOW WE COUNT」。',
+    snapNote: '历史快照保留统计当日的 47 页。当前站点地图和全文检索收录中英文页面共 122 个 URL。统计方式参考了 immilesma.com 的「HOW WE COUNT」。',
     rulesH: '五条硬规则',
     rules: [
       '每个数字先登记出处，没登记的不对外。',
@@ -172,7 +174,7 @@ export const EVIDENCE_TEXT = {
       ['3', 'Independent sites, all verified HTTP 200', 'Snapshot', 'qiyanagent.org.cn / qiyanagent.cn / autodevai.cn, 2026-12-27'],
       ['47', 'Recorded page-count baseline as of 2026-12-27', 'Snapshot', 'sitemap.xml, 2026-12-27'],
     ],
-    snapNote: 'Snapshots are recorded by date and never back-edited. Pages added afterwards and the English mirror (108 URLs in total) are included in the sitemap and full-text search, while the snapshot number stays 47. Policy inspired by immilesma.com’s HOW WE COUNT.',
+    snapNote: 'The historical snapshot records 47 pages. The current sitemap and search index cover 122 URLs across Chinese and English. The counting method draws on immilesma.com’s HOW WE COUNT.',
     rulesH: 'Five hard rules',
     rules: [
       'A number needs a recorded source before it is published.',

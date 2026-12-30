@@ -1,0 +1,155 @@
+[
+  {
+    "key": "f1",
+    "name": "AI Foundations",
+    "zh": "AI 基础",
+    "group": "Foundations",
+    "issued": "2026-12-29",
+    "expires": "2027-06-29",
+    "url": "https://oaiacademy.credential.net/d6ba1e34-50a1-44d6-8923-3825011925f0"
+  },
+  {
+    "key": "f2",
+    "name": "Applied AI Foundations",
+    "zh": "AI 应用基础",
+    "group": "Foundations",
+    "issued": "2026-12-29",
+    "expires": "2027-06-29",
+    "url": "https://oaiacademy.credential.net/ca56511e-1266-451b-981d-c166baf0e465"
+  },
+  {
+    "key": "f3",
+    "name": "Agents and Workflows",
+    "zh": "智能体与工作流",
+    "group": "Foundations",
+    "issued": "2026-12-29",
+    "expires": "2027-06-29",
+    "url": "https://oaiacademy.credential.net/89bd2cb6-21cb-4ec2-990d-0bb6315a5906"
+  },
+  {
+    "key": "c1",
+    "name": "Get Started with Codex",
+    "zh": "Codex 入门",
+    "group": "Codex",
+    "issued": "2026-12-29",
+    "expires": "2027-06-29",
+    "url": "https://oaiacademy.credential.net/fbd3714d-871b-4e21-b4c3-4d6f3d0b537c"
+  },
+  {
+    "key": "c2",
+    "name": "Extend Codex Workflows",
+    "zh": "扩展团队工作流",
+    "group": "Codex",
+    "issued": "2026-12-29",
+    "expires": "2027-06-29",
+    "url": "https://oaiacademy.credential.net/2f171ef8-cc48-4e3a-b568-ae5f50536cc4"
+  },
+  {
+    "key": "c3",
+    "name": "Scale Codex Across Teams and Systems",
+    "zh": "跨团队协作与治理",
+    "group": "Codex",
+    "issued": "2026-12-29",
+    "expires": "2027-06-29",
+    "url": "https://oaiacademy.credential.net/7ba31d2b-5b8c-4b57-bc90-512746cca7f2"
+  },
+  {
+    "key": "a1",
+    "name": "Scope AI Solutions",
+    "zh": "界定 AI 解决方案",
+    "group": "API",
+    "issued": "2026-12-29",
+    "expires": "2027-06-29",
+    "url": "https://oaiacademy.credential.net/62602e59-da0b-449c-aa3a-a640377f052e"
+  },
+  {
+    "key": "a2",
+    "name": "Evaluate AI Applications",
+    "zh": "评估 AI 应用",
+    "group": "API",
+    "issued": "2026-12-29",
+    "expires": "2027-06-29",
+    "url": "https://oaiacademy.credential.net/e28c8b3d-711d-41f2-a5bd-efff68e5ce65"
+  },
+  {
+    "key": "a3",
+    "name": "Design and Build Agentic Systems",
+    "zh": "设计与构建智能体系统",
+    "group": "API",
+    "issued": "2026-12-29",
+    "expires": "2027-06-29",
+    "url": "https://oaiacademy.credential.net/6d2e21d8-0d6b-440e-b6bc-d58c4c949436"
+  },
+  {
+    "key": "a4",
+    "name": "Build with Retrieval-Augmented Generation",
+    "zh": "构建检索增强生成系统",
+    "group": "API",
+    "issued": "2026-12-29",
+    "expires": "2027-06-29",
+    "url": "https://oaiacademy.credential.net/d4d31b19-4fdb-4634-90d1-c5011ad93d5a"
+  },
+  {
+    "key": "a5",
+    "name": "Optimize AI Application Performance",
+    "zh": "优化 AI 应用性能",
+    "group": "API",
+    "issued": "2026-12-29",
+    "expires": "2027-06-29",
+    "url": "https://oaiacademy.credential.net/f07bb4ef-e8af-4faf-93c1-93e15fb88b7e"
+  },
+  {
+    "key": "s1",
+    "name": "AI Leadership",
+    "zh": "AI 领导力",
+    "group": "独立课程",
+    "issued": "2026-12-29",
+    "expires": "2027-06-29",
+    "url": "https://oaiacademy.credential.net/e9519632-696a-4df5-b5a5-bfa771de64ac"
+  },
+  {
+    "key": "s2",
+    "name": "AI for Educators",
+    "zh": "面向教育工作者的 AI",
+    "group": "独立课程",
+    "issued": "2026-12-29",
+    "expires": "2027-06-29",
+    "url": "https://oaiacademy.credential.net/64346a65-85e2-4028-aed8-e45a32a48b1a"
+  },
+  {
+    "key": "s3",
+    "name": "AI for College Students",
+    "zh": "面向大学生的 AI",
+    "group": "独立课程",
+    "issued": "2026-12-29",
+    "expires": "2027-06-29",
+    "url": "https://oaiacademy.credential.net/716e9fb1-8fd5-472d-bea7-94d097c51a0e"
+  },
+  {
+    "key": "path-foundations",
+    "name": "Apply AI at Work Pathway Completion",
+    "zh": "工作中的 AI 应用",
+    "group": "Foundations",
+    "issued": "2026-12-29",
+    "expires": "2027-06-29",
+    "url": "https://oaiacademy.credential.net/1e4bb028-b617-4225-b93b-7dbd22e6c38c"
+  },
+  {
+    "key": "path-codex",
+    "name": "Build with AI - Codex Pathway Completion",
+    "zh": "使用 Codex 开发",
+    "group": "Codex",
+    "issued": "2026-12-30",
+    "expires": "2027-06-30",
+    "url": "https://oaiacademy.credential.net/118dd41a-8005-4564-80f1-4afa4b9cd66c"
+  },
+  {
+    "key": "path-api",
+    "name": "Build With AI - OpenAI API Pathway Completion",
+    "zh": "使用 OpenAI API 开发",
+    "group": "API",
+    "issued": "2026-12-30",
+    "expires": "2027-06-30",
+    "url": "https://oaiacademy.credential.net/82ea5162-8b1a-44e4-86c5-3ebb0b4cee1d"
+  }
+]

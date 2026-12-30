@@ -57,8 +57,8 @@ export type LabSlug = typeof LAB_PAGES[number]['slug'];
 
 export const HERO = {
   zh: {
-    title: ['懂汽车零部件研发，', '也能把工程经验教给 AI。'],
-    intro: '我有 ' + profile.years + ' 年以上汽车零部件研发经验。齿轮多一齿，哪些图纸、标定和试验要跟着变？我教 AI 逐项排查，也带团队找出它漏掉的细节。',
+    title: ['制造业 AI 落地', '咨询与实战培训'],
+    intro: '我有 ' + profile.years + ' 年以上汽车零部件研发经验。我帮管理层选 AI 试点，带研发团队做出工具，再用新样本验证效果。',
     views: { assembly: '整机', exploded: '爆炸图' },
     lab: '进入工程实验室',
     legend: '选择产品模型',
@@ -67,8 +67,8 @@ export const HERO = {
     caption: '图像来自 SOLIDWORKS 装配模型。几何检查与计算结果不代表样件实测性能。工程实验室采用独立的教学参数。',
   },
   en: {
-    title: ['I build automotive parts.', 'I teach AI how to help.'],
-    intro: 'I draw on ' + profile.years + '+ years in automotive R&D to show AI how a gear change affects drawings, calibration and tests. I also teach teams how to catch what AI missed. Explore three assemblies I built with AI.',
+    title: ['AI for manufacturers', 'Consulting & training'],
+    intro: 'With ' + profile.years + '+ years in automotive R&D, I help leaders choose an AI pilot and coach engineers to build tools their colleagues can use and verify.',
     views: { assembly: 'Assembled', exploded: 'Exploded' },
     lab: 'Open the engineering lab',
     legend: 'Choose a product model',
@@ -235,7 +235,7 @@ export const QUADRANT = {
       ['右下 · 第四象限', '懂业务，也会用 AI 写代码', '结构合理、细节到位，能长期使用，也能继续扩建。'],
     ],
     statement: '研发工程师本来就站在“懂业务”这一行。我的工作，是带着每一位业务专家向右走一格。AI 写出能运行的工具，工程方法把它验收到能交付。',
-    example: '看一个例子：一位制造业资深专家，一天一夜把十余个工具做成产品',
+    example: '看一位资深专家怎样把自用工具做成网页版',
     target: '橙色框是第四象限，也是我带团队要去的地方。',
     steps: ['从手头一项真实任务开始，先写清验收标准。', 'AI 写代码，工程师逐项审核输出。', '留下清单和 RunBook，团队能自己维护。'],
     training: '企业内训',
@@ -253,7 +253,7 @@ export const QUADRANT = {
       ['Bottom right · Fourth quadrant', 'Domain knowledge plus AI coding', 'Sound structure and careful details, built to last and easy to extend.'],
     ],
     statement: 'Engineers already sit on the domain-knowledge row. My job is to move every domain expert one square to the right. AI writes tools that run, and engineering discipline accepts them for delivery.',
-    example: 'See an example: a senior manufacturing expert turned more than ten tools into products in a day and a night',
+    example: 'How a specialist built web versions of personal tools',
     target: 'The orange frame marks the fourth quadrant, where I take teams.',
     steps: ['Start with one real task and write down how it will be accepted.', 'AI writes the code. Engineers review every output.', 'Leave checklists and a RunBook so the team can maintain the work.'],
     training: 'Team training',

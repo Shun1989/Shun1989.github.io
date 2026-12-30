@@ -45,6 +45,41 @@ const freeHost = isEn ? free.hostEn : free.host;
         </div>
       </section>
 
+      <section class="sample-files" id="practice-files" aria-labelledby="sample-files-title">
+        <div class="section-head">
+          <h2 id="sample-files-title">{isEn ? 'Workshop files in Chinese' : '实战课与试点资料'}</h2>
+          <a class="more-link" href={L('/#films',lang)}>{isEn ? 'All six demos' : '回到六件互动作品'} →</a>
+        </div>
+        {[
+          ['executive','企业家与管理者 AI 实战','AI for business leaders',[
+            ['executive-workshop.pdf','一页课程单','Course outline'],
+            ['executive-workshop.txt','经营简报与复核练习','Briefing exercise'],
+            ['executive-workshop.xlsx','AI 试点验收表','Pilot worksheet'],
+          ]],
+          ['enterprise','企业 AI 落地','Enterprise AI',[
+            ['pilot-checklist.csv','试点验收表','Pilot checklist'],
+            ['pilot-checklist.txt','验收要点','Review notes'],
+          ]],
+          ['8d','8D 报告复核','8D review',[
+            ['8d-checks.txt','复核指令','Review prompt'],
+            ['8d-checks.csv','复核跟踪表','Tracking sheet'],
+          ]],
+          ['coaching','业务专家一对一辅导','1:1 coaching',[
+            ['sample-brief.txt','工具需求单与计价练习','Pricing exercise and brief'],
+          ]],
+        ].map(([slug,zh,en,files])=>(
+          <div class="file-group">
+            <h3><a href={L('/practice/'+slug+'/',lang)}>{isEn ? en : zh} →</a></h3>
+            <div class="intro-links">
+              {(files as string[][]).map(([file,label,name])=>
+                <a download={isEn ? file : label+'.'+file.split('.').pop()} href={asset('/practice-files/'+slug+'/'+file)}>
+                  {isEn ? name : label} · {file.split('.').pop()?.toUpperCase()} ↓
+                </a>)}
+            </div>
+          </div>
+        ))}
+      </section>
+
       <section id="friends" aria-labelledby="friends-title" style="margin-bottom:var(--space-9)">
         <h2 id="friends-title" style="margin-bottom:var(--space-5)">{u.friends}</h2>
         {SITE.friends.map(friend => (
@@ -92,7 +127,7 @@ const freeHost = isEn ? free.hostEn : free.host;
         <table>
           <thead><tr>{LT.projTh.map((h: string) => <th>{h}</th>)}</tr></thead>
           <tbody>
-            {projects.map(p => (
+            {projects.filter(p => p.repo).map(p => (
               <tr>
                 <td>{isEn ? p.en?.title || p.title : p.title}</td>
                 <td>{isEn ? (p.en?.eyebrow.replace('Open source · ', '') || '') : p.eyebrow.replace('开源项目 · ', '')}</td>

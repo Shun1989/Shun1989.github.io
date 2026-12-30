@@ -1,0 +1,65 @@
+<article aria-labelledby="question">
+<header>
+<div class="brand"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H5a1 1 0 0 0-1 1v18a1 1 0 0 0 1 1h9M14 2v6h6v4m0-4-6-6M8 11h4m-4 4h3m2 3 3 3 6-7"/></svg><b>8D 整改报告复核</b><span>AI 质量管理实战</span></div>
+<button id="theme" aria-label="切换配色">
+<svg id="sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+<svg id="moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9 9 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg>
+</button>
+</header>
+
+<div class="layout">
+<div class="copy">
+<h1 id="question"><span>报告写着<em>“已关闭”</em>，</span><span>为什么还要追问？</span></h1>
+<div class="decision">
+<p class="ask-visitor" id="vote">如果由你验收，会先做什么？</p>
+<div class="answer-row" role="group" aria-labelledby="vote">
+<button class="choice" aria-pressed="false">接受关闭结论</button>
+<button class="choice" aria-pressed="false">追问失效原因</button>
+</div></div>
+<div class="note" aria-live="polite" aria-atomic="true"><strong id="feedback-title">我给 AI 的复核规则</strong><p id="feedback">保留原始状态，另列证据缺口。质量负责人再对照原文和验证记录，判断整改是否有效。</p></div>
+<div class="actions"><button class="primary" id="tools" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H5a1 1 0 0 0-1 1v18a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V8ZM14 2v6h6M8 12h8m-8 4h6"/></svg>查看复核模板</button>
+<button class="secondary" id="ask" aria-haspopup="dialog">咨询 AI 内训<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></button></div>
+</div>
+<section class="gallery" aria-label="8D 教学样例">
+<div class="report">
+<div class="docline">
+<div class="docref"><b id="number">8D_03</b><span>离线教学样例</span></div>
+<button id="swap" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h17m-4-4 4 4-4 4M21 17H4m4 4-4-4 4-4"/></svg><span>换一份报告</span></button>
+</div>
+<div class="panel" role="tabpanel" tabindex="0" aria-labelledby="phase0" id="pane0">
+<div class="inside">整改报告摘录</div><h2 class="issue">连接器插拔力超上限 12%</h2>
+<dl><div class="row"><dt>根因</dt><dd>加强管理，规范操作</dd></div>
+<div class="row"><dt>纠正措施</dt><dd>培训操作员</dd></div>
+<div class="row"><dt>验证状态</dt><dd><span class="stamp ok"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>已关闭</span></dd></div></dl></div>
+<div class="panel" id="pane1" role="tabpanel" tabindex="0" aria-labelledby="phase1" hidden></div>
+<div class="panel" id="pane2" role="tabpanel" tabindex="0" aria-labelledby="phase2" hidden></div>
+</div>
+<div class="tabs" role="tablist" aria-label="对照复核过程">
+<button id="phase0" role="tab" aria-selected="true" tabindex="0" aria-controls="pane0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H5a1 1 0 0 0-1 1v18a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V8ZM14 2v6h6M8 12h8m-8 4h6"/></svg>报告摘录</button>
+<button id="phase1" role="tab" aria-selected="false" tabindex="-1" aria-controls="pane1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="13" rx="3"/><path d="M2 12v3m20-3v3M9 12v2m6-2v2m-6 3h6M12 7V3H9"/></svg>AI 初稿</button>
+<button id="phase2" role="tab" aria-selected="false" tabindex="-1" aria-controls="pane2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>我的复核</button>
+</div>
+</section>
+</div></article>
+<dialog id="kit" closedby="any" aria-labelledby="kit-title">
+<div class="top"><h2 id="kit-title">8D 复核指令与跟踪表</h2><form method="dialog"><button class="close" aria-label="关闭模板">✕</button></form></div>
+<p>可以带上两份样例，在自己的 AI 工具里重做练习。换成自己的报告时，请先脱敏。</p>
+<label class="with-examples"><input type="checkbox" id="examples">复制时附上两份练习材料</label>
+<textarea id="prompt" rows="8" aria-label="复核指令" readonly>请逐份复核以下已脱敏的 8D 整改报告，只使用原文提供的信息。
+
+1. 每份报告单列一行，保留编号、问题描述、根因原文、纠正措施、验证状态原文及可核对的出处。
+2. 把原始状态和复核意见分开。即使写着“已关闭”，也要检查有没有具体的失效原因。只有“加强管理”“规范操作”等笼统说法时，标记“根因待补”，不列入重复根因统计。
+3. 验证状态留空就标记“状态缺项”，保留原字段为空。不得推断是否验证、是否已关闭，不得编造原因或数据。
+4. 每个问题提出一个可核实的追问，写明需补充的证据。若多项同时存在，分别列出。
+5. 输出跟踪表及待办摘要。区分“报告标称已关闭”和“已核实整改有效”，把最终验收结论留给质量负责人。</textarea>
+<div class="resources"><button class="primary" data-copy="prompt" aria-live="polite">复制复核指令</button><a class="download" download="8D-复核跟踪表.csv" href="@BASE@/practice-files/8d/8d-checks.csv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>下载跟踪表 CSV</a></div>
+<p class="source">练习取自本站《从 10 份 8D 报告整理出一张纠正措施跟踪表》。第 3 份来自示例原文，第 7 份来自文中跟踪表节选。表内追问和待补证据为教学建议，人工复核栏留空。</p>
+</dialog>
+<dialog id="contact" closedby="any" aria-labelledby="ask-title">
+<div class="top"><h2 id="ask-title">咨询 AI 质量内训</h2><form method="dialog"><button class="close" aria-label="关闭咨询">✕</button></form></div>
+<label for="message">可以直接改这段话，先描述问题就好</label>
+<textarea rows="4" id="message" autofocus>你好，我看了 8D 报告复核练习。我们团队也想用 AI 整理整改报告，让质量工程师练习核对原文、管理者练习追问证据。能否用一份脱敏样例安排实战内训？</textarea>
+<button class="primary" data-copy="message" aria-live="polite">复制开场白</button>
+<a class="send-email" id="send-email" href="mailto:@EMAIL@">@SEND@ ↗</a>
+<div class="wechat"><img loading="lazy" alt="Eric 的个人微信二维码" src="@BASE@/images/wechat-personal.jpg"><div><p>Eric 的个人微信</p><input readonly aria-label="微信号" id="wechat-id" value="@WECHAT@"><button data-copy="wechat-id" aria-live="polite">复制微信号</button></div></div>
+</dialog>

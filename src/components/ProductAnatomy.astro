@@ -34,14 +34,13 @@ const views = ['assembly', 'exploded'] as const;
                 const src = asset('/images/models/' + id + '.webp');
                 const label = H.views[key];
                 const alt = P.views[key];
-                const first = product.id === 'actuator' && index === 0;
                 return (
                   <Fragment>
                     <input type="radio" class="render-choice" name={product.id + '-view'} id={id} checked={index === 0} />
                     <label for={id}>{label}</label>
                     <a href={src} data-view="model" data-choice={id} data-title={P.title + ' · ' + label} class="render-link" aria-haspopup="dialog"
                       aria-label={en ? 'Enlarge ' + alt : '放大查看' + alt}>
-                      <img src={src} alt={alt} width={width} height={height} loading={first ? 'eager' : 'lazy'} fetchpriority={first ? 'high' : 'auto'} />
+                      <img src={src} alt={alt} width={width} height={height} loading="lazy" />
                       <span class="render-expand" aria-hidden="true">
                         <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 8V3h5m4 0h5v5M3 12v5h5m4 0h5v-5"/></svg>
                         {en ? 'Enlarge' : '放大'}
@@ -59,11 +58,14 @@ const views = ['assembly', 'exploded'] as const;
             <dl class="spec-grid" aria-label={H.paramsTitle}>
               {P.params.map(([key, value]) => <div><dt>{key}</dt><dd>{value}</dd></div>)}
             </dl>
-            <h3>{H.detailsTitle}</h3>
-            <ol class="detail-list">
-              {P.details.map(([title, text]) => <li><strong>{title}</strong>{text}</li>)}
-            </ol>
+            <details class="model-checks">
+              <summary>{H.detailsTitle}</summary>
+              <ol class="detail-list">
+                {P.details.map(([title, text]) => <li><strong>{title}</strong>{text}</li>)}
+              </ol>
+            </details>
             <div class="intro-links">
+              <a data-open-contact="consulting" data-topic-label={P.title} aria-haspopup="dialog" href="#contact">{en ? 'Discuss a similar project' : '咨询类似研发需求'} →</a>
               {product.labs.map(slug => <a href={L(`/lab/${slug}/`, lang)}>{labTitle(slug)} →</a>)}
             </div>
           </div>
@@ -73,3 +75,9 @@ const views = ['assembly', 'exploded'] as const;
   </div>
   <p class="anatomy-caption" id="anatomy-caption">{H.caption}</p>
 </fieldset>
+<script>
+  document.querySelector('.sales-visual')?.addEventListener('click', () => {
+    const motor = document.querySelector<HTMLInputElement>('#anatomy-motor');
+    if (motor) motor.checked = true;
+  });
+</script>

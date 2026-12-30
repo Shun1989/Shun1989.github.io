@@ -1,3 +1,4 @@
+import { practice, practiceLink } from '../data/practice';
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { SITE } from '../data/site';
@@ -10,6 +11,7 @@ export const GET: APIRoute = async ({ site }) => {
   const logical = [
     '/',
     '/lab/', '/articles/', '/courses/', '/works/', '/talks/', '/books/', '/projects/', '/links/', '/about/', '/evidence/',
+    ...practice.map(item=>practiceLink(item.slug)),
     ...LAB_PAGES.map(page => `/lab/${page.slug}/`),
     ...articles.map(a => `/articles/${a.id}/`),
     ...talks.map(e => entryUrl(e)),
