@@ -1,0 +1,49 @@
+---
+import { L, type Lang } from '../lib/url';
+interface Props {lang: Lang}
+const {lang}=Astro.props;
+const en=lang==='en';
+const prompts=en?[
+ ['Choose an AI pilot','We enter the same information in several tables. Can we start with a small pilot and agree on acceptance criteria?','consulting'],
+ ['Plan a workshop','We want to train our team on one task. How can we check whether a colleague can repeat it independently afterwards?','training'],
+ ['Build my tool','I want to turn a calculation I use into a tool. Can we start by checking the rules and a few reference cases?','coaching'],
+ ['Invite a speaker','I am planning a talk for a manufacturing audience. Could we discuss the topic, a live demo and available dates?','speaking']
+]:[
+ ['选一个 AI 试点','我们团队经常在不同表格里重复录入同一批数据，想先做个小试点。要准备什么样例，怎么验收？','consulting'],
+ ['定制团队内训','想让团队带着一项日常工作来练习。能否设计一堂实战课，课后再让同事独立复做？','training'],
+ ['开发自己的工具','我有一套反复使用的计算方法，想做成自己的工具。能从梳理规则和核对算例开始吗？','coaching'],
+ ['邀请主题演讲','我们在筹备一场面向制造业的活动，想请你做一次有现场演示的分享。方便聊聊选题和档期吗？','speaking'],
+];
+---
+<div class="contact-start">
+ <h2>{en?'What do you want to try?':'你想先解决哪件事？'}</h2>
+ <p>{en?'Choose a starting point. Edit the message before you send it.':'选个最接近的需求，开场白可以直接改。说清楚哪一步最费时间就够了。'}</p>
+ <div class="choose-message" role="group" aria-label={en?'Choose a topic':'选择咨询方向'}>
+  {prompts.map(([label,body,intent],i)=><a href={L('/about/#wechat',lang)} data-reason={intent} data-sample={body} data-active={i===0?'true':'false'}>{label}</a>)}
+ </div>
+ <p class="outreach" aria-live="polite">{prompts[0][1]}</p>
+ <div class="btn-row">
+  <a class="btn btn-primary" id="start-message" href={L('/about/#wechat',lang)} data-open-contact="consulting" data-draft={prompts[0][1]} aria-haspopup="dialog">{en?'Edit and contact me':'编辑开场白，联系我'} →</a>
+  <a class="text-action" href={L('/about/',lang)}>{en?'About Eric':'了解我的经历'} ↗</a>
+ </div>
+ <div class="intro-links">
+   <a href={L('/cards/',lang)}>{en?'Download & share cards':'下载与转发服务卡'} ↗</a>
+   <a href={L('/talks/#speaker-kit',lang)}>{en?'Speaker kit':'讲师资料包'} ↗</a>
+   <a href={L('/courses/',lang)}>{en?'Course catalog':'完整课程目录'} ↗</a>
+ </div>
+</div>
+<script>
+ const chooser=document.querySelector<HTMLElement>('.choose-message')!;
+ const output=document.querySelector<HTMLElement>('.outreach')!;
+ const target=document.querySelector<HTMLElement>('#start-message')!;
+ for(const a of chooser.querySelectorAll<HTMLAnchorElement>('a')){
+   const b=document.createElement('button');
+   b.type='button'; b.textContent=a.textContent;b.setAttribute('aria-pressed',a.dataset.active!);
+   b.addEventListener('click',()=>{
+     chooser.querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',String(b===o)));
+     target.dataset.openContact=a.dataset.reason; target.dataset.draft=a.dataset.sample;
+     output.textContent=a.dataset.sample!;
+   });
+   a.replaceWith(b);
+ }
+</script>

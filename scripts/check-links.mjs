@@ -21,7 +21,12 @@ function walk(dir, out = []) {
   return out;
 }
 
-const pages = walk(dist);
+// The self-contained download is verified as an attachment, not a language route.
+const attachment = path.join(dist, 'cards', 'Eric-AI-v4.html');
+const pages = walk(dist).filter(file => file !== attachment);
+if (!fs.existsSync(attachment) || !fs.readFileSync(attachment).equals(fs.readFileSync(path.join(root, 'public/cards/Eric-AI-v4.html')))) {
+  throw new Error('Offline card missing or different from the approved source');
+}
 const files = new Set();
 (function walkAll(dir) {
   for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {

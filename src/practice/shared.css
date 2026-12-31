@@ -92,3 +92,18 @@ a:focus-visible { outline:var(--demo-3) solid var(--accent); outline-offset:var(
   .context-nav a { font-size:var(--tiny); }
   .send-email { margin-left:0; }
 }
+
+.more-practice{margin:var(--s1) 0 var(--s6);border-top:var(--border-width) solid var(--line);color:var(--body)}
+.more-practice summary{padding-block:var(--s3);cursor:pointer;min-height:var(--s8);font-size:var(--small);font-weight:600}
+.more-practice div{display:flex;gap:var(--s2) var(--s5);align-items:center;flex-wrap:wrap}
+.more-practice a{display:inline-flex;align-items:center;min-height:var(--s8);color:var(--accent);font-size:var(--small);text-decoration:none}
+.more-practice a:hover{text-decoration:underline}
+.context-nav a:first-child b{font-size:var(--lead);color:var(--warm)}
+.context-nav a,.send-email{font-weight:600}
+html[data-practice] article{border-radius:var(--corner-photo)}
+html[data-practice] .primary{border-radius:var(--corner-link)}
+html[data-practice] dialog{border-radius:var(--corner-photo)}
+@media(max-width:671px){
+.more-practice{margin-inline:var(--s2)}
+.more-practice div{display:grid;gap:0}
+}

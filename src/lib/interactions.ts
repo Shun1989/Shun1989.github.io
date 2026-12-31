@@ -135,9 +135,11 @@ const from = contact.querySelector<HTMLElement>('#contact-from')!;
 const radios = Array.from(contact.querySelectorAll<HTMLInputElement>('input[name="contact-intent"]'));
 let topic = '';
 let openedFor = '';
+const savedMessages = new Map<string, string>();
+let override: { intent: string; message: string } | undefined;
 let lastDraft = opener.value;
 const currentIntent = () => radios.find(r => r.checked)?.value || 'need';
-const draft = (intent: string) => C.templates[intent].replace('{ctx}', topic ? C.page.replace('{title}', topic) : C.site);
+const draft = (intent: string) => override?.intent === intent ? override.message : C.templates[intent].replace('{ctx}', topic ? C.page.replace('{title}', topic) : C.site);
 function syncEmail() {
   const intent = currentIntent();
   const to = C.emails[intent];
@@ -146,13 +148,17 @@ function syncEmail() {
   address.href = `mailto:${to}`;
   address.textContent = to;
 }
-function setIntent(intent: string, reset = false) {
+function rememberMessage() {
+  if (!openedFor) return;
+  if (opener.value !== lastDraft) savedMessages.set(openedFor, opener.value);
+  else savedMessages.delete(openedFor);
+}
+function setIntent(intent: string) {
+  rememberMessage();
   radios.forEach(r => { r.checked = r.value === intent; });
-  // Keep whatever the visitor has typed. Only an untouched draft follows the new reason.
-  if (reset || opener.value === lastDraft) {
-    lastDraft = draft(intent);
-    opener.value = lastDraft;
-  }
+  lastDraft = draft(intent);
+  openedFor = JSON.stringify([intent,topic,lastDraft]);
+  opener.value = savedMessages.get(openedFor) ?? lastDraft;
   const text = C.note.replace('{intent}', C.intents[intent]);
   note.dataset.copy = text;
   note.textContent = text;
@@ -178,6 +184,7 @@ document.querySelectorAll<HTMLElement>('[data-open-contact]').forEach(el => {
     const mode = el.dataset.openContact || '';
     el.closest<HTMLDialogElement>('dialog.demo-dialog')?.close();
     if (mode === 'wechat') {
+      if(!openedFor) setIntent('need');
       showWeChatOnly(true);
       contact.showModal();
       return;
@@ -190,9 +197,8 @@ document.querySelectorAll<HTMLElement>('[data-open-contact]').forEach(el => {
     topic = el.dataset.topicLabel || '';
     from.hidden = !topic;
     from.querySelector('b')!.textContent = topic ? (en ? `“${topic}”` : `《${topic}》`) : '';
-    const key = intent + '|' + topic;
-    setIntent(intent, key !== openedFor);
-    openedFor = key;
+    override = el.dataset.draft ? { intent, message: el.dataset.draft } : undefined;
+    setIntent(intent);
     showWeChatOnly(false);
     contact.showModal();
   });

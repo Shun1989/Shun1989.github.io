@@ -53,7 +53,7 @@ const views = ['assembly', 'exploded'] as const;
             <figcaption>{P.review}</figcaption>
           </figure>
           <div class="anatomy-aside">
-            <h2 id={`anatomy-title-${product.id}`}>{P.title}</h2>
+            <h3 id={`anatomy-title-${product.id}`}>{P.title}</h3>
             <p>{P.summary}</p>
             <dl class="spec-grid" aria-label={H.paramsTitle}>
               {P.params.map(([key, value]) => <div><dt>{key}</dt><dd>{value}</dd></div>)}

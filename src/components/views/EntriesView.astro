@@ -27,6 +27,7 @@ const other = kind === 'books' ? list.filter((b: any) => b.group !== '主线') :
   <PageHead eyebrow={S.eyebrow} title={S.title} lead={S.lead} lang={lang} />
   <div class="page-body">
     <div class="wrap">
+      {kind === 'works' && <section class="course-sample"><div><h2>{isEn?'See the work behind the results':'先体验，再读完整案例'}</h2><p>{isEn?'Explore a configuration change or test a pricing rule.':'看一次配置变更的处理过程，或试着找出计价规则里的错误。'}</p></div><div class="btn-row"><a class="text-action" href={L('/practice/enterprise/',lang)}>{isEn?'Enterprise AI':'企业 AI 落地'} ↗</a><a class="text-action" href={L('/practice/coaching/',lang)}>{isEn?'1:1 coaching':'专家辅导'} ↗</a></div></section>}
       {kind === 'projects' && <><FilmShelf lang={lang} listing /><h2 class="more-projects">{isEn ? 'More open-source projects' : '更多开源项目'}</h2></>}
       {kind === 'courses' && <CourseTopics lang={lang} />}
       {kind === 'books' ? (

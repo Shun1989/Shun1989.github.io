@@ -1,0 +1,44 @@
+---
+import { asset, type Lang } from '../lib/url';
+interface Props {lang:Lang}
+const {lang}=Astro.props;
+const en=lang==='en';
+const data=en?[
+ ['Wire Δ','0.03 mm','Copper or insulation?','Use the 0.22 mm copper diameter for resistance. The enamel brings the outer diameter to 0.25 mm for the clearance check.'],
+ ['Core','17.50 mm','Which part of the stack counts?','Fifty laminations at 0.35 mm give the nominal core length. The end turns also need space. Check the winding envelope separately.'],
+ ['Clearance','0.222 mm','Will it clear the cover?','AI helped calculate the wire envelope through a full turn. I check the closest point against the original geometry. Coating buildup and assembly variation still need a physical test.']
+]:[
+ ['线径差','0.03 mm','算电阻和查干涉，用同一个直径吗？','铜芯直径 0.22 mm，用来算电阻。带漆外径 0.25 mm，才是核对装配空间时要用的尺寸。'],
+ ['叠厚','17.50 mm','50 张冲片叠起来，电枢就这么长？','每张厚 0.35 mm，50 张得出的是铁芯名义叠厚。两端绕组还要占空间，装配时要另外检查。'],
+ ['间隙','0.222 mm','转满一圈，前盖会不会碰到绕组？','我让 AI 按带漆线径计算一圈的间隙，再对照模型核对最近点。浸漆堆积、装配偏差和导线位移，还要用首件验证。']
+];
+---
+<section class="rotor-feature" aria-labelledby="rotor-heading">
+ <figure class="rotor-image">
+  <img src={asset('/images/engineering-rotor.webp')} alt={en?'Armature, copper windings and shaft of the strut motor':'尾门撑杆直流永磁电机的转轴与电枢绕组'} width="3040" height="1710" loading="lazy" decoding="async" />
+  <figcaption>{en?'PMDC strut motor · CAD render':'撑杆用直流永磁电机 · 模型渲染'}</figcaption>
+ </figure>
+ <div class="rotor-copy">
+  <h2 id="rotor-heading">{en?'What I double-check after AI calculates':'AI 算完，我还会查什么？'}</h2>
+  <div class="engineering-select" role="group" aria-label={en?'Choose a check':'选择复核项'} hidden>
+   {data.map(([name],i)=><button type="button" aria-pressed={i===0?'true':'false'} aria-controls={'readout-'+i}>{name}</button>)}
+  </div>
+  <div aria-live="polite">{data.map(([,num,title,detail],i)=>
+   <section class="readout" id={'readout-'+i}>
+    <span>{num.split(' ')[0]} <small>mm</small></span>
+    <h3>{title}</h3><p>{detail}</p>
+   </section>)}</div>
+  <a class="sales-visual" href="#models">{en?'Explore the motor assembly':'查看电机整机与爆炸图'} <span>↓</span></a>
+ </div>
+</section>
+<script>
+ const select=document.querySelector<HTMLElement>('.engineering-select')!;
+ const keys=[...select.querySelectorAll('button')];
+ const texts=[...document.querySelectorAll<HTMLElement>('.rotor-feature .readout')];
+ const update=(i:number)=>{
+  keys.forEach((k,j)=>k.setAttribute('aria-pressed',String(i===j)));
+  texts.forEach((t,j)=>t.hidden=i!==j);
+ };
+ keys.forEach((key,i)=>key.addEventListener('click',()=>update(i)));
+ select.hidden=false;update(0);
+</script>

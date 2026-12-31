@@ -1,4 +1,4 @@
-/* DESIGN TOKENS v2.0 — 唯一权威来源，参见 DESIGN.md
+/* DESIGN TOKENS v4.0 — 唯一权威来源，参见 DESIGN.md
    视觉语言：深色工程舱 / 测量仪器风（克制赛博），而非霓虹或紫蓝渐变
    几何：IBM Carbon 2x Grid（8px mini unit）+ Carbon Expressive 字阶裁切 */
 
@@ -19,7 +19,48 @@
   --space-13: 160px;
 
   /* 2. Grid & component dimensions (8px mini unit) */
+--stage-bg: #08131e;
+  --stage-ink: #f7f8fa;
+  --stage-accent: #ff8c56;
+  --stage-detail: #d1ddeb;
+  --stage-rule: #ffffff52;
+  --stage-max: 1640px;
+  --stage-title: clamp(2.8rem,5.18vw,4.85rem);
+  --stage-english: clamp(2.35rem,4.13vw,3.95rem);
+  --stage-phone: clamp(2rem,8.7vw,3.2rem);
+  --stage-phone-en: clamp(1.6rem,7.4vw,2.8rem);
+  --stage-mobile-photo: clamp(232px,64vw,344px);
+  --stage-canvas: clamp(565px,43vw,668px);
+  --stage-kicker: 1.06rem;
+  --stage-intro: clamp(1.1rem,1.45vw,1.35rem);
+  --stage-mark: 42px;
+  --proof-number: clamp(1.875rem,2.86vw,2.78rem);
+  --work-title: clamp(1.45rem,2.35vw,2rem);
+  --section-display: clamp(1.65rem,3vw,2.75rem);
+  --portrait-cut: 58%;
+  --corner-photo: 14px;
+  --corner-link: 9px;
+  --pill: 1000px;
+  --art-teal: #0b625f;
+  --art-deep: #132c3f;
+  --art-warm: #ffddb9;
+  --art-soft: #e1f0f0;
+  --art-cyan: #9ce6dc;
+  --art-softink: #244252;
+  --poster-copy: clamp(1rem,1.46vw,1.25rem);
+  --quote-size:clamp(1.125rem,1.6vw,1.475rem);
+  --font-hero: "Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --art-figure: clamp(6rem,12vw,10.5rem);
+  --art-chart: 11rem;
+  --shelf-media: 11.25rem;
+  --art-heading: 1.48rem;
+  --ad-footer: 2.6rem;
+  --shadow-paper: 0 8px 24px rgba(4,30,40,.11);
+
   --unit: 8px;
+  --card-height: clamp(360px,53vh,530px);
+  --card-phone-height: clamp(265px,40svh,420px);
+  --card-actions: 318px;
   --wrap: 1312px;
   --page-margin: 16px;
   --gutter: 32px;
@@ -94,7 +135,7 @@
   --leading-body: 1.7;
   --leading-relaxed: 1.85;
 
-  --font-display: 'Inter', 'SF Pro Display', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-display: 'SF Pro Display', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
   --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
   --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', 'Cascadia Mono', Consolas, monospace;
 

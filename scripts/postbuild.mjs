@@ -44,6 +44,8 @@ const lines = [
   '',
   '> 郭玉铜（Eric），' + profile.zh.position + '，' + profile.zh.mentor + '，' + profile.zh.degree + '。' + profile.zh.role + '，常驻上海。拥有 ' + profile.years + ' 年以上汽车零部件研发经验，专注' + profile.zh.fields.join('、') + '。独立讲授汽车智能执行器、电机研发、电动传动声学与 AI 实操，也提供跨领域工作坊。',
   '',
+  '- 服务介绍卡、高清原图和离线版下载 ' + publicBase + '/cards/',
+  '- 互动名片与三问试点清单 ' + publicBase + '/cards/interactive/',
   '- 六项互动作品、企业落地成果与管理层试学：' + publicBase + '/#films',
   '- 机研工作台（设计约束、参数化建模与版本复核）：' + publicBase + '/projects/jiyan-workbench/',
   '- AutoAcoustics Pro（分段分析、听感评分与录音核对）：' + publicBase + '/projects/autoacoustics-pro/',

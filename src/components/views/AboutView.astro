@@ -21,10 +21,10 @@ const isEn = lang === 'en';
     <div class="wrap">
       <div class="bio-grid">
         <div>
-          <img class="about-portrait" src={asset('/images/eric-portrait.webp')} alt={A.portraitAlt} width="900" height="1200" />
+          <img class="about-portrait" src={asset('/images/eric-live-760.webp')} alt={isEn ? "Eric speaking at an industry event" : SITE.personShort.zh+"在行业活动现场演讲"} width="760" height="1140" />
         </div>
         <div>
-          <h2 style="font-size:var(--text-h2);margin-bottom:var(--space-4)">{A.roleLine}</h2>
+          <h2 style="font-size:var(--text-h2);margin-bottom:var(--space-4)">{A.roleLine}</h2><p><a class="text-action" href={L("/#films",lang)}>{isEn?"Explore six interactive examples":"看六件互动作品"} →</a></p>
           {A.paras.map((p: string) => <p>{p}</p>)}
           <p class="small muted">{isEn ? 'For event photos and the original poster text, see ' : '演讲现场照片与主办方海报原文见'}<a href={L('/evidence/', lang)} style="color:var(--cyan)">{u.evidenceLink}</a>{isEn ? '.' : '。'}</p>
           <div class="intro-links">

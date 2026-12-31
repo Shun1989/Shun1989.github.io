@@ -1,0 +1,85 @@
+/* Cards share the site theme. The approved posters retain their original colors. */
+.cards-desk{padding-block:var(--space-9) var(--space-10);position:relative}
+.cards-desk>span[id]{position:absolute;inset:0 auto auto 0}
+.desk-head,.desk-end,.forward-row,.ticket-controls,.format-picker,.poster-surface figcaption,.forward-btn,.format-picker button{display:flex;align-items:center}
+.desk-head{justify-content:space-between;gap:var(--space-6);margin-bottom:var(--space-7)}
+.desk-head h1{font-size:var(--section-display);font-weight:750}
+.desk-head p{font-size:var(--text-body-lg);margin:var(--space-4) 0 0}
+.desk-bundle{flex-shrink:0}
+.desk-bundle small,.download-pair small{font-size:var(--text-caption);font-weight:500;font-variant-numeric:tabular-nums}
+.card-board,.sheet{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(var(--size-kit-card),1fr);gap:0 var(--space-9)}
+.card-board{align-items:start}
+.sheet{grid-column:1/-1;align-items:center;margin-bottom:var(--space-9)}
+.cards-desk[data-active] .sheet{display:contents}
+.cards-desk[data-active] .card-board{grid-template-rows:auto auto 1fr}
+.cards-desk[data-active] .poster-surface{align-self:start}
+.format-picker,.poster-options,.interactive-ticket{grid-column:2}
+.format-picker{background:var(--bg-1);border:var(--border-width) solid var(--line-strong);border-radius:var(--corner-photo);padding:var(--space-2)}
+.format-picker button{border:none;min-height:var(--size-touch);justify-content:center;gap:var(--space-3);cursor:pointer;flex:1;background:transparent;border-radius:var(--corner-link);color:var(--text-2);font-size:var(--text-body);font-weight:600}
+.format-picker small{font-size:var(--text-body-sm);font-variant-numeric:tabular-nums;font-weight:500}
+.format-picker button[aria-pressed=true]{background:var(--text-1);color:var(--bg-2)}
+.format-picker button[aria-pressed=false]:hover{color:var(--accent)}
+.poster-surface{min-width:0;margin:0;grid-column:1;grid-row:1/4;align-self:center}
+.show-poster{display:grid;place-items:center;overflow:hidden;position:relative;min-height:var(--card-height);background:var(--bg-1);border-radius:var(--corner-photo);outline:var(--border-width) solid var(--line-strong);outline-offset:calc(-1 * var(--border-width))}
+.show-poster img{object-fit:contain;width:auto;max-height:var(--card-height);box-shadow:var(--shadow-paper)}
+.sheet[data-card=landscape] .show-poster img{width:100%;max-height:none}
+.sheet[data-card=landscape] .show-poster{min-height:0}
+.poster-surface figcaption{gap:var(--space-4);justify-content:center;font-size:var(--text-body-sm)}
+.poster-surface figcaption a{color:var(--cyan);min-height:var(--size-touch);display:inline-flex;align-items:center;font-weight:600}
+.poster-options{padding-block:var(--space-6) var(--space-4)}
+.poster-options h2,.interactive-ticket h2{font-size:var(--text-h3)}
+.poster-options p,.interactive-ticket p{margin:var(--space-3) 0 var(--space-5);text-wrap:pretty}
+.download-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4)}
+.download-pair .btn{flex-direction:column;gap:var(--space-1);line-height:var(--leading-snug);padding:var(--space-4) var(--space-3);font-size:var(--text-body)}
+.download-pair small{font-size:var(--text-body-sm)}
+.forward-row,.ticket-controls,.desk-end{gap:0 var(--space-6);flex-wrap:wrap}
+.forward-row{margin-top:var(--space-2)}
+.forward-btn{font-weight:600;min-height:var(--size-touch);gap:var(--space-2);font-size:var(--text-body-sm);line-height:var(--leading-snug);padding:0;border:none;cursor:pointer;color:var(--cyan);background:none}
+.forward-btn:hover,.poster-surface figcaption a:hover{text-decoration:underline}
+.forward-btn:disabled{cursor:wait}
+.cards-desk output{font-size:var(--text-body-sm);color:var(--text-2)}
+.cards-desk output:empty{display:none}
+.cards-desk output:has(input){display:block;width:100%}
+.cards-desk output input{background:var(--bg-2);color:var(--text-1);border:var(--border-width) solid var(--line-strong);border-radius:var(--radius-sm);padding:var(--space-3);width:100%;font:inherit}
+.interactive-ticket{padding-top:var(--space-6);border-top:var(--border-width) solid var(--line-strong)}
+.ticket-controls{column-gap:var(--space-5)}
+.ticket-controls .btn{padding-inline:var(--space-5)}
+.desk-end{border-top:var(--border-width) solid var(--line-strong);margin-top:var(--space-7);padding-top:var(--space-5);font-size:var(--text-body)}
+.desk-end span{color:var(--text-1);font-weight:600}
+@media(max-width:1055px){
+ .card-board,.sheet{gap:0 var(--space-6);grid-template-columns:minmax(0,1.5fr) minmax(var(--card-actions),1fr)}
+ .format-picker button{font-size:var(--text-body-sm);gap:var(--space-2)}
+ .format-picker small{font-size:var(--text-caption)}
+ .desk-bundle{padding-inline:var(--space-5)}
+ .poster-options .btn{font-size:var(--text-body-sm)}
+ .ticket-controls{column-gap:var(--space-4)}
+}
+@media(max-width:820px){
+ .cards-desk{max-width:var(--size-wechat-panel);padding-block:var(--space-6) var(--space-8)}
+ .card-board,.sheet{display:flex;flex-direction:column;align-items:stretch}
+ .desk-head{display:contents}
+ .desk-head h1{font-size:var(--text-h2)}
+ .desk-head p{font-size:var(--text-body);margin:var(--space-2) 0 var(--space-5)}
+ .cards-desk{display:flex;flex-direction:column}
+ .desk-bundle{order:2;align-self:flex-start;margin-top:var(--space-6)}
+ .desk-end{order:3;gap:0 var(--space-5);margin-top:var(--space-6)}
+ .format-picker{margin-bottom:var(--space-5)}
+ .poster-surface,.cards-desk[data-active] .poster-surface{align-self:stretch;width:100%}
+ .show-poster,.show-poster img{min-height:0}
+ .sheet[data-card=portrait] .show-poster{padding:var(--space-4)}
+ .sheet[data-card=portrait] img{max-height:var(--card-phone-height)}
+ .poster-options{padding-top:var(--space-2)}
+ .cards-desk[data-active] .poster-options h2{position:absolute;clip-path:inset(50%);width:var(--border-width);height:var(--border-width);overflow:hidden}
+ .poster-options h2{font-size:var(--text-h4)}
+ .interactive-ticket{padding-top:var(--space-5)}
+ .poster-options p{margin:0 0 var(--space-4);font-size:var(--text-body-sm);text-align:center}
+ .cards-desk[data-active] .poster-options p{display:none}
+ .cards-desk[data-active] .poster-options{padding-top:0}
+ .poster-surface figcaption{font-size:var(--text-caption);gap:var(--space-3)}
+ .sheet{margin:0}
+}
+@media(max-width:365px){
+ .format-picker small{display:none}
+ .desk-end span{width:100%}
+ .poster-surface figcaption{flex-wrap:wrap;gap:0 var(--space-2)}
+}

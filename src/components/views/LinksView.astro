@@ -18,10 +18,24 @@ const free = SITE.freeResources[0];
 const freeTitle = isEn ? free.titleEn : free.title;
 const freeHost = isEn ? free.hostEn : free.host;
 ---
-<Base title={S.title} description={lang === 'zh' ? '免费实战资料、GitHub 仓库直达、8 本橙皮书与项目源码、脱敏清单和演示视频。' : 'Free AI practice pack, direct GitHub links, Orange Books, review checklists and demo videos.'} lang={lang}>
+<Base title={S.title} description={lang === 'zh' ? '服务介绍卡、互动名片、免费实战资料、GitHub 仓库直达、8 本橙皮书与项目源码、脱敏清单和演示视频。' : 'Service cards, interactive introduction, free AI practice pack, direct GitHub links, Orange Books, review checklists and demo videos.'} lang={lang}>
   <PageHead eyebrow={S.eyebrow} title={S.title} lead={S.lead} lang={lang} />
   <div class="page-body">
     <div class="wrap">
+      <section class="card-invite" aria-labelledby="cards-invite-heading" id="service-cards">
+        <a class="card-sample" href={L('/cards/',lang)} aria-label={isEn?'View both service cards':'预览两种版式'}>
+          <img src={asset('/cards/Eric-AI-v4-16x9.jpg')} width="1920" height="1080" loading="lazy" decoding="async" alt={isEn?'Manufacturing AI consulting and training card':'制造业 AI 咨询与实战培训服务卡'} />
+        </a>
+        <div>
+          <h2 id="cards-invite-heading">{isEn?'Share Eric’s services':'把服务介绍发给同事'}</h2>
+          <p>{isEn?'Choose a Chinese poster for a group chat or presentation, or share the interactive pilot guide.':'微信群用竖版，会议投屏用横版。也可以发一张互动名片，让同事自己选试点。'}</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href={L('/cards/',lang)}>{isEn?'Get service cards':'下载与转发服务卡'} →</a>
+            <a class="text-action" href={L('/cards/interactive/',lang)}>{isEn?'Interactive card (Chinese)':'打开互动名片'} ↗</a>
+          </div>
+        </div>
+      </section>
+
       <section class="free-resource" id="free" aria-label={freeTitle}>
         <div class="free-head">
           <span class="eyebrow">{LT.freeEyebrow}</span>

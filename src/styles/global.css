@@ -3,7 +3,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 /* The <meta name="color-scheme"> decides the theme: "light dark" follows the system, "light" or "dark" is the visitor's override. */
-html { scroll-behavior: smooth; background: var(--bg-0); color-scheme: light dark; }
+html { scroll-padding-top:0; scroll-behavior: smooth; background: var(--bg-0); color-scheme: light dark; }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) { color-scheme: dark; }
 :root:has(> head > meta[name="color-scheme"][content="light"]) { color-scheme: light; }
 /* Browsers without light-dark() keep the night theme only */
@@ -54,7 +54,7 @@ hr.rule { border: 0; border-top: var(--border-width) solid var(--line); margin: 
 .eyebrow::before { content: ''; width: var(--space-3); height: var(--space-3); background: var(--accent); flex: none; }
 .kicker { font: 600 var(--text-caption) var(--font-mono); letter-spacing: .12em; color: var(--cyan); text-transform: uppercase; }
 
-/* Header */
+/* Header and topic navigation */
 .site-header { position: sticky; top: 0; z-index: 60; background: var(--header-bg); backdrop-filter: blur(var(--blur-backdrop)); -webkit-backdrop-filter: blur(var(--blur-backdrop)); border-bottom: var(--border-width) solid var(--line); transition: background-color var(--transition-base) ease; }
 .site-header.scrolled { background: var(--bg-0); }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); min-height: var(--size-header); }

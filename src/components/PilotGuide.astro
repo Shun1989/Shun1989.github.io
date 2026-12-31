@@ -1,0 +1,90 @@
+---
+import { L, type Lang } from '../lib/url';
+interface Props { lang: Lang }
+const {lang}=Astro.props;
+const en=lang==='en';
+const form=en?[
+  ['What do you want to change?','Repeated data entry','Checking an AI report','A specialist’s calculation'],
+  ['Do you have a trusted example?','An approved result','No agreed result yet'],
+  ['Who will use the outcome?','A team','Managers','An individual'],
+]:[
+  ['最想解决哪件事？','反复填表','复核报告','把经验做成工具'],
+  ['手头有能用来对照的样例吗？','有人工确认的结果','还没定好标准'],
+  ['最后交给谁用？','业务团队','管理层','个人'],
+];
+---
+<section class="pilot-section" id="pilot" hidden aria-labelledby="pilot-heading">
+ <div class="wrap">
+  <div class="pilot-inner">
+   <div>
+    <h2 id="pilot-heading">{en?'Where should we start?':'第一项 AI 试点，怎么选？'}</h2>
+    <p>{en?'Choose your situation. Get a checklist on this device, without signing in or uploading files.':'选三项，拿到一份试点清单。无需登记，选项只在本页处理。'}</p>
+    <form id="qualifier">
+     {form.map(([prompt,...opts],i)=>
+      <fieldset><legend>{prompt}</legend>
+       <div>{opts.map((label,k)=><label><input type="radio" name={'q'+i} value={k} checked={k===0}/><span>{label}</span></label>)}</div>
+      </fieldset>)}
+     <button type="reset" class="reset-plan">{en?'Restore example':'恢复示例'}</button>
+    </form>
+   </div>
+   <div class="suggestion">
+    <div aria-live="polite" aria-atomic="true">
+     <p class="plan-topic"></p>
+     <h3 id="plan-heading"></h3>
+     <ol id="pilot-tasks"><li></li><li></li><li></li></ol>
+    </div>
+    <div class="plan-links">
+     <a class="text-action" href={L('/practice/enterprise/',lang)} data-site={L('/practice/',lang)} id="pilot-sample"></a>
+     <button class="text-action" type="button" id="pilot-download">{en?'Save checklist':'下载这份清单'} ↓</button>
+    </div>
+    <a class="btn btn-primary" data-open-contact="consulting" aria-haspopup="dialog" href={L('/about/#wechat',lang)} id="plan-contact">{en?'Discuss this plan':'带着清单聊需求'} →</a>
+   </div>
+  </div>
+ </div>
+</section>
+<script>
+ const panel=document.querySelector<HTMLElement>('#pilot')!;
+ const form=panel.querySelector<HTMLFormElement>('#qualifier')!;
+ const en=document.documentElement.lang==='en';
+ const open=panel.querySelector<HTMLAnchorElement>('#plan-contact')!;
+ const link=panel.querySelector<HTMLAnchorElement>('#pilot-sample')!;
+ const set=(id:string,s:string)=>{panel.querySelector<HTMLElement>(id)!.textContent=s};
+ const zh=[
+   ['把一张表做成可复测原型','挑一张经常变更的配置表，列出输入、计算规则和必须核对的字段。','逐行比对件号、用量和空白项。保留差异，交工程师复核。','看配置表案例'],
+   ['让每条报告结论可追溯','挑两份脱敏报告，保留编号、根因和原始状态，逐条标明出处。','把“根因不明确”和“验证状态为空”分开标记。由质量负责人确认。','试做 8D 复核'],
+   ['把一条经验做成可测试的工具','写一条业务规则、一个例外和一个恰好到达门槛的算例。','让 AI 先追问遗漏条件，再做最小功能。分别测试门槛前、门槛上和门槛后。','试写工具需求单'],
+ ];
+ const english=[
+   ['Pilot a repeatable table','Select one table that changes frequently. List its inputs, rules and required fields.','Compare part IDs, quantities and missing values row by row. Have an engineer check differences.','See the configuration case'],
+   ['Trace each report claim','Pick two anonymized reports. Retain the original ID, cause and status with source references.','Flag unclear causes separately from missing verification statuses. Let the quality lead decide.','Try an 8D review'],
+   ['Test a rule before building a tool','Write a rule, an exception and a test exactly at the threshold.','Ask AI to clarify missing conditions. Test values below, at and above the threshold.','Draft a tool brief'],
+ ];
+ const recipients=en?['Ask a colleague to repeat the task with fresh data. Record errors and any help needed.','Check all sources and total time including review. Agree who can approve a wider trial.','Confirm where the data will live and how offline use, updates and retesting will work.']:['换一位同事，用新材料独立复做，记录偏差和需要求助的地方。','核对数据出处和人工复核后的总耗时，再明确由谁决定是否扩大验证。','确定数据放在哪里、能否离线使用，更新时用原算例重新验证。'];
+ let download='';
+ function render(){
+   const vals=Array.from(form.querySelectorAll<HTMLInputElement>('input:checked'));
+   const [task,needs,audience]=vals.map(i=>Number(i.value));
+   const labels=vals.map(i=>i.nextElementSibling!.textContent!);
+   const [headline,first,check,cta]=(en?english:zh)[task];
+   const title=needs?(en?'Agree on a reference result first':'先和使用者定一份验收样例'):headline;
+   const steps=[first,needs?(en?'Have the user confirm a reference output and a known failure. Write acceptance criteria before building.':'请使用者先给出一份合格结果和一个反例，写下通过条件，再开始开发。'):check,recipients[audience]];
+   set('.plan-topic',labels.join(' · '));set('#plan-heading',title);
+   panel.querySelectorAll('#pilot-tasks li').forEach((li,i)=>li.textContent=steps[i]);
+   download=[title,labels.join(' / '),'',...steps.map((s,i)=>(i+1)+'. '+s),'',location.origin+location.pathname+'#pilot'].join('\n');
+   const slug=audience===1&&task===1?'executive':['enterprise','8d','coaching'][task];
+   link.href=link.dataset.site+slug+'/';
+   link.textContent=(slug==='executive'?(en?'Try an executive brief':'试做经营简报'):cta)+' ↗';
+   open.dataset.openContact=audience===2?'coaching':audience===1&&task===1?'training':'consulting';
+   open.dataset.draft=en?'Hi Eric, my task is “'+labels[0]+'” for '+labels[2].toLowerCase()+'. '+labels[1]+'. Could we discuss how to start and who should verify the result?':'你好，我想聊聊“'+labels[0]+'”，主要给'+labels[2]+'使用。我们'+labels[1]+'。能否一起确认第一步和验收方式？';
+ }
+ form.addEventListener('change',render);
+ form.addEventListener('reset',()=>setTimeout(render,0));
+ form.addEventListener('submit',event=>event.preventDefault());
+ panel.querySelector<HTMLButtonElement>('#pilot-download')!.onclick=()=>{
+   const a=document.createElement('a');
+   const url=URL.createObjectURL(new Blob(['\uFEFF',download],{type:'text/plain;charset=utf-8'}));
+   a.href=url;a.download=en?'AI-pilot.txt':'AI试点清单.txt';
+   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
+ };
+ render();panel.hidden=false;
+</script>

@@ -28,7 +28,7 @@
 ## 4. 中英文 URL 结构
 
 - 中文：原路径（`/`、`/works/`、`/works/<slug>/`、`/articles/<slug>/`）。
-- 英文在中文路径前加 `/en/`。v3.0 共 61 个中文页面和 61 个英文页面，合计 122 个 URL。每种语言包含六个 `/practice/<slug>/` 互动页。
+- 英文在中文路径前加 `/en/`。v4.0 共 63 个中文页面和 63 个英文页面，合计 126 个 URL。每种语言包含六个 `/practice/<slug>/` 互动页。
 - 页头 `EN / 中文` 按钮跳到当前页的对应语言 URL，并把选择写入 `localStorage['edc-lang']`；英文页内所有链接都带 `/en` 前缀，跨页浏览保持英文状态。
 - 若希望 `sitemap.xml` 外链域名非默认域名，请在 workflow 或本地构建时设置 `SITE_ORIGIN`。
 
@@ -60,7 +60,7 @@ BASE_PATH=/test-repo/ SITE_ORIGIN=https://example.github.io npm run check
 - 选题在 `src/data/syllabi.ts`，徽章及官方核验链接在 `src/data/academy.json`。微信联系区共用 `src/components/WeChatPanel.astro`。
 
 
-## 7. v3.0 发布检查
+## 7. v4.0 发布检查
 
 - Node 22 与 npm ci 沿用现有工作流。构建顺序为 Astro、Pagefind、全文 RSS 和 Markdown，最后运行 npm run check。
 - RSS 使用 content 命名空间。页面地址、canonical、语言切换、订阅、sitemap 与分享图须使用相同来源和路径前缀。
@@ -75,8 +75,17 @@ BASE_PATH=/test-repo/ SITE_ORIGIN=https://example.github.io npm run check
 
 ## 8. 互动作品与资料
 
-- 首页展示制造业 AI 咨询与实战培训。首屏模拟发货判断须区分完工 1,000 件和放行 820 件。企业案例的项目数按团队填报，学员反馈和课堂模拟分开描述。
+- 首页展示制造业 AI 咨询与实战培训。管理层试学区模拟发货判断须区分完工 1,000 件和放行 820 件。企业案例的项目数按团队填报，学员反馈和课堂模拟分开描述。
 - `/#films` 是六件作品的稳定入口。两种语言共用 `src/data/practice.ts`、`src/components/views/PracticeView.astro` 和 `src/practice/`，英文文案在 `src/practice/english.json`。检查 enterprise、executive、8d、coaching、jiyan、acoustics 六条路径及对应英文页。
 - `public/practice-files/` 中有 20 项静态资源。`/links/#practice-files` 提供八份中文资料，英文镜像也使用原文件。影片节选与完整版分开，完整版在 `/projects/jiyan-workbench/` 和 `/projects/autoacoustics-pro/`。检查两段合成样音、播放与暂停、章节跳转和下载。
 - 两种语言的首页及 `/links/#friends` 均须保留鸿渐Space、鸿枫 hongmaple、小山学堂三条友链。新友链目标是 `https://xueai.miyang.cn/slides/home.html`。
 - 对外只发布静态构建结果。不得带入可编辑影片工程、客户原件、私有词表、聊天记录或交接包。
+
+
+## 9. v4.0 上线重点
+
+核对首页现场图、56 秒演示、三条证据链接、作品筛选、管理试学、三问推荐和开场白。两种语言均支持下载现场生成的纯文本清单，六个独立互动页支持切换任务。新增两对服务卡路由，原有地址保持不变。工作流仅发布 dist，设计对比册、工作台和交接文件不入库。
+
+## 10. 服务介绍卡与互动名片
+
+新增 /cards/ 与 /cards/interactive/，英文在路径前加 /en/。静态文件位于 public/cards，包含四张原图、一个可独立运行的中文 HTML 和只含这五份文件的 ZIP。交互页从同一 HTML 提取展示内容与交互，改用站内 WebP。单独下载的 HTML 保留内嵌资源，不计入 126 个正式页面，链接检查单独核对其原件。修改原件时必须同步刷新 ZIP、在线适配、文案与哈希。不要在此目录放交接 ZIP 或内部推广稿。复制和转发只使用公开名片 URL，不附带访客草稿、试点选项或地址参数。

@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/studio.css';
 import WeChatPanel from '../components/WeChatPanel.astro';
 import { SITE } from '../data/site';
 import { t } from '../data/i18n';
@@ -68,7 +69,7 @@ const jsonLd = {
       jobTitle: SITE.profile[lang].position,
       address: { '@type': 'PostalAddress', addressLocality: '上海', addressCountry: 'CN' },
       url: origin + L('/about/',lang),
-      image: origin + asset('/images/eric-portrait.webp'),
+      image: origin + asset('/images/eric-live-760.webp'),
       sameAs: [SITE.contacts.github, SITE.contacts.x],
     },
     ...(zhLogical === '/' ? [{
@@ -151,19 +152,21 @@ const logicalNow = zhLogical;
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
 
 </head>
-<body data-lang={lang}>
+<body data-lang={lang} class:list={{ "front-page":logicalNow === "/" }}>
   <a class="skip-link" href="#main">{u.skip}</a>
   {article && <div class="reading-progress" aria-hidden="true"><i></i></div>}
   <header class="site-header" id="site-header">
     <div class="wrap header-inner">
       <a class="brand" href={L('/', lang)} aria-label={`${brand} · ${u.brandAria}`}>
         <span class="brand-mark" aria-hidden="true">E/</span>
-        <span class="brand-text"><strong>{SITE.shortBrand[lang]}</strong></span>
+        <span class="brand-text"><strong>{lang==='zh'?SITE.personShort.zh:"Eric Guo"}</strong><span>{lang==='zh'?"Eric Guo":"Digital Garden"}</span></span>
       </a>
       <nav class="nav" id="primary-nav" aria-label={u.navLabel}>
-        {SITE.nav.filter(item => !['/articles/', '/books/', '/projects/'].includes(item.href)).map(item => (
+        {SITE.nav.filter(item => !['/articles/', '/books/', '/projects/', '/lab/', '/talks/'].includes(item.href)).map(item => (
           <a href={L(item.href, lang)} aria-current={logicalNow === item.href ? 'page' : logicalNow.startsWith(item.href) ? 'location' : undefined}>{lang === 'en' ? item.labelEn : item.label}</a>
         ))}
+        <a class="small-screen-link" href={L('/talks/',lang)}>{lang==='zh'?'演讲':'Talks'}</a>
+        <a class="small-screen-link" href={L('/lab/',lang)}>{lang==='zh'?'实验室':'Lab'}</a>
         <a class="mobile-contact" href={L('/#contact',lang)} data-open-contact aria-haspopup="dialog">{u.contactBtn} →</a>
       </nav>
       <div class="nav-actions">
@@ -174,7 +177,7 @@ const logicalNow = zhLogical;
           <span class="theme-state theme-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a8.4 8.4 0 1 0 10.8 10.8z"/></svg><span class="visually-hidden">{u.themeToLight}</span></span>
         </button>
         <a class="icon-btn lang-btn" href={altUrl} data-lang-toggle={nextLang} lang={nextLang === 'en' ? 'en' : 'zh-CN'} hreflang={nextLang === 'en' ? 'en' : 'zh-CN'} aria-label={u.langLabel}>{u.langBtn}</a>
-        <a class="icon-btn" id="open-contact" href={L('/about/#wechat',lang)} data-open-contact="wechat" aria-haspopup="dialog">{lang === 'zh' ? '加微信' : 'WeChat'}</a>
+        <a class="icon-btn" id="open-contact" href={L('/about/#wechat',lang)} data-open-contact="wechat" aria-haspopup="dialog"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M20 16a4 4 0 0 1-4 4H9l-5 2v-5a6 6 0 0 1-2-4V9a7 7 0 0 1 7-7h6a7 7 0 0 1 7 7v3a6 6 0 0 1-2 4Z"/><path d="M7 9h10M7 13h6"/></svg>{lang === 'zh' ? '加微信' : 'WeChat'}</a>
         <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label={u.menu}>
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
       </div>
@@ -203,6 +206,7 @@ const logicalNow = zhLogical;
             <li><a href={`mailto:${SITE.contacts.businessEmail}`} data-open-contact="training" aria-haspopup="dialog">{u.footerOffer1}</a></li>
             <li><a href={`mailto:${SITE.contacts.businessEmail}`} data-open-contact="consulting" aria-haspopup="dialog">{u.footerOffer2}</a></li>
             <li><a href={L('/talks/#speaker-kit', lang)}>{u.footerOffer4}</a></li>
+            <li><a href={L('/cards/',lang)}>{lang==='zh'?'服务介绍卡':'Service cards'}</a></li>
             <li><a href={L('/links/#free', lang)}>{u.footerOffer3}</a></li>
             <li><a href={L('/links/#friends', lang)}>{u.friends}</a></li>
           </ul>

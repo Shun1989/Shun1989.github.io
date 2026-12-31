@@ -123,7 +123,7 @@ const cta = {
         <div class="cta-strip" data-pagefind-ignore>
           <p>{cta[lang][0]}</p>
           <div class="btn-row">
-            <a class="btn btn-primary" data-open-contact={cta.intent} data-topic-label={e.title} aria-haspopup="dialog" href={L('/#contact',lang)}>{cta[lang][1]}</a>
+            <a class="btn btn-primary" data-open-contact={example?.slug==='coaching'?'coaching':example?.slug==='enterprise'?'consulting':cta.intent} data-topic-label={e.title} aria-haspopup="dialog" href={L('/#contact',lang)}>{cta[lang][1]}</a>
             {sectionUrl === '/talks/'
               ? <a class="btn btn-ghost" href={L('/talks/#speaker-kit',lang)}>{isEn ? 'Organizer kit' : '主办方资料包'}</a>
               : <a class="btn btn-ghost" href={L('/links/#free',lang)}>{isEn ? 'Free resources' : '免费实战资料'}</a>}

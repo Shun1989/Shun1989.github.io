@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 
 const root = process.cwd();
 const targets = [path.join(root, 'dist'), path.join(root, 'src')];
@@ -25,6 +26,17 @@ let hits = 0;
 for (const dir of targets) {
   for (const file of walk(dir)) {
     let text = fs.readFileSync(file, 'utf8');
+    // The approved, metadata-free stage JPEG happens to encode a four-letter match.
+    // Verify that binary by digest. All markup, scripts, QR content and other text still go through both word lists.
+    if (file === path.join(root, 'dist', 'cards', 'Eric-AI-v4.html')) {
+      text = text.replace(/data:image\/jpeg;base64,([A-Za-z0-9+/=]+)/g, (url, data) => {
+        const hash = createHash('sha256').update(Buffer.from(data, 'base64')).digest('hex');
+        if (hash !== '0ca254ebd149dc252aa5b9e0e3a25e10b75ae52b8ce39259e562a517e0636b43') {
+          throw new Error('Unexpected offline card photograph. Review it before publishing.');
+        }
+        return 'data:image/jpeg;base64,' + Buffer.from(data,'base64').toString('latin1');
+      });
+    }
     for (const w of WHITELIST) text = text.split(w).join('');
     for (const w of WORDS) {
       if (text.includes(w)) {

@@ -1,8 +1,12 @@
 ---
 import AiExamples from '../AiExamples.astro';
 import PracticeShelf from '../PracticeShelf.astro';
-import ExecutiveSample from '../ExecutiveSample.astro';
+import HeroStage from '../HeroStage.astro';
+import WorkshopIntro from '../WorkshopIntro.astro';
+import ContactStart from '../ContactStart.astro';
 import Base from '../../layouts/Base.astro';
+import PilotGuide from '../PilotGuide.astro';
+import RotorReview from '../RotorReview.astro';
 import Services from '../Services.astro';
 import WeChatPanel from '../WeChatPanel.astro';
 import LabList from '../LabList.astro';
@@ -10,7 +14,7 @@ import ProductAnatomy from '../ProductAnatomy.astro';
 import VideoShowcase from '../VideoShowcase.astro';
 import { SITE } from '../../data/site';
 import { HOME, t } from '../../data/i18n';
-import { HERO, LAB_HOME, QUADRANT, TEAM } from '../../data/lab';
+import { LAB_HOME, QUADRANT, TEAM } from '../../data/lab';
 import { works, books, projects } from '../../data/content';
 import { L, asset, type Lang } from '../../lib/url';
 import { getCollection } from 'astro:content';
@@ -18,7 +22,6 @@ import { getCollection } from 'astro:content';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const H = HOME[lang];
-const Hero = HERO[lang];
 const Team = TEAM[lang];
 const Quad = QUADRANT[lang];
 const Lab = LAB_HOME[lang];
@@ -36,35 +39,12 @@ const resources = [
 ---
 <Base title={H.title} description={SITE.description[lang]} lang={lang}>
 
-  <section class="hero sales-hero">
-    <div class="wrap sales-layout">
-      <div class="sales-copy">
-        <a class="byline" href={L('/about/',lang)}>
-          <img src={asset('/images/eric-portrait.webp')} alt="" width="64" height="64" decoding="async" />
-          <span class="byline-profile">
-            <strong>{en ? 'Eric Guo' : '郭玉铜'} <small>{en ? '郭玉铜' : 'Eric Guo'}</small></strong>
-            <span class="byline-roles"><span>{H.byline}</span><span>{SITE.profile[lang].mentor}</span></span>
-            <span class="byline-qualifications"><span>{SITE.profile[lang].role}</span><span>{SITE.profile[lang].degree}</span></span>
-          </span>
-        </a>
-        <h1><span>{Hero.title[0]}</span> <span>{Hero.title[1]}</span></h1>
-        <p class="hero-position">{Hero.intro}</p>
-        <a class="sales-proof" href={L('/practice/enterprise/',lang)}>
-          {en ? 'Team-reported use on 10+ projects · Read the case' : '配置表工具已用于 10 个以上项目（团队填报）'} →
-        </a>
-        <div class="btn-row hero-actions">
-          <a class="btn btn-primary" href="#contact" data-open-contact="consulting" aria-haspopup="dialog">{en ? 'Discuss a pilot' : '咨询企业 AI 落地'} →</a>
-          <a class="btn btn-ghost" href={L('/courses/',lang)} data-open-contact="training" aria-haspopup="dialog">{en ? 'Plan team training' : '了解企业内训'}</a>
-        </div>
-        <a class="sales-jump" href="#films">{en ? 'Explore six hands-on examples' : '看 6 件互动作品与案例'} ↓</a>
-      </div>
-      <ExecutiveSample lang={lang} />
-    </div>
-  </section>
+  <HeroStage lang={lang} />
   <VideoShowcase lang={lang} />
   <PracticeShelf lang={lang} />
-
+  <WorkshopIntro lang={lang} />
   <Services lang={lang} />
+  <PilotGuide lang={lang} />
 
   <section class="section" id="work">
     <div class="wrap">
@@ -97,7 +77,7 @@ const resources = [
         </div>
       </div>
       <div class="intro-links proof-links">
-        <a href={asset(SITE.videos[1].src)} data-demo aria-haspopup="dialog">▷ {H.primary}</a>
+        <a href={L('/talks/#speaker-kit',lang)}>{en?'Speaker kit':'下载讲师资料'} ↗</a>
         <a href="#models">{en ? 'Three CAD assemblies and exploded views' : '三组整机与爆炸图'} ↓</a>
         <a href={L('/evidence/#openai',lang)}>OpenAI Academy · {en ? '3 certificates and 14 badges' : '3 张结业证书与 14 枚徽章'} ↗</a>
         <a href={L('/evidence/#academy',lang)}>Claude Academy · {en ? '12 badges' : '12 枚徽章'} ↗</a>
@@ -107,32 +87,20 @@ const resources = [
 
   <section class="section" id="contact">
     <div class="wrap field-layout">
-      <div>
-        <h2>{H.cooperate}</h2><p>{H.details}</p>
-        <blockquote class="first-message">{en ? '“We check the same drawings every week. Could AI flag what changed between revisions?”' : '“我们每周都要核对一批图纸，能让 AI 先找出版本之间的差异吗？”'}</blockquote>
-        <div class="btn-row">
-          {([['need', H.need], ['training', H.training], ['consulting', H.consulting], ['coaching', en ? 'Expert coaching' : '专家辅导'], ['speaking', H.speaking]] as const).map(([intent, label], i) => (
-            <a href={`mailto:${SITE.contacts.businessEmail}?subject=${encodeURIComponent(label)}`} class={`btn ${i === 0 ? 'btn-primary' : 'btn-ghost'}`} data-open-contact={intent} aria-haspopup="dialog">{label}</a>
-          ))}
-        </div>
-        <div class="intro-links">
-          <a href={L('/talks/#speaker-kit', lang)}>{H.kit} →</a>
-          <a href={L('/links/#practice-files',lang)}>{en ? 'Workshop files' : '下载课程与试点资料'}</a>
-          <a href={L('/courses/', lang)}>{en ? 'Courses' : '查看课程'}</a>
-          <a href={L('/about/', lang)}>{H.more}</a>
-          <a href={SITE.contacts.github} target="_blank" rel="noopener">GitHub ↗</a>
-          <a href={SITE.contacts.x} target="_blank" rel="noopener">X ↗</a>
-        </div>
-      </div>
+      <ContactStart lang={lang} />
       <div>
         <WeChatPanel lang={lang} />
         <a class="contact-mail" href={`mailto:${SITE.contacts.businessEmail}`}>{SITE.contacts.businessEmail}</a>
       </div>
     </div>
   </section>
-
   <section class="section models-section">
     <div class="wrap">
+      <RotorReview lang={lang} />
+      <div class="section-head">
+        <h2>{en ? 'Inspect the assemblies' : '拆开看，研发细节在哪里？'}</h2>
+        <a class="text-action" href="#lab">{en ? 'Engineering exercises' : '进入工程练习'} ↓</a>
+      </div>
       <ProductAnatomy lang={lang} />
       <details class="model-checks team" id="team">
         <summary>{Team.title}</summary>
@@ -221,7 +189,7 @@ const resources = [
             <strong>{count} {title} →</strong><span>{desc}</span>
           </a>
         ))}
-        <a class="more-link" href={L('/links/#free',lang)}>{H.free} →</a>
+        <div class="intro-links"><a href={L('/links/#free',lang)}>{H.free} →</a><a href={SITE.contacts.github} target="_blank" rel="noopener">GitHub ↗</a><a href={SITE.contacts.x} target="_blank" rel="noopener">X ↗</a></div>
       </div>
     </div>
     <div class="wrap">

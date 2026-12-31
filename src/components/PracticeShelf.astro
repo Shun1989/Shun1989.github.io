@@ -1,51 +1,68 @@
 ---
 import { practice, practiceLink } from '../data/practice';
 import { L, asset, type Lang } from '../lib/url';
-interface Props { lang: Lang }
-const { lang } = Astro.props;
-const en = lang === 'en';
+interface Props {lang: Lang}
+const {lang}=Astro.props;
+const en=lang==='en';
+const filters=en?['All','Pilots','Training','1:1','Tools']:['全部','落地','内训','辅导','工具'];
+const tags=[[1],[1,2],[2,4],[3],[4],[4]];
+const copy=en?[
+ ['From manual entry to batch tables','See where AI, software and engineers each contribute to a configuration change.','Enterprise case'],
+ ['Can all 1,000 units ship by Friday?','Compare three reports, check the evidence and evaluate a pilot.','Executive workshop'],
+ ['Marked “closed”. Is the fix verified?','Review two 8D reports. Separate an unclear cause from a missing status.','Quality workshop'],
+ ['Turn years of expertise into software','Test a pricing rule at its boundary. Draft a development brief in your browser.','1:1 coaching'],
+ ['Catch a 0.5 mm overrun before CAD','Local rules flag a hole outside the plate. An engineer confirms the new spacing.','Jiyan Workbench'],
+ ['Same level. Which sound is harsher?','Compare two synthesized samples, then see how engineers score each phase.','AutoAcoustics Pro'],
+]:[
+ ['配置表，能不能一次批量生成？','客户改了配置，AI 梳理需求，程序制表，工程师逐项核对。','企业 AI 落地'],
+ ['周五，能发齐 1,000 件吗？','用三份周报核实交期，把人工复核也算进总用时。','管理层 AI 实战'],
+ ['写着“已关闭”，为什么还要追问？','比对两份 8D 报告，分清根因不明确和验证状态缺失。','AI 辅助质量复核'],
+ ['多年经验，能做成自己的软件吗？','试着找出计价规则里的边界错误，再写一份自己的工具需求单。','业务专家一对一'],
+ ['建模前，能发现 0.5 mm 的越界吗？','本地规则拦下孔位越界的方案，工程师确认新尺寸后再建模。','机研工作台'],
+ ['平均电平一样，哪段声音更刺耳？','先盲听两段合成样音，再看软件分段分析与工程师听音评分。','AutoAcoustics Pro'],
+];
 ---
-<section class="section practice-shelf" id="films" aria-labelledby="practice-heading">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 id="practice-heading">{en?'Explore a task from your work':'从你手头的问题开始'}</h2>
-      <a class="more-link" href="#services">{en?'Compare services':'看咨询与培训服务'} ↓</a>
-    </div>
-    <div class="practice-list">
-      {practice.map(item=>{
-        const [name, headline, summary, action, , kind] = item[lang];
-        return <article class="practice-entry">
-          <a class="practice-head" href={L(practiceLink(item.slug),lang)}>
-            <div class="practice-visual" aria-hidden="true">
-              {'frame' in item ? <>
-                <img loading="lazy" width="1280" height="720" src={asset('/practice-files/'+item.slug+'/'+item.frame)} alt=""/>
-                <span class="film-time">▶ {item.duration}</span>
-              </> : item.slug==='enterprise' ?
-                <img loading="lazy" width="270" height="200" alt="" src={asset('/practice-files/enterprise/tables.svg')} /> :
-              item.slug==='executive' ? <div class="mini-report">
-                <b>{en?'Weekly brief':'经营简报'}</b>
-                <span>{en?'Completed':'完工'} <strong>1,000</strong></span>
-                <span>{en?'Released':'放行'} <strong>820</strong></span>
-                <span>{en?'On hold':'待复检'} <strong>180</strong></span>
-              </div> : item.slug==='8d' ? <div class="mini-report">
-                <b>8D_03</b>
-                <span>{en?'Status':'状态'} <strong>{en?'Closed':'已关闭'}</strong></span>
-                <span>{en?'Cause':'根因'} <strong>{en?'Missing':'待补充'}</strong></span>
-              </div> : <div class="mini-report">
-                <b>{en?'For 100 units':'订购 100 件'}</b>
-                <span>&gt; 100 <strong>¥1,000</strong></span>
-                <span>≥ 100 <strong>¥900</strong></span>
-              </div>}
-            </div>
-            <div>
-              <span class="practice-type">{name}</span><span class="visually-hidden"> · {kind}</span>
-              <h3>{headline}</h3>
-              <p>{summary}</p>
-              <span class="practice-link">{action} →</span>
-            </div>
-          </a>
-        </article>
-      })}
-    </div>
+<section class="section portfolio" id="films" aria-labelledby="practice-heading">
+ <div class="wrap">
+  <div class="section-head">
+    <h2 id="practice-heading">{en?'Try a real work decision':'挑一个工作难题，亲手试试'}</h2>
+    <a class="text-action" href={L('/links/#practice-files',lang)}>{en?'Workshop files in Chinese':'下载 8 份实战资料'} ↗</a>
   </div>
+  <div class="work-filters" role="group" aria-label={en?'Filter by need':'按需求筛选作品'} hidden>
+    {filters.map((s,i)=><button type="button" aria-pressed={i===0?'true':'false'} data-select={i}>{s}</button>)}
+    <span class="visually-hidden" aria-live="polite" id="catalog-count"></span>
+  </div>
+  <div class="showcases">
+   {practice.map((item,i)=>{
+      const [headline,summary,name]=copy[i]; const action=item[lang][3];
+      return <article class="practice-entry" data-groups={tags[i].join(' ')}>
+       <a class="show-link" href={L(practiceLink(item.slug),lang)}>
+        <div class={'work-art visual-'+i} aria-hidden="true">
+        {'frame' in item?<><img loading="lazy" width="1280" height="720" src={asset('/practice-files/'+item.slug+'/'+item.frame)} alt="" /><span class="time-tag">▶　{item.duration}</span></>
+        :i===0?<><img loading="lazy" width="270" height="200" src={asset('/practice-files/enterprise/tables.svg')} alt="" /><b>{en?'Batch generation':'批量生成'}<small>{en?'Engineer review':'工程师复核'}</small></b></>
+        :i===1?<div class="small-chart">{(en?['Order','Built','Released']:['销售订单','生产完工','质量放行']).map((l,j)=><span>{l}<i></i><b>{j===2?'820':'1,000'}</b></span>)}</div>
+        :i===2?<div class="report-sheet"><b>8D_03</b><span>{en?'Status':'验证状态'}<strong>{en?'Closed':'已关闭'} ✓</strong></span><span>{en?'Root cause':'失效根因'}<strong>{en?'Unclear':'待补充'} ?</strong></span></div>
+        :<div class="formula"><small>{en?'Order quantity':'订购数量'}　100</small><s>&gt; 100　 ¥1,000</s><b>≥ 100　 ¥900</b></div>}
+        </div>
+        <div class="work-text"><div class="work-caption">{name}<span>{item[lang][5]}</span></div>
+        <h3>{headline}</h3><p>{summary}</p><span class="work-open">{action} <span aria-hidden="true">↗</span></span></div>
+       </a>
+      </article>
+    })}
+  </div>
+ </div>
 </section>
+<script>
+ const filters=document.querySelector<HTMLElement>('.work-filters')!;
+ const entries=Array.from(document.querySelectorAll<HTMLElement>('.showcases .practice-entry'));
+ const buttons=Array.from(filters.querySelectorAll<HTMLButtonElement>('button'));
+ const count=document.getElementById('catalog-count')!;
+ filters.hidden=false;
+ function select(index:number) {
+   buttons.forEach((b,i)=>b.setAttribute('aria-pressed', String(i===index)));
+   entries.forEach(e=>e.hidden=index!==0 && !e.dataset.groups?.split(' ').includes(String(index)));
+   const n=entries.filter(e=>!e.hidden).length;
+   count.textContent=document.documentElement.lang==='en'?n+' examples shown':'显示 '+n+' 件作品';
+ }
+ buttons.forEach((b,i)=>b.addEventListener('click',()=>select(i)));
+</script>

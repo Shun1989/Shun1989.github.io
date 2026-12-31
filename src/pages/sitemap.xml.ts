@@ -11,6 +11,7 @@ export const GET: APIRoute = async ({ site }) => {
   const logical = [
     '/',
     '/lab/', '/articles/', '/courses/', '/works/', '/talks/', '/books/', '/projects/', '/links/', '/about/', '/evidence/',
+    '/cards/', '/cards/interactive/',
     ...practice.map(item=>practiceLink(item.slug)),
     ...LAB_PAGES.map(page => `/lab/${page.slug}/`),
     ...articles.map(a => `/articles/${a.id}/`),

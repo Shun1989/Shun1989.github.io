@@ -1,0 +1,50 @@
+---
+import { SITE } from '../data/site';
+import { L,asset,type Lang } from '../lib/url';
+interface Props {lang:Lang}
+const {lang}= Astro.props;
+const en=lang==='en', profile=SITE.profile[lang];
+const proof=en?[
+ ['10+','projects','using a configuration tool, per the team','enterprise'],
+ ['10+','tools','turned into web apps, per the learner','coaching'],
+ ['0.5','mm','overrun flagged by a local rule in a demo','jiyan'],
+]:[
+ ['10+','个项目','使用配置表工具 · 团队填报','enterprise'],
+ ['十余','个工具','学员反馈已做成网页版','coaching'],
+ ['0.5','mm','建模前发现孔边越界 · 软件演示','jiyan'],
+];
+---
+<section class="stage" aria-labelledby="stage-title">
+  <div class="wrap stage-inside">
+    <div class="stage-photo">
+      <img src={asset('/images/eric-live-1360.webp')} srcset={asset('/images/eric-live-760.webp')+' 760w, '+asset('/images/eric-live-1360.webp')+' 1360w'} sizes="(max-width: 671px) 100vw, (max-width: 1400px) 62vw, 850px" width="1360" height="2040" fetchpriority="high" alt={en?'Eric speaking at an industry event':SITE.personShort.zh+'在行业活动现场演讲'} />
+    </div>
+    <div class="stage-message">
+      <a class="stage-person" href={L('/about/',lang)}>
+        <strong>{en?SITE.personShort.en:SITE.personShort.zh}</strong>
+        <span>{profile.position}</span>
+      </a>
+      <h1 id="stage-title">{en?<><span>Manufacturing <em>AI</em></span><span>Consulting & training</span></>:<><span>制造业 <em>AI</em> 落地</span><span>咨询与实战培训</span></>}</h1>
+      <p class="stage-lead">{en?'I help leaders choose an AI pilot and coach engineers to build a working tool, then test it on fresh data.':'我帮管理层选 AI 试点，带研发团队做出工具，再用新样本检验结果。'}</p>
+      <div class="stage-actions">
+        <a class="btn btn-primary" href="#contact" data-open-contact="consulting" aria-haspopup="dialog">{en?'Discuss a pilot':'聊聊企业 AI 试点'} <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        <a class="btn trial-link" href="#lesson">{en?'Try a lesson':'试学管理层实战课'}</a>
+      </div>
+      <a class="guide-jump" href="#pilot">{en?"Not sure where to start? Get a pilot checklist":"还没选好方向？用三个问题找试点"} ↓</a>
+      <div class="stage-profile"><span>{profile.mentor}</span><span>{SITE.experience[lang]}</span><span class="visually-hidden">{profile.degree} · {profile.role}</span></div>
+    </div>
+    <a class="stage-watch" href={asset(SITE.videos[1].src)} data-demo aria-haspopup="dialog">
+      <span class="play-mark"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.8a1 1 0 0 1 1.5-.85l12 7.2a1 1 0 0 1 0 1.7l-12 7.2A1 1 0 0 1 7 19.2z"/></svg></span>
+      <span>{en?'Watch the R&D demo':'看研发工作台演示'}<small>{en?'Requirements to CAD':'从需求到建模'}　00:56</small></span>
+    </a>
+  </div>
+</section>
+<section class="proof-band" aria-label={en?'Results and demonstrations':'企业和个人辅导成果与工程演示'}>
+ <div class="wrap proof-inner">
+  {proof.map(([number,unit,summary,slug])=>
+    <a href={L('/practice/'+slug+'/',lang)} class="result-link">
+      <span><b>{number}</b><strong>{unit}</strong></span><span>{summary}</span>
+      <svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M3 17 16 4M4 4h12v12"/></svg>
+    </a>)}
+ </div>
+</section>

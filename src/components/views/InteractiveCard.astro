@@ -1,0 +1,100 @@
+---
+import { SITE } from '../../data/site';
+import { asset, L, type Lang } from '../../lib/url';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+interface Props {lang: Lang}
+const {lang}=Astro.props, en=lang==='en';
+const origin=Astro.site?.origin||SITE.url;
+const route='/cards/interactive/';
+const url=origin+L(route,lang);
+const name=en?SITE.personShort.en+' · Interactive AI consulting card':SITE.personShort.zh+' · 制造业 AI 互动名片';
+const info=en?'Chinese service card with a three-question AI pilot guide, a downloadable checklist and WeChat contact.':'了解制造业 AI 咨询与实战培训，回答三个问题，生成试点清单和微信开场白。';
+const source=readFileSync(resolve('public/cards/Eric-AI-v4.html'),'utf8');
+function extract(tag:string) {
+ const start='<'+tag+'>',end='</'+tag+'>';
+ const part=source.split(start)[1]?.split(end)[0];
+ if(!part||!source.includes(end)) throw Error('Missing approved card '+tag);
+ return part;
+}
+// Keep the approved Chinese card intact. Only its online media URLs and navigation differ.
+const css=extract('style');
+const markup=extract('body').split('<script>')[0]
+ .replace(/data:image\/jpeg;base64,[a-zA-Z0-9+/=]+/,asset('/images/eric-live-1360.webp'))
+ .replace(/data:image\/webp;base64,[a-zA-Z0-9+/=]+/,asset('/images/engineering-rotor.webp'))
+ .replace('href="'+SITE.url+'/"','href="'+L('/',lang)+'"')
+ .replace('<main class="board">','<main class="board" lang="zh-CN" data-pagefind-body>')
+ .replaceAll('<dialog ','<dialog lang="zh-CN" ');
+const behavior=extract('script').replace('Math.min(innerWidth/board.offsetWidth,innerHeight/board.offsetHeight)','Math.min(innerWidth/board.offsetWidth,document.querySelector(".card-stage").clientHeight/board.offsetHeight)');
+if(markup.includes('data:image/jpeg')||markup.includes('data:image/webp')||!behavior.includes('.card-stage'))throw Error('Update online card adapter');
+const poster=origin+asset('/cards/Eric-AI-v4-16x9.jpg');
+---
+<!doctype html>
+<html lang={en?'en':'zh-CN'}>
+ <head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <meta name="color-scheme" content="dark"/>
+  <title>{name}</title>
+  <meta name="description" content={info}/>
+  <link rel="canonical" href={url}/>
+  <link rel="alternate" hreflang="zh-CN" href={origin+L(route,'zh')}/>
+  <link rel="alternate" hreflang="en" href={origin+L(route,'en')}/>
+  <link rel="alternate" hreflang="x-default" href={origin+L(route,'zh')}/>
+  <meta property="og:title" content={name}/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:image" content={poster}/>
+  <meta property="og:description" content={info}/>
+  <meta property="og:url" content={url}/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <style is:inline set:html={css}/>
+  <style is:global>
+   body{display:flex;flex-direction:column;height:100dvh}
+   .card-stage{position:relative;flex:1;min-height:0}
+   .card-nav{background:var(--ink);padding:4px clamp(8px,2vw,36px);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;line-height:1.35;min-height:56px}
+   .card-nav a,.card-nav button{font-size:.94rem;display:flex;align-items:center;gap:5px;font-weight:600;min-height:48px;justify-content:center;padding-inline:6px}
+   .card-nav button[hidden],.card-nav [hidden]{display:none}
+   .card-nav div{display:flex;align-items:center;gap:12px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+   .card-nav a,.card-nav button{touch-action:manipulation}
+   .card-nav:lang(en) .start-guide{font-size:.84rem}
+   .card-nav .share-card{min-width:48px}
+   .card-nav .back-card{color:var(--soft)}
+   .card-nav .copy-card,.card-nav .share-card{color:var(--mint)}
+   .card-nav .start-guide{color:var(--orange)}
+   .card-nav .copy-card:hover,.card-nav .start-guide:hover{text-decoration:underline}
+   .card-nav output:not(:empty){position:fixed;bottom:8%;left:50%;transform:translateX(-50%);background:var(--paper);color:var(--ink);border-radius:8px;padding:12px;z-index:5;text-align:center}
+   .card-nav output input{font-size:1rem;width:min(74vw,440px)}
+   @media(max-width:690px){
+    .card-nav{gap:2px;padding-inline:6px}
+    .card-nav div{gap:2px}
+    .card-nav button,.card-nav a{font-size:.875rem;padding-inline:5px}
+    .card-nav .language,.card-nav .offline{display:none}
+   }
+   @media(max-width:360px){.card-nav button,.card-nav a{font-size:.8125rem;padding-inline:3px}}
+   @media(max-height:460px){.card-nav{min-height:44px;padding-block:0}.card-nav a,.card-nav button{font-size:.82rem;min-height:44px}}
+  </style>
+ </head>
+ <body>
+  <nav class="card-nav" data-share-group data-url={url} data-subject={name} aria-label={en?'Interactive card options':'互动名片操作'}>
+   <a class="back-card" href={L('/cards/',lang)}>← {en?'All cards':'下载服务卡'}</a>
+   <div>
+    <a class="language" href={L(route,en?'zh':'en')}>{en?'中文':'EN'}</a>
+    <a class="offline" href={asset('/cards/Eric-AI-v4.html')} download="Eric-AI-v4.html">{en?'Offline HTML':'下载离线版'} ↓</a>
+    <button class="start-guide" type="button" hidden>{en?'Pilot guide (CN)':'三问选试点'}</button>
+    <button class="copy-card" type="button" data-copy-url hidden>{en?'Copy link':'复制链接'}</button>
+    <button class="share-card" type="button" data-forward hidden>{en?'Share':'转发'}</button>
+   </div>
+   <output role="status"></output>
+  </nav>
+  <div class="card-stage"><Fragment set:html={markup}/></div>
+  <script is:inline set:html={behavior}/>
+  <script>
+   import {bindCardSharing} from '../../lib/card-sharing';
+   bindCardSharing();
+   const action=document.querySelector<HTMLButtonElement>('.start-guide')!;
+   action.hidden=false;
+   action.onclick=()=>document.querySelector<HTMLButtonElement>('#try')!.click();
+   new ResizeObserver(()=>window.dispatchEvent(new Event('resize'))).observe(document.querySelector('.card-stage')!);
+  </script>
+ </body>
+</html>

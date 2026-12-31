@@ -41,7 +41,8 @@ const services = [
 ---
 <section class="section service-section" id="services" aria-labelledby="services-title">
   <div class="wrap">
-    <h2 id="services-title">{en ? 'What can I help you with?' : '选适合你的合作方式'}</h2>
+    <div class="section-head"><h2 id="services-title">{en ? 'Choose how we work together' : '按你的目标选合作方式'}</h2><a class="pilot-jump" href="#pilot">{en?"Get a pilot checklist":"三问选试点，生成清单"} ↓</a></div>
+    <p class="section-lead">{en?'Start with a task, the people doing it and one test for success.':'选一项正在做的工作，讲清谁在做、卡在哪里、怎样才算做对。'}</p>
     <div class="service-list">
       {services.map(service => {
         const [name, headline, body, proof, action] = service[lang];

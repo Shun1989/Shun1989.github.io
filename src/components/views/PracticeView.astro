@@ -61,7 +61,7 @@ const metadata = {
   <body>
     <main>
       <nav class="context-nav" aria-label={en ? 'Site navigation' : '站点导航'}>
-        <a href={L('/',lang)}><b>E/</b> {SITE.shortBrand[lang]}</a>
+        <a href={L('/',lang)}><b>E/</b> {en?SITE.personShort.en:SITE.personShort.zh}</a>
         <a class="back" href={L('/#films',lang)}>{en ? 'All demos' : '全部作品'}</a>
         <a id="change-lang" href={L(path,en?'zh':'en')} lang={en?'zh-CN':'en'}>{en ? '中文' : 'EN'}</a>
       </nav>
@@ -71,6 +71,10 @@ const metadata = {
         {next ? <a href={L(practiceLink(next.slug),lang)}>{en ? 'Next · ' : '下一件 · '}{next[lang][0]} →</a>
         : <a href={L('/#services',lang)}>{en ? 'Consulting and training' : '咨询与内训'} →</a>}
       </nav>
+      <details class="more-practice">
+        <summary>{en?'Choose a different exercise':'换一个任务试试'}</summary>
+        <div>{practice.filter(p=>p.slug!==item.slug).map(p=><a href={L(practiceLink(p.slug),lang)}>{p[lang][0]} ↗</a>)}</div>
+      </details>
     </main>
     <script is:inline set:html={'(()=>{\n'+part('js')+'\n})();'} />
     <script>

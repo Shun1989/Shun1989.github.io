@@ -1,0 +1,20 @@
+---
+import ExecutiveSample from './ExecutiveSample.astro';
+import { L,asset,type Lang } from '../lib/url';
+interface Props {lang:Lang}
+const {lang}=Astro.props; const en=lang==='en';
+---
+<section class="section learn-band" id="lesson" aria-label={en?'Executive workshop preview':'管理层实战试学'}>
+ <div class="wrap learn-grid">
+   <div class="lesson-intro">
+     <h2>{en?'Would you sign off on this AI brief?':'这份 AI 简报，'}{!en&&<span>你会签字吗？</span>}</h2>
+     <p>{en?'Sales, production and quality use different numbers. Try one decision from my workshop. Check the source before committing to a delivery date.':'生产报完工，质量还没全部放行。对照三份模拟周报，找出 AI 漏看的数字，再答复销售。'}</p>
+     <ol>{(en?['Draft a one-page brief','Check each claim against its source','Include human review in the pilot cost']:['把三份周报整理成一页简报','逐条核对关键结论的出处','把人工复核时间算入试点成本']).map(t=><li>{t}</li>)}</ol>
+     <div class="btn-row">
+      <a class="btn btn-primary" data-open-contact="training" data-topic-label={en?'AI for leaders':'企业家与管理者 AI 实战'} aria-haspopup="dialog" href={L('/courses/',lang)}>{en?'Plan a workshop':'咨询管理层内训'} →</a>
+      <a class="text-action" href={asset('/practice-files/executive/executive-workshop.pdf')} download>{en?'Course PDF (Chinese)':'下载一页课程单'} ↓</a>
+     </div>
+   </div>
+   <ExecutiveSample lang={lang} />
+ </div>
+</section>
