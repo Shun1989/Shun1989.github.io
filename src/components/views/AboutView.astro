@@ -33,6 +33,27 @@ const isEn = lang === 'en';
         </div>
       </div>
 
+      <div class="about-tracks" aria-label={isEn ? 'Ways to work together' : '快速合作入口'}>
+        <article class="about-track">
+          <span class="kicker">{isEn ? '01 · 1:1 COACHING' : '01 · 个人主推'}</span>
+          <h3>{isEn ? 'Executive & specialist 1:1 coaching' : '高管与业务专家 1 对 1 辅导'}</h3>
+          <p>{isEn ? 'Turn your domain rule into a reusable web or offline AI tool.' : '把你十几年积累的业务方法做成能持续迭代的 AI 工具。'}</p>
+          <a class="text-action" href={L('/#contact', lang)} data-open-contact="coaching" data-topic-label={isEn ? '1:1 coaching' : '高管与专家 1 对 1 辅导'} aria-haspopup="dialog">{isEn ? 'Book 1:1 coaching' : '预约 1 对 1'} →</a>
+        </article>
+        <article class="about-track">
+          <span class="kicker">{isEn ? '02 · COMMUNITY & PACK' : '02 · 社群与资料'}</span>
+          <h3>{isEn ? 'Automotive R&D Agent community' : '汽研 Agent 社群与免费资料'}</h3>
+          <p>{isEn ? 'Grab the free AI practice pack or join peers in 3 active AI groups.' : '先领公开实战资料包，或加入 3 个一线 AI 实战社群。'}</p>
+          <a class="text-action" href={L('/#community', lang)}>{isEn ? 'Free pack & community' : '领资料 · 进社群'} →</a>
+        </article>
+        <article class="about-track">
+          <span class="kicker">{isEn ? '03 · ENTERPRISE' : '03 · 企业合作'}</span>
+          <h3>{isEn ? 'AI pilots & 2-day enterprise course' : '企业 AI 试点与 2 天实战课'}</h3>
+          <p>{isEn ? 'Start with one verifiable pilot or connect PLM to technical service.' : '从第一个可验收试点起，或安排 2 天研发到服务实战课。'}</p>
+          <a class="text-action" href={L('/courses/#enterprise-ai-lifecycle', lang)}>{isEn ? 'View enterprise course' : '看 2 天实战课'} →</a>
+        </article>
+      </div>
+
       <h2 id="wechat" style="margin-bottom:var(--space-5)">{A.contactH}</h2>
       <div class="contact-grid" style="margin-bottom:var(--space-9)">
         <WeChatPanel lang={lang} />

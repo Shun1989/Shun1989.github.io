@@ -1,0 +1,54 @@
+---
+import { ANNUAL } from '../data/annual';
+import { SITE } from '../data/site';
+import { L, asset, type Lang } from '../lib/url';
+
+interface Props { lang: Lang; compact?: boolean; }
+const { lang, compact = false } = Astro.props;
+const A = ANNUAL[lang];
+const en = lang === 'en';
+const visibleItems = compact ? A.items.filter((item) => ['企业高管 1:1 辅导','企业研发 AI 落地','高校与行业培训演讲','executive 1:1 coaching','enterprise R&D rollout','talks and workshops'].includes(item.label)) : A.items;
+---
+<section class:list={['annual-report', compact && 'annual-report-compact', !compact && 'annual-report-full']} id={compact ? 'annual' : undefined} aria-labelledby={compact ? 'annual-title' : 'annual-page-title'}>
+  <div class="wrap">
+    <div class="annual-head">
+      <div>
+        <span class="annual-kicker">{A.eyebrow}</span>
+        {compact ? <h2 id="annual-title">{A.title}</h2> : <h1 id="annual-page-title">{A.title}</h1>}
+      </div>
+      <p>{A.lead}</p>
+    </div>
+    <div class="annual-breath" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="annual-metrics">
+      {visibleItems.map(item => <a class={`annual-metric annual-${item.tone}`} href={L(item.href, lang)}>
+        <strong>{item.value}</strong><span>{item.label}</span><p>{item.detail}</p><em>{en ? 'Explore' : '查看相关内容'} ↗</em>
+      </a>)}
+    </div>
+    {compact ? <div class="annual-bottom"><p>{A.note}</p><a class="more-link" href={L('/annual-2026/', lang)}>{A.cta} →</a></div> : <>
+      <div class="annual-gallery">
+        <figure><img src={asset('/images/training-motor-session.webp')} alt={A.galleryAlt[0]} width="1360" height="765" loading="lazy" /><figcaption>{A.galleryAlt[0]}</figcaption></figure>
+        <figure><img src={asset('/images/enterprise-ai-stage.webp')} alt={A.galleryAlt[1]} width="1360" height="765" loading="lazy" /><figcaption>{A.galleryAlt[1]}</figcaption></figure>
+      </div>
+      <div class="annual-detail-grid">
+        {A.details.map((detail, index) => <article class={`annual-detail annual-detail-${index + 1}`}>
+          <span>{String(index + 1).padStart(2, '0')}</span><h2>{detail.title}</h2><strong>{detail.lead}</strong>
+          <ul>{detail.bullets.map(bullet => <li>{bullet}</li>)}</ul>
+          <a href={L(detail.href, lang)}>{detail.linkLabel} →</a>
+        </article>)}
+      </div>
+      <div class="annual-cta-band">
+        <div>
+          <span class="annual-kicker">{en ? 'NEXT STEP' : '下一步合作'}</span>
+          <h2>{en ? 'Want to turn one workflow into your own AI capability?' : '想聊聊 1 对 1 辅导、企业试点或 2 天实战课？'}</h2>
+          <p>{en ? 'Start with one concrete task or join the community with the free practice pack first.' : '带着一项具体工作直接交流，或先领免费实战资料、加入汽研 Agent 社群。'}</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href={`mailto:${SITE.contacts.businessEmail}`} data-open-contact="coaching" data-topic-label={en ? '2026 AI application report inquiry' : '2026 AI 应用总结 · 预约沟通'} aria-haspopup="dialog">{en ? 'Book 1:1 or consulting' : '预约 1 对 1 / 聊合作'} →</a>
+          <a class="btn btn-ghost" href={L('/courses/#enterprise-ai-lifecycle', lang)}>{en ? '2-day flagship course' : '看 2 天实战课'}</a>
+          <a class="text-action" href={L('/links/#free', lang)}>{en ? 'Free practice pack' : '免费实战资料'} ↗</a>
+        </div>
+      </div>
+      <p class="annual-note">{A.note}</p>
+    </>}
+  </div>
+</section>

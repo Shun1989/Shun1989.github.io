@@ -1,0 +1,27 @@
+---
+import { L, type Lang } from '../lib/url';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const en = lang === 'en';
+const steps = en ? [
+  ['01', 'Name the work', 'Who does it, and which step costs the most time?'],
+  ['02', 'Bring one sample', 'A sanitized input and the approved result are enough.'],
+  ['03', 'Agree the pass', 'Choose the pilot target, reviewer and acceptance rule.'],
+  ['04', 'Leave with an artifact', 'A reusable tool, checklist, runbook or course output.'],
+] : [
+  ['01', '说清一项工作', '谁在做，哪一步最费时间，先把任务说具体。'],
+  ['02', '带一份脱敏样本', '一份输入材料和人工确认结果，就可以开始。'],
+  ['03', '先约定怎样算通过', '一起定试点目标、复核人和验收方式。'],
+  ['04', '带走可复用成果', '工具、清单、RunBook 或课程产出，不停在听懂。'],
+];
+---
+<section class="section cooperation-flow" id="start" aria-labelledby="cooperation-title">
+  <div class="wrap">
+    <div class="section-head"><h2 id="cooperation-title">{en ? 'A low-friction way to start' : '第一次沟通，不需要准备完整需求书'}</h2><a class="pilot-jump" href="#pilot">{en ? 'Generate a pilot checklist' : '生成试点清单'} ↓</a></div>
+    <p class="section-lead">{en ? 'Bring one concrete task. We turn it into a testable next step before discussing a larger rollout.' : '先带着一个具体任务来，把它变成可验证的下一步，再决定是否扩大合作。'}</p>
+    <ol class="cooperation-steps">
+      {steps.map(([num, title, body]) => <li><span>{num}</span><div><h3>{title}</h3><p>{body}</p></div></li>)}
+    </ol>
+    <div class="btn-row cooperation-actions"><a class="btn btn-primary" href="#pilot">{en ? 'Get the checklist' : '获取企业 AI 试点清单'} →</a><a class="btn btn-ghost" href="#contact">{en ? 'Bring a task to discuss' : '带着任务聊需求'} →</a></div>
+  </div>
+</section>

@@ -1,0 +1,83 @@
+---
+import { SITE } from '../data/site';
+import { t } from '../data/i18n';
+import { L, asset, type Lang } from '../lib/url';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const en = lang === 'en';
+const u = t(lang);
+const free = SITE.freeResources[0];
+---
+<section class="section community-hub" id="community" aria-labelledby="community-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="kicker">{en ? 'COMMUNITY & FREE PRACTICE PACK' : '私域社群与免费实战资料'}</span>
+        <h2 id="community-title">{en ? 'Start free: grab the practice pack or join the community' : '先领公开实战资料，或加入同行 AI 社群'}</h2>
+      </div>
+      <a class="more-link" href={L('/links/#free', lang)}>{en ? 'All open resources' : '查看全部公开资源'} →</a>
+    </div>
+    <p class="section-lead">
+      {en
+        ? 'Not ready for consulting or coaching yet? Download my open AI practice pack, follow ongoing engineering notes, or join peers building real R&D agents.'
+        : '还没到立项或报名那一步？可以先直接领取我的公开实战资料、关注公众号，或者加入汽车与制造业 AI 实战社群长期交流。'}
+    </p>
+    <div class="community-grid">
+      <article class="community-card community-card-pack">
+        <div class="community-card-head">
+          <span class="community-tag">{en ? 'FREE · DIRECT DOWNLOAD' : '免费公开 · 直接领取'}</span>
+          <span class="community-meta">{en ? free.hostEn : free.host}</span>
+        </div>
+        <h3>{en ? free.titleEn : free.title}</h3>
+        <p>{en ? 'Practical AI templates, workshop prompts and real-world workflows. Copy the code and download directly, no form required.' : '公开分享的 AI 实战资料、常用提示词与工作流参考。不用填表也不用集赞，复制提取码直接领取。'}</p>
+        <div class="community-code-box">
+          <span>{en ? 'Extraction code' : '提取码'}</span>
+          <button class="copy-btn" type="button" data-copy={free.code} aria-label={`${u.copyCode} ${free.code}`}>{free.code}</button>
+        </div>
+        <div class="community-card-foot">
+          <a class="btn btn-primary" href={free.url} rel="noopener noreferrer" target="_blank">{en ? 'Open on Baidu Netdisk' : '前往网盘直接领取'} ↗</a>
+        </div>
+      </article>
+
+      <article class="community-card community-card-group">
+        <div class="community-card-head">
+          <span class="community-tag">{en ? '3 AI COMMUNITIES' : '3 个 AI 实战社群'}</span>
+          <span class="community-meta">{en ? 'Community host' : '社区主理人'}</span>
+        </div>
+        <h3>{SITE.profile[lang].community}</h3>
+        <p>{en ? 'I host three focused AI communities for automotive R&D and manufacturing practitioners, sharing verified agent workflows plus Tencent WorkBuddy and Feishu AI practices.' : '运营三个不同方向的 AI 社群，聚焦汽车研发、制造业务流程和 Agent 落地实践，并同步分享腾讯 WorkBuddy 与飞书 AI 生态实战经验。'}</p>
+        <ul class="community-bullets">
+          <li>{en ? 'Real R&D and quality workflow teardowns' : '真实研发、质量与业务流程拆解'}</li>
+          <li>{en ? 'Tool selection, acceptance checks and Q&A' : '工具选型、复核方法与同行答疑'}</li>
+          <li>{en ? 'Open sites: autodevai.cn and AI tools directory' : '配套开放汽研 Agent 社区站与工具导航'}</li>
+        </ul>
+        <div class="community-card-foot">
+          <a class="btn btn-ghost" href={`mailto:${SITE.contacts.personalEmail}`} data-open-contact="community" data-topic-label={SITE.profile[lang].community} aria-haspopup="dialog">{en ? 'Request to join' : '加微信申请进群'} →</a>
+          <a class="community-text-link" href="https://autodevai.cn" target="_blank" rel="noopener">{en ? 'Visit autodevai.cn' : '访问社区站'} ↗</a>
+        </div>
+      </article>
+
+      <article class="community-card community-card-gzh">
+        <div class="community-card-head">
+          <span class="community-tag">{en ? 'WECHAT OFFICIAL ACCOUNT' : '公众号持续更新'}</span>
+          <span class="community-meta">WeChat</span>
+        </div>
+        <h3>{SITE.contacts.gzh}</h3>
+        <p>{en ? 'Deep dives on 8D review, NVH spectra, CAD/PLM workflows and open-source Orange Book teardowns.' : '持续更新 8D 复核、NVH 频谱、CAD 与 PLM 工作流实战，以及 8 本开源橙皮书拆解。'}</p>
+        <div class="community-qr-row">
+          <a class="community-qr-thumb" href={asset('/images/wechat-gzh.png')} data-view="official" data-title={en ? 'Official Account' : '公众号 · Eric的数字花园'} aria-haspopup="dialog" aria-label={en ? 'Enlarge Official Account QR code' : '放大公众号二维码'}>
+            <img src={asset('/images/wechat-gzh.png')} alt={en ? 'WeChat Official Account QR code' : 'Eric的数字花园公众号二维码'} width="430" height="430" loading="lazy" />
+          </a>
+          <div class="community-qr-copy">
+            <strong>{en ? 'Scan to follow' : '微信扫一扫关注'}</strong>
+            <span>{en ? 'Tap QR code to enlarge, or add Eric directly on WeChat.' : '点击二维码可放大，也可直接加个人微信交流。'}</span>
+            <button class="copy-btn" type="button" data-copy={SITE.contacts.wechatId} aria-label={u.copyWechat}>
+              {en ? 'Copy WeChat: ' : '复制微信号：'}{SITE.contacts.wechatId}
+            </button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

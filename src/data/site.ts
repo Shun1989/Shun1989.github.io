@@ -25,8 +25,8 @@ export const SITE = {
   personShort: { zh: '郭玉铜', en: 'Guo Yutong (Eric)' },
   url: 'https://shun1989.github.io',
   description: {
-    zh: '郭玉铜（Eric），' + profile.zh.position + '，' + profile.zh.mentor + '，' + profile.zh.degree + '。' + profile.zh.role + '，拥有 ' + experience.zh + '，专注' + focus.zh + '。提供制造业 AI 落地咨询、管理层实战课、研发团队内训、业务专家一对一辅导和主题演讲。',
-    en: 'Eric Guo · ' + positions.en + '. ' + profile.en.degree + '. ' + profile.en.role + ' with ' + experience.en + '. Manufacturing AI consulting, executive workshops, R&D training, 1:1 coaching and talks.',
+    zh: '郭玉铜（Eric），' + profile.zh.position + '，' + profile.zh.mentor + '，' + profile.zh.community + '。' + profile.zh.role + '，拥有 ' + experience.zh + '，专注' + focus.zh + '。提供制造业 AI 落地咨询、管理层实战课、研发团队内训、业务专家一对一辅导和主题演讲。',
+    en: 'Eric Guo · ' + positions.en + '. ' + profile.en.community + '. ' + profile.en.role + ' with ' + experience.en + '. Manufacturing AI consulting, executive workshops, R&D training, 1:1 coaching and talks.',
   },
   snapshotDate: '2026-12-27',
   snapshot: [
@@ -69,6 +69,7 @@ export const SITE = {
     { name: 'AI 工具导航', nameEn: 'AI Tools Directory', url: 'https://qiyanagent.cn', desc: '按用途整理的 AI 工具与资源索引。', descEn: 'A curated index of AI tools organized by task.' },
     { name: '汽研 Agent 社区', nameEn: 'AutoDevAI Community', url: 'https://autodevai.cn', desc: '面向汽车研发人员的 AI 应用交流站。', descEn: 'A community for engineers applying AI in automotive R&D.' },
   ],
+  annualReport: { zh: '/annual-2026/', en: '/en/annual-2026/' },
   videos: [
     {
       title: 'SOLIDWORKS 实操 · 从需求到可编辑的安装板',
@@ -92,6 +93,7 @@ export const SITE = {
     { label: '互动作品', labelEn: 'Demos', href: '/#films' },
     { label: '落地案例', labelEn: 'Cases', href: '/works/' },
     { label: '课程', labelEn: 'Courses', href: '/courses/' },
+    { label: '2026 AI 总结', labelEn: '2026 AI report', href: '/annual-2026/' },
     { label: '演讲', labelEn: 'Talks', href: '/talks/' },
     { label: '实验室', labelEn: 'Lab', href: '/lab/' },
     { label: '关于我', labelEn: 'About', href: '/about/' },

@@ -1,0 +1,136 @@
+---
+import { SITE } from '../data/site';
+import { L, type Lang } from '../lib/url';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const en = lang === 'en';
+
+const roles = en ? [
+  {
+    num: '01',
+    tone: 'accent',
+    badge: 'POPULAR · PERSONAL',
+    who: 'Executives & domain experts',
+    need: 'Turn years of judgment into your own AI tools via 1:1 coaching',
+    proof: '10+ manufacturing executives coached · 10+ web tools built by learners',
+    primary: { label: 'Book 1:1 coaching', href: `mailto:${SITE.contacts.businessEmail}`, contact: 'coaching' },
+    secondary: { label: 'See fourth quadrant', href: '#quadrant' },
+  },
+  {
+    num: '02',
+    tone: 'cyan',
+    badge: 'FREE START · COMMUNITY',
+    who: 'Practitioners & peers',
+    need: 'Download the free AI practice pack and join active R&D Agent groups',
+    proof: '3 AI communities · Host of Automotive R&D Agent Chinese Community',
+    primary: { label: 'Get free pack & community', href: '#community' },
+    secondary: { label: 'Try 6 live demos', href: '#films' },
+  },
+  {
+    num: '03',
+    tone: 'accent-soft',
+    badge: 'ENTERPRISE · B2B',
+    who: 'Owners & R&D leaders',
+    need: 'Pick your first verifiable AI pilot or book the 2-day enterprise workshop',
+    proof: 'Guided R&D AI rollout for a RMB 20B+ manufacturer (anonymized)',
+    primary: { label: 'Pilots & 2-day workshop', href: '#services' },
+    secondary: { label: '3-question pilot guide', href: '#pilot' },
+  },
+  {
+    num: '04',
+    tone: 'steel',
+    badge: 'EVENTS · TALKS',
+    who: 'Universities & summit hosts',
+    need: 'Book a keynote or hands-on talk with a live requirements-to-CAD demo',
+    proof: '10+ sessions at SJTU, Beihang, CATARC and industry summits',
+    primary: { label: 'Open speaker kit', href: L('/talks/#speaker-kit', lang) },
+    secondary: { label: 'Invite to speak', href: `mailto:${SITE.contacts.businessEmail}`, contact: 'speaking', topic: 'Keynote or hands-on talk' },
+  },
+] : [
+  {
+    num: '01',
+    tone: 'accent',
+    badge: '主推 · 个人变现与提效',
+    who: '高管与资深业务专家',
+    need: '1 对 1 辅导，把你十几年积累的业务判断做成自己的 AI 工具',
+    proof: '已辅导十余位制造企业高管 · 学员做出 10+ 网页版工具',
+    primary: { label: '预约 1 对 1 辅导', href: `mailto:${SITE.contacts.businessEmail}`, contact: 'coaching' },
+    secondary: { label: '先看第四象限方法', href: '#quadrant' },
+  },
+  {
+    num: '02',
+    tone: 'cyan',
+    badge: '零门槛 · 资料与社群',
+    who: '想先学先看的同行',
+    need: '免费领《Eric的AI实战》资料包，加入汽车与制造 AI 实战社群',
+    proof: '3 个 AI 社群持续交流 · 汽研 Agent 中文社区主理人',
+    primary: { label: '领免费资料 · 进社群', href: '#community' },
+    secondary: { label: '先试 6 件互动作品', href: '#films' },
+  },
+  {
+    num: '03',
+    tone: 'accent-soft',
+    badge: '企业落地 · B2B',
+    who: '企业主与研发负责人',
+    need: '找到第一个可验收的 AI 试点，或安排 2 天研发到服务实战内训',
+    proof: '辅导 200 亿+制造企业完成研发 AI 化落地（公开脱敏）',
+    primary: { label: '看试点与 2 天实战课', href: '#services' },
+    secondary: { label: '三问生成试点清单', href: '#pilot' },
+  },
+  {
+    num: '04',
+    tone: 'steel',
+    badge: '演讲邀约 · 活动',
+    who: '高校与行业峰会主办方',
+    need: '预约一场带真实研发系统现场演示的主题演讲或公开实战课',
+    proof: '上海交大、北航、中汽研与研发降本峰会十余场分享',
+    primary: { label: '打开主办方资料包', href: L('/talks/#speaker-kit', lang) },
+    secondary: { label: '直接沟通档期', href: `mailto:${SITE.contacts.businessEmail}`, contact: 'speaking', topic: '主题演讲与公开分享' },
+  },
+];
+---
+<section class="section role-router" id="roles" aria-labelledby="roles-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="kicker">{en ? 'START BY ROLE' : '按身份快速直达'}</span>
+        <h2 id="roles-title">{en ? 'Choose the path that fits your goal' : '先选你的角色，30 秒找到对应入口'}</h2>
+      </div>
+      <a class="pilot-jump" href="#pilot">{en ? 'Or use the 3-question guide' : '拿不准？用三问清单自测'} ↓</a>
+    </div>
+    <div class="role-grid">
+      {roles.map(role => (
+        <article class={`role-card role-${role.tone}`}>
+          <div class="role-top">
+            <span class="role-num">{role.num}</span>
+            <span class="role-badge">{role.badge}</span>
+          </div>
+          <h3>{role.who}</h3>
+          <p class="role-need">{role.need}</p>
+          <p class="role-proof">{role.proof}</p>
+          <div class="role-actions">
+            <a
+              class={role.tone === 'accent' ? 'btn btn-primary' : 'btn btn-ghost'}
+              href={role.primary.href}
+              data-open-contact={role.primary.contact}
+              data-topic-label={role.primary.topic}
+              aria-haspopup={role.primary.contact ? 'dialog' : undefined}
+            >
+              {role.primary.label} →
+            </a>
+            <a
+              class="role-sub"
+              href={role.secondary.href}
+              data-open-contact={role.secondary.contact}
+              data-topic-label={role.secondary.topic}
+              aria-haspopup={role.secondary.contact ? 'dialog' : undefined}
+            >
+              {role.secondary.label}
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

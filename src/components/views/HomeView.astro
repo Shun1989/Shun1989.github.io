@@ -2,16 +2,22 @@
 import AiExamples from '../AiExamples.astro';
 import PracticeShelf from '../PracticeShelf.astro';
 import HeroStage from '../HeroStage.astro';
+import RoleRouter from '../RoleRouter.astro';
+import CommunityHub from '../CommunityHub.astro';
 import WorkshopIntro from '../WorkshopIntro.astro';
 import ContactStart from '../ContactStart.astro';
 import Base from '../../layouts/Base.astro';
 import PilotGuide from '../PilotGuide.astro';
 import RotorReview from '../RotorReview.astro';
 import Services from '../Services.astro';
+import SummitProof from '../SummitProof.astro';
 import WeChatPanel from '../WeChatPanel.astro';
 import LabList from '../LabList.astro';
 import ProductAnatomy from '../ProductAnatomy.astro';
 import VideoShowcase from '../VideoShowcase.astro';
+import AnnualReport from '../AnnualReport.astro';
+import CooperationFlow from '../CooperationFlow.astro';
+import BuyerQuestions from '../BuyerQuestions.astro';
 import { SITE } from '../../data/site';
 import { HOME, t } from '../../data/i18n';
 import { LAB_HOME, QUADRANT, TEAM } from '../../data/lab';
@@ -30,7 +36,7 @@ const en = lang === 'en';
 const labHref = (slug: string) => slug === 'drawing' ? '/lab/#drawing-check' : `/lab/${slug}/`;
 const picked = ['8d-report-tracking-table', 'dvpr-issue-classification', 'nvh-spectrum-peak-detection', 'test-report-auto-archive'];
 const articles = (await getCollection(en ? 'articlesEn' : 'articles'))
-  .filter(a => picked.includes(a.id)).sort((a,b) => picked.indexOf(a.id) - picked.indexOf(b.id));
+  .filter(a => picked.includes(a.id)).sort((a, b) => picked.indexOf(a.id) - picked.indexOf(b.id));
 const resources = [
   [books.length, H.books, '/books/', 'Claude Code · Codex · Harness Engineering'],
   [projects.length, H.projects, '/projects/', en ? 'Jiyan Workbench · AutoAcoustics Pro · WorkBuddy' : '机研工作台 · AutoAcoustics Pro · WorkBuddy'],
@@ -39,102 +45,15 @@ const resources = [
 ---
 <Base title={H.title} description={SITE.description[lang]} lang={lang}>
 
+  <!-- Beat 1: Flagship Authority Hero + 4-Metric Proof Bar -->
   <HeroStage lang={lang} />
   <VideoShowcase lang={lang} />
-  <PracticeShelf lang={lang} />
-  <WorkshopIntro lang={lang} />
-  <Services lang={lang} />
-  <PilotGuide lang={lang} />
 
-  <section class="section" id="work">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>{H.work}</h2>
-        <a class="more-link" href={L('/works/',lang)}>{H.all} ({works.length}) →</a>
-      </div>
-      <div class="field-layout">
-        <article class="field-feature">
-          <a href={L('/talks/2026-12-26-cost-reduction-summit/',lang)}>
-            <img src={asset('/images/summit-stage.webp')} alt={H.photo} width="1200" height="738" loading="lazy" />
-            <p class="field-meta">{H.location}</p>
-            <h3>{H.talk}</h3>
-          </a>
-          <p>{H.story}</p>
-          <div class="intro-links">
-            <a href={L('/talks/2026-12-26-cost-reduction-summit/',lang)}>{H.talkLink} →</a>
-            <a href={SITE.evidenceUrl} target="_blank" rel="noopener">{H.evidence} ↗</a>
-          </div>
-        </article>
-        <div class="case-list">
-          {H.cases.map(([slug,category,title,summary]) => (
-            <a class="case-row" href={L(`/works/${slug}/`,lang)}>
-              <span>{category}</span>
-              <h3>{title}</h3>
-              <p>{summary}</p>
-              <span aria-hidden="true">→</span>
-            </a>
-          ))}
-        </div>
-      </div>
-      <div class="intro-links proof-links">
-        <a href={L('/talks/#speaker-kit',lang)}>{en?'Speaker kit':'下载讲师资料'} ↗</a>
-        <a href="#models">{en ? 'Three CAD assemblies and exploded views' : '三组整机与爆炸图'} ↓</a>
-        <a href={L('/evidence/#openai',lang)}>OpenAI Academy · {en ? '3 certificates and 14 badges' : '3 张结业证书与 14 枚徽章'} ↗</a>
-        <a href={L('/evidence/#academy',lang)}>Claude Academy · {en ? '12 badges' : '12 枚徽章'} ↗</a>
-      </div>
-    </div>
-  </section>
+  <!-- Beat 2: 4-Role Instant Visitor Router -->
+  <RoleRouter lang={lang} />
 
-  <section class="section" id="contact">
-    <div class="wrap field-layout">
-      <ContactStart lang={lang} />
-      <div>
-        <WeChatPanel lang={lang} />
-        <a class="contact-mail" href={`mailto:${SITE.contacts.businessEmail}`}>{SITE.contacts.businessEmail}</a>
-      </div>
-    </div>
-  </section>
-  <section class="section models-section">
-    <div class="wrap">
-      <RotorReview lang={lang} />
-      <div class="section-head">
-        <h2>{en ? 'Inspect the assemblies' : '拆开看，研发细节在哪里？'}</h2>
-        <a class="text-action" href="#lab">{en ? 'Engineering exercises' : '进入工程练习'} ↓</a>
-      </div>
-      <ProductAnatomy lang={lang} />
-      <details class="model-checks team" id="team">
-        <summary>{Team.title}</summary>
-      <p class="section-lead">{Team.lead} <a href="#quadrant">{H.quadrant} ↓</a></p>
-      <div class="table-wrap">
-        <table class="team-table">
-          <thead><tr>{Team.head.map(head => <th scope="col">{head}</th>)}<th scope="col"><span class="visually-hidden">{Team.try}</span></th></tr></thead>
-          <tbody>
-            {Team.rows.map(([work, owner, ai, check, slug]) => (
-              <tr>
-                <th scope="row">{work}</th><td>{owner}</td><td>{ai}</td><td>{check}</td>
-                <td>{slug && <a href={L(labHref(slug), lang)} aria-label={`${Team.try}, ${work}`}>{Team.try} →</a>}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      </details>
-    </div>
-  </section>
-
-  <section class="section lab-home" id="lab">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>{Lab.title}</h2>
-        <a class="more-link" href={L('/lab/', lang)}>{Lab.all} →</a>
-      </div>
-      <p class="section-lead">{Lab.lead}</p>
-      <LabList lang={lang} />
-      <details class="model-checks extra-examples"><summary>{en ? "Try three more AI review examples" : "再看三个 AI 初判与人工复核样例"}</summary><AiExamples lang={lang} /></details>
-    </div>
-  </section>
-
-  <section class="section quadrant" id="quadrant">
+  <!-- Beat 3: Flagship Engine 1 — Executive & Domain Expert 1:1 Coaching (Fourth Quadrant Promoted) -->
+  <section class="section quadrant coaching-spotlight" id="quadrant" aria-labelledby="quadrant-title">
     <div class="wrap quadrant-layout">
       <figure class="quadrant-figure">
         <div class="quadrant-image">
@@ -148,8 +67,13 @@ const resources = [
         <figcaption><strong>{Quad.target}</strong> {Quad.caption}</figcaption>
       </figure>
       <div class="quadrant-copy">
-        <h2>{Quad.title}</h2>
+        <span class="kicker">{en ? 'FLAGSHIP · 1:1 EXECUTIVE & EXPERT COACHING' : '主推 · 高管与资深业务专家 1 对 1 辅导'}</span>
+        <h2 id="quadrant-title">{Quad.title}</h2>
         <p class="section-lead">{Quad.lead}</p>
+        <div class="coaching-proof-bar">
+          <span><strong>{en ? '10+ manufacturing executives' : '已辅导十余位制造高管'}</strong>{en ? 'across automotive parts, appliances and industrial teams' : '覆盖汽车零部件、家电、小家电等行业'}</span>
+          <span><strong>{en ? '10+ real web tools' : '学员亲手做出 10+ 网页工具'}</strong>{en ? 'from one domain rule to tool brief, prototype and test cases' : '从一条规则到工具需求单、最小原型与可复测算例'}</span>
+        </div>
         <ul class="quadrant-cells">
           {Quad.cells.map(([position, who, result], index) => (
             <li data-target={index === 3 ? '' : undefined}>
@@ -160,22 +84,96 @@ const resources = [
           ))}
         </ul>
         <p class="quadrant-statement">{Quad.statement}</p>
-        <a class="quadrant-case" href={L('/practice/coaching/', lang)}>{Quad.example} →</a>
         <ol class="quadrant-steps">{Quad.steps.map(step => <li>{step}</li>)}</ol>
         <div class="btn-row">
-          <a class="btn btn-primary" href={`mailto:${SITE.contacts.businessEmail}?subject=${encodeURIComponent(en ? 'Expert coaching' : '专家辅导')}`} data-open-contact="coaching" aria-haspopup="dialog">{en ? 'Discuss expert coaching' : '咨询专家辅导'}</a>
-          <a class="btn btn-ghost" href={L('/courses/', lang)}>{Quad.courses} →</a>
+          <a class="btn btn-primary" href={`mailto:${SITE.contacts.businessEmail}?subject=${encodeURIComponent(en ? '1:1 coaching' : '高管与专家 1 对 1 辅导')}`} data-open-contact="coaching" aria-haspopup="dialog">{en ? 'Book 1:1 coaching' : '预约 1 对 1 辅导'} →</a>
+          <a class="btn btn-ghost" href={L('/practice/coaching/', lang)}>{en ? 'Try the 1:1 coaching case' : '试做专家辅导案例'} ↗</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="library">
+  <!-- Beat 4: Flagship Engine 2 — Private-Domain Community & Free Practice Pack Hub -->
+  <CommunityHub lang={lang} />
+
+  <!-- Beat 5: Enterprise High-Ticket Services (2 Flagships + 4 Secondary) -->
+  <Services lang={lang} />
+
+  <!-- Beat 6: Deduplicated Social Proof (2026 Annual Proof + Summit Proof & Selected Cases) -->
+  <AnnualReport lang={lang} compact />
+  <SummitProof lang={lang} />
+
+  <!-- Beat 7: Interactive Proof & Engineering Depth (Demos + Executive Sample + CAD/Lab) -->
+  <PracticeShelf lang={lang} />
+  <WorkshopIntro lang={lang} />
+
+  <section class="section models-section" id="engineering-depth">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker">{en ? 'ENGINEERING DEPTH · BROWSER-SIDE VERIFICATION' : '工程硬核验证 · 全部在浏览器本地运行'}</span>
+          <h2>{en ? 'Inspect real assemblies and catch what AI misses' : '拆开装配体，看 AI 容易漏掉的工程细节'}</h2>
+        </div>
+        <a class="more-link" href={L('/lab/', lang)}>{Lab.all} →</a>
+      </div>
+      <RotorReview lang={lang} />
+      <details class="model-checks models-drawer" id="models-drawer">
+        <summary>{en ? 'Expand 3 SOLIDWORKS assemblies & exploded views (Actuator · Tailgate strut · DC motor)' : '展开三组整机与爆炸图（五级执行器 · 电动尾门撑杆 · 直流永磁电机）'}</summary>
+        <div class="models-drawer-body">
+          <ProductAnatomy lang={lang} />
+        </div>
+      </details>
+      <details class="model-checks team" id="team">
+        <summary>{Team.title}</summary>
+        <p class="section-lead">{Team.lead} <a href="#quadrant">{H.quadrant} ↑</a></p>
+        <div class="table-wrap">
+          <table class="team-table">
+            <thead><tr>{Team.head.map(head => <th scope="col">{head}</th>)}<th scope="col"><span class="visually-hidden">{Team.try}</span></th></tr></thead>
+            <tbody>
+              {Team.rows.map(([work, owner, ai, check, slug]) => (
+                <tr>
+                  <th scope="row">{work}</th><td>{owner}</td><td>{ai}</td><td>{check}</td>
+                  <td>{slug && <a href={L(labHref(slug), lang)} aria-label={`${Team.try}, ${work}`}>{Team.try} →</a>}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <div class="lab-home-block" id="lab">
+        <div class="proof-cases-head">
+          <h3>{Lab.title}</h3>
+          <a class="more-link" href={L('/lab/', lang)}>{Lab.all} →</a>
+        </div>
+        <p class="section-lead">{Lab.lead}</p>
+        <LabList lang={lang} />
+        <details class="model-checks extra-examples"><summary>{en ? 'Try three more AI review examples' : '再看三个 AI 初判与人工复核样例'}</summary><AiExamples lang={lang} /></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Beat 8: Low-Friction Start + 3-Question Self-Check + Objection Handling -->
+  <CooperationFlow lang={lang} />
+  <PilotGuide lang={lang} />
+  <BuyerQuestions lang={lang} />
+
+  <!-- Beat 9: Golden Conversion Finale + Clean Reading Index -->
+  <section class="section contact-finale" id="contact">
+    <div class="wrap field-layout">
+      <ContactStart lang={lang} />
+      <div>
+        <WeChatPanel lang={lang} />
+        <a class="contact-mail" href={`mailto:${SITE.contacts.businessEmail}`}>{SITE.contacts.businessEmail}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section library-section" id="library">
     <div class="wrap field-layout">
       <div>
         <h2>{H.reading}</h2>
-        {articles.map(({data, id}) => (
-          <a class="note-row" href={L(`/articles/${id}/`,lang)}>
+        {articles.map(({ data, id }) => (
+          <a class="note-row" href={L(`/articles/${id}/`, lang)}>
             <span>{data.category} · {data.minutes} {u.minutesRead}</span>
             <strong>{data.title}</strong>
           </a>
@@ -184,22 +182,20 @@ const resources = [
       </div>
       <div>
         <h2>{H.open}</h2>
-        {resources.map(([count,title,href,desc]) => (
-          <a class="note-row resource-row" href={L(String(href),lang)}>
+        {resources.map(([count, title, href, desc]) => (
+          <a class="note-row resource-row" href={L(String(href), lang)}>
             <strong>{count} {title} →</strong><span>{desc}</span>
           </a>
         ))}
-        <div class="intro-links"><a href={L('/links/#free',lang)}>{H.free} →</a><a href={SITE.contacts.github} target="_blank" rel="noopener">GitHub ↗</a><a href={SITE.contacts.x} target="_blank" rel="noopener">X ↗</a></div>
+        <div class="intro-links">
+          <a href={L('/links/#free', lang)}>{H.free} →</a>
+          <a href={SITE.contacts.github} target="_blank" rel="noopener">GitHub ↗</a>
+          <a href={SITE.contacts.x} target="_blank" rel="noopener">X ↗</a>
+          <a href={L('/evidence/', lang)}>{H.sources} →</a>
+        </div>
       </div>
     </div>
-    <div class="wrap">
-      <div class="inventory">
-        <span>{SITE.snapshotDate}</span>
-        {SITE.snapshot.map(s => <span><b>{s.value}</b> {en ? s.labelEn : s.label}</span>)}
-        <a href={L('/evidence/',lang)}>{H.sources} →</a>
-      </div>
-    </div>
-    <div class="wrap">
+    <div class="wrap library-links-wrap">
       <div class="inventory">
         <span>{u.friends}</span>
         {SITE.friends.map(friend => <a href={friend.url} rel="friend noopener" target="_blank">{friend.name} ↗</a>)}
@@ -211,4 +207,22 @@ const resources = [
     </div>
   </section>
 
+  <nav class="mobile-cta" aria-label={en ? 'Quick actions' : '快速联系'}>
+    <a href="#roles">{en ? 'Pick your path' : '按身份选路'}</a>
+    <a href="#contact" data-open-contact="coaching" aria-haspopup="dialog">{en ? 'Add WeChat' : '加微信 / 预约'}</a>
+  </nav>
+
 </Base>
+<script>
+  const modelsDrawer = document.getElementById('models-drawer') as HTMLDetailsElement | null;
+  function openModelsDrawer() {
+    if (modelsDrawer && !modelsDrawer.open) modelsDrawer.open = true;
+  }
+  if (location.hash === '#models') openModelsDrawer();
+  window.addEventListener('hashchange', () => {
+    if (location.hash === '#models') openModelsDrawer();
+  });
+  document.querySelectorAll('a[href="#models"], .sales-visual').forEach(el => {
+    el.addEventListener('click', openModelsDrawer);
+  });
+</script>

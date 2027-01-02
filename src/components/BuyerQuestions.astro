@@ -1,0 +1,61 @@
+---
+import { type Lang } from '../lib/url';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const en = lang === 'en';
+
+const questions = en ? [
+  [
+    'I do not write code. Can 1:1 coaching still help me build a tool?',
+    'Yes. We start with one rule and one real calculation you already know well. I help you set up the AI agent workflow and test cases so you leave with a working web or offline tool.',
+  ],
+  [
+    'My team has no AI background. Can we still run a pilot?',
+    'Yes. Start with one repeated, checkable task that already has an approved human reference result. We verify on sanitized samples before discussing scale.',
+  ],
+  [
+    'Do I need to share raw client files or CAD geometry first?',
+    'No. The first conversation only needs a sanitized scenario, sample structure and your pass criteria. Never send internal drawings, passwords or keys.',
+  ],
+  [
+    'Can 1:1 coaching, workshops and enterprise pilots be combined?',
+    'Yes. Many clients start with an executive session or 1:1 scoping, confirm one clear pilot, and then combine team training with tool rollout and acceptance.',
+  ],
+] : [
+  [
+    '我不会写代码，参加 1 对 1 辅导真的能做出自己的工具吗？',
+    '可以。你只需要带着一条最熟的业务规则和参考算例来。我带你配好 AI Agent 与开发流程，从最小可用的网页版或本地工具做起，不要求编程基础。',
+  ],
+  [
+    '团队目前没有 AI 基础，也可以直接做试点吗？',
+    '可以。先挑一项重复、可核对、手头有人工参考结果的任务起步，用脱敏样本跑完一轮验收，再看要不要扩大。',
+  ],
+  [
+    '第一次沟通需要发客户原始资料或内部图纸吗？',
+    '不需要。初次交流只要说清公开场景、脱敏样本结构和验收标准即可，不需要上传任何客户文件、产品几何或账号密钥。',
+  ],
+  [
+    '1 对 1 辅导、企业实战课和落地咨询可以组合吗？',
+    '可以。常见做法是先通过管理层实战课或 1 对 1 拆清问题，选定第一个试点后，再把内训、工具开发与验收陪跑串在一起交付。',
+  ],
+];
+---
+<section class="section buyer-questions" id="faq" aria-labelledby="buyer-questions-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="kicker">{en ? 'BEFORE YOU REACH OUT' : '联系前常见顾虑'}</span>
+        <h2 id="buyer-questions-title">{en ? 'Four questions before we talk' : '发消息之前，你可能最关心这四件事'}</h2>
+      </div>
+    </div>
+    <div class="buyer-question-grid">
+      {questions.map(([q, a], idx) => (
+        <details open={idx < 2}>
+          <summary><span>{q}</span></summary>
+          <p>{a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

@@ -139,7 +139,7 @@ const UI_EN = {
 };
 export const HOME = {
   zh: {
-    title: '郭玉铜（Eric）｜制造业 AI 落地咨询与企业实战培训',
+    title: '郭玉铜（Eric）｜高管与专家 AI 1 对 1 辅导、汽研社群与制造业 AI 实战',
     byline: SITE.profile.zh.position,
     intro: '我专注于' + SITE.focus.zh + '。现在，我帮团队用 AI 建模、出图、分析试验数据，再逐项复核结果。',
     primary: '看 56 秒演示', secondary: '实战案例', quadrant: '四象限', free: '免费实战资料', contact: '聊聊合作',
@@ -165,7 +165,7 @@ export const HOME = {
     liveStream: '第四届研发降本峰会图片直播', evidenceLink: '核对来源',
   },
   en: {
-    title: 'Eric Guo · AI consulting and hands-on training for manufacturers',
+    title: 'Eric Guo · 1:1 AI coaching, R&D community and manufacturing AI workshops',
     byline: SITE.profile.en.position,
     intro: 'I specialize in ' + SITE.focus.en + '. I help teams use AI for CAD, drawings and test data, then check the results.',
     primary: '56s demo', secondary: 'Case studies', quadrant: 'Four quadrants', free: 'Free resources', contact: 'Work with me',

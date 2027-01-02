@@ -13,8 +13,8 @@ const { lang } = Astro.props;
 const S: any = (SECTION_TEXT as any)[lang].evidence;
 const E: any = (EVIDENCE_TEXT as any)[lang];
 const isEn = lang === 'en';
-const photos = ['/images/summit-stage.webp', '/images/summit-speaker.webp', '/images/summit-work.webp'];
-const linksTo = [L('/talks/2026-12-26-cost-reduction-summit/', lang), L('/works/summit-live-practice/', lang), L('/works/summit-live-practice/', lang)];
+const photos = ['/images/summit-stage.webp', '/images/summit-speaker.webp', '/images/summit-work.webp', '/images/summit-duo.webp'];
+const linksTo = [L('/talks/2026-12-26-cost-reduction-summit/', lang), L('/works/summit-live-practice/', lang), L('/works/summit-live-practice/', lang), L('/works/summit-live-practice/', lang)];
 ---
 <Base title={S.title} description={S.lead} lang={lang}>
   <PageHead eyebrow={S.eyebrow} title={S.title} lead={S.lead} lang={lang} />
@@ -48,7 +48,7 @@ const linksTo = [L('/talks/2026-12-26-cost-reduction-summit/', lang), L('/works/
       <div class="card-grid-3">
         {E.cards.map((c: any, i: number) => (
           <div class="card">
-            <img src={asset(photos[i])} alt={c.alt} width={[1200,1200,896][i]} height={[738,461,1000][i]} loading="lazy" style="border:var(--border-width) solid var(--line);border-radius:var(--radius-xs)" />
+            <img src={asset(photos[i])} alt={c.alt} width={[1200,1200,900,1200][i]} height={[800,800,1350,800][i]} loading="lazy" style="border:var(--border-width) solid var(--line);border-radius:var(--radius-xs)" />
             <span class="kicker">{c.kicker}</span>
             <a class="card-title" href={linksTo[i]}>{c.title}</a>
             {c.lines.map(([k, v]: string[]) => <p class="small" style="margin-bottom:var(--space-1)"><b style="color:var(--text-1)">{k}</b>{isEn ? ': ' : '：'}{v}</p>)}

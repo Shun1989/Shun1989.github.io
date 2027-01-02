@@ -192,7 +192,7 @@ const logicalNow = zhLogical;
         <div>
           <h2>{SITE.shortBrand[lang]}</h2>
           <p class="small">{u.footerTagline}</p>
-          <p class="small">{SITE.personShort[lang]} · {SITE.profile[lang].position}<br />{SITE.profile[lang].mentor}<br />{SITE.profile[lang].degree}</p>
+          <p class="small">{SITE.personShort[lang]} · {SITE.profile[lang].position}<br />{SITE.profile[lang].mentor}<br />{SITE.profile[lang].community}</p>
         </div>
         <div>
           <h2>{u.footerExplore}</h2>
@@ -222,7 +222,6 @@ const logicalNow = zhLogical;
         </div>
       </div>
       <div class="footer-bottom">
-        <a href={L('/evidence/',lang)}>{lang === 'en' ? `Snapshot on ${SITE.snapshotDate} · 47 pages` : `${SITE.snapshotDate} 统计快照 · 47 页`}</a>
         <span>© 2026 {author}</span>
       </div>
     </div>

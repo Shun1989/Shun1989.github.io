@@ -28,7 +28,7 @@
 ## 4. 中英文 URL 结构
 
 - 中文：原路径（`/`、`/works/`、`/works/<slug>/`、`/articles/<slug>/`）。
-- 英文在中文路径前加 `/en/`。v4.0 共 63 个中文页面和 63 个英文页面，合计 126 个 URL。每种语言包含六个 `/practice/<slug>/` 互动页。
+- 英文在中文路径前加 `/en/`。v4.2 共 64 个中文页面和 64 个英文页面，合计 128 个 URL（含 `/annual-2026/` 与 `/en/annual-2026/`）。每种语言包含六个 `/practice/<slug>/` 互动页。
 - 页头 `EN / 中文` 按钮跳到当前页的对应语言 URL，并把选择写入 `localStorage['edc-lang']`；英文页内所有链接都带 `/en` 前缀，跨页浏览保持英文状态。
 - 若希望 `sitemap.xml` 外链域名非默认域名，请在 workflow 或本地构建时设置 `SITE_ORIGIN`。
 

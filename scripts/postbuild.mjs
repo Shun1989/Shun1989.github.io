@@ -42,8 +42,9 @@ const profile = JSON.parse(fs.readFileSync(path.join(root, 'src/data/profile.jso
 const lines = [
   '# Eric的数字花园',
   '',
-  '> 郭玉铜（Eric），' + profile.zh.position + '，' + profile.zh.mentor + '，' + profile.zh.degree + '。' + profile.zh.role + '，常驻上海。拥有 ' + profile.years + ' 年以上汽车零部件研发经验，专注' + profile.zh.fields.join('、') + '。独立讲授汽车智能执行器、电机研发、电动传动声学与 AI 实操，也提供跨领域工作坊。',
+  '> 郭玉铜（Eric），' + profile.zh.position + '，' + profile.zh.mentor + '，' + profile.zh.community + '。' + profile.zh.role + '，常驻上海。拥有 ' + profile.years + ' 年以上汽车零部件研发经验，专注' + profile.zh.fields.join('、') + '。独立讲授汽车智能执行器、电机研发、电动传动声学与 AI 实操，也提供高管与专家 1 对 1 辅导及企业工作坊。',
   '',
+  '- 2026 AI 应用总结（高管 1 对 1 辅导、企业研发落地、高校演讲与 AI 社群）：' + publicBase + '/annual-2026/',
   '- 服务介绍卡、高清原图和离线版下载 ' + publicBase + '/cards/',
   '- 互动名片与三问试点清单 ' + publicBase + '/cards/interactive/',
   '- 六项互动作品、企业落地成果与管理层试学：' + publicBase + '/#films',

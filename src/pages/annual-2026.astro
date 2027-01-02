@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import AnnualReport from '../components/AnnualReport.astro';
+import { ANNUAL } from '../data/annual';
+---
+<Base title={ANNUAL.zh.title} description={ANNUAL.zh.lead} lang="zh">
+  <AnnualReport lang="zh" />
+</Base>

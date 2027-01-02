@@ -7,10 +7,48 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const en = lang === 'en';
 ---
-<section class="course-sample">
-  <div><h2>{en ? 'AI for business leaders' : '企业家与管理者 AI 实战'}</h2>
-  <p>{en ? 'Draft a brief, verify a shipping promise and evaluate a pilot with simulated reports.' : '用三份模拟周报练习做简报、查证据、定试点。可下载一页课程单和验收表。'}</p></div>
-  <div class="btn-row"><a class="text-action" href={L("/#lesson",lang)}>{en?"Try one decision":"先试一道题"} →</a><a class="btn btn-ghost" href={L('/practice/executive/',lang)}>{en ? 'Try the lesson' : '进入管理层试学'} →</a></div>
+<div class="course-top-pair">
+  <section class="course-sample course-sample-coaching">
+    <div>
+      <span class="kicker">{en ? '1:1 COACHING · PERSONAL' : '主推 · 个人高客单辅导'}</span>
+      <h2>{en ? '1:1 coaching for executives & domain experts' : '高管与资深业务专家 1 对 1 辅导'}</h2>
+      <p>{en ? 'Coached 10+ manufacturing executives. Start from one domain rule you rely on and build your own reusable web or offline AI tool.' : '已辅导十余位制造企业高管，学员亲手做出 10+ 网页版工具。从你最熟的一条规则起步，带走需求单、最小原型和复测算例。'}</p>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn-primary" href={`mailto:${SITE.contacts.businessEmail}?subject=${encodeURIComponent(en ? '1:1 coaching' : '高管与专家 1 对 1 辅导')}`} data-open-contact="coaching" data-topic-label={en ? '1:1 coaching' : '高管与专家 1 对 1 辅导'} aria-haspopup="dialog">{en ? 'Book 1:1 coaching' : '预约 1 对 1 辅导'} →</a>
+      <a class="text-action" href={L('/practice/coaching/', lang)}>{en ? 'Try the coaching case' : '试做专家辅导案例'} ↗</a>
+    </div>
+  </section>
+
+  <section class="course-sample">
+    <div>
+      <span class="kicker">{en ? 'EXECUTIVE PREVIEW' : '管理层试学入口'}</span>
+      <h2>{en ? 'AI for business leaders' : '企业家与管理者 AI 实战'}</h2>
+      <p>{en ? 'Draft a brief, verify a shipping promise and evaluate a pilot with simulated reports.' : '用三份模拟周报练习做简报、查证据、定试点。可下载一页课程单和验收表。'}</p>
+    </div>
+    <div class="btn-row">
+      <a class="text-action" href={L('/#lesson', lang)}>{en ? 'Try one decision' : '先试一道题'} →</a>
+      <a class="btn btn-ghost" href={L('/practice/executive/', lang)}>{en ? 'Try the lesson' : '进入管理层试学'} →</a>
+    </div>
+  </section>
+</div>
+
+<section class="course-featured" id="enterprise-ai-lifecycle" aria-labelledby="enterprise-ai-lifecycle-title">
+  <div>
+    <div class="course-featured-meta"><span class="course-featured-badge">2</span><span>{en ? 'DAYS' : '天'}</span><span class="course-featured-label">{en ? 'Flagship enterprise workshop' : '主推企业实战课'}</span></div>
+    <h2 id="enterprise-ai-lifecycle-title">{en ? 'AI in product R&D and technical service' : '从产品研发到技术服务的 AI 落地实战'}</h2>
+    <p>{en ? 'Use AI to map and connect PLM and technical-service workflows, so real domain expertise becomes reusable team capability.' : '通过 AI 梳理和打通 PLM（产品生命周期管理）与技术服务全流程，让真实业务专家的技术和能力沉淀下来、流动起来、被团队复用。'}</p>
+  </div>
+  <div class="course-featured-outline">
+    <strong>{en ? 'Course outline' : '课程大纲'}</strong>
+    <ol>
+      <li>{en ? 'From digitalization to intelligent operations' : '从数字化到智能化'}</li>
+      <li>{en ? 'AI + PLM: parts, drawings and documents to products · engineering-change case' : 'AI 驱动产品研发业务流：AI + PLM，从部件、图纸、文档到产品，并拆解工程变更案例'}</li>
+      <li>{en ? 'Knowledge base to service agent · AI-era CRM · technical-service case' : '从知识库到服务智能体：AI 时代的 CRM，并拆解技术服务流程案例'}</li>
+      <li>{en ? 'How to start an enterprise AI change project' : '企业如何启动 AI 变革项目'}</li>
+    </ol>
+  </div>
+  <a class="course-featured-cta btn btn-primary" href={`mailto:${SITE.contacts.businessEmail}?subject=${encodeURIComponent(en ? 'AI in product R&D and technical service' : '从产品研发到技术服务的 AI 落地实战')}`} data-open-contact="training" data-topic-label={en ? 'AI in product R&D and technical service' : '从产品研发到技术服务的 AI 落地实战'} aria-haspopup="dialog"><span>{en ? 'Discuss this workshop' : '咨询这门实战课'}</span><small>{en ? '2-day format' : '2 天企业内训'}</small> →</a>
 </section>
 
 <nav class="topic-nav" aria-label={en ? 'Course areas' : '课程方向'}>

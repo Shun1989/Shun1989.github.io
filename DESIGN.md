@@ -59,7 +59,7 @@ rounded:
   full: 1000px
 ---
 
-# DESIGN.md · Eric的数字花园 v4.0
+# DESIGN.md · Eric的数字花园 v4.1
 
 > 本文件是本站视觉与布局的唯一权威来源。任何新建或修改前端页面的动作，必须先读取本文件与 `~/.workbuddy/skills/frontend-design-guard/SKILL.md`，完成后实际渲染并截图验收。
 >
@@ -179,3 +179,9 @@ v2.3 新增 `--hero-xl`、`--hero-mobile`、材料色 `--mat-*`、`--amber` 系�
 ## 9. 服务介绍卡
 
 手机默认竖版，桌面默认横版。版式锚点可覆盖设备偏好。预览原图不裁切，图片保留原色。预览高度采用 --card-height 与 --card-phone-height，控制区最小宽度采用 --card-actions。下载与复制链接分开，系统分享由访客主动触发。互动名片沿用确认过的中文海报，英文页面指明材料语言。
+
+## 10. v4.2 角色分流与转化架构升级
+
+- 新增语义变量：`--border-accent`（3px 强调顶边/侧边）、`--size-code-pill`（120px 提取码复制按钮）、`--size-community-qr`（148px 社群公众号二维码槽）、`--size-role-min`（240px 选路卡最小宽）、`--surface-flagship`、`--surface-community`、`--surface-cta-band`（均通过 `light-dark()` 适配日夜双主题）。
+- 首页收敛为 9 个连贯转化节拍：首屏 Hero + 4 列硬核证明 → 四类访客快速选路舱（`#roles`）→ 主推引擎①「高管与业务专家 1 对 1 辅导 + 第四象限」前置（`#quadrant`）→ 主推引擎②「私域社群与免费实战资料中枢」（`#community`）→ 企业服务「双旗舰 + 四次级」矩阵（`#services`）→ 去重整合的社会证明（`#annual` + `#summit-proof` / `#work`）→ 可交互体验与工程深度验证（`#films` + `#lesson` + `#engineering-depth`）→ 低门槛起步 + 三问清单 + 联系前 4 项疑虑拆解（`#start` + `#pilot` + `#faq`）→ 黄金成交收口（`#contact`）与精简阅读索引（`#library`）。
+- 关键转化内页（`/courses/`、`/annual-2026/`、`/about/`）与联系弹窗同步新增 `community` 来意及 1 对 1 辅导主推入口，中英文 128 页与 `llms.txt` 保持完全同步。

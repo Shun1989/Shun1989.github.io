@@ -1,0 +1,75 @@
+---
+import { L, asset, type Lang } from '../lib/url';
+import { SITE } from '../data/site';
+import { HOME } from '../data/i18n';
+import { works } from '../data/content';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const en = lang === 'en';
+const H = HOME[lang];
+---
+
+<section class="section summit-proof" id="summit-proof" aria-labelledby="summit-proof-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="kicker">{en ? 'FIELD PROOF · STAGE TO PRODUCTION' : '现场背书 · 从演讲台到项目一线'}</span>
+        <h2 id="summit-proof-title">{en ? 'Show the room how AI enters real R&D' : '让企业看到，AI 怎样参与一线研发'}</h2>
+      </div>
+      <a class="more-link" href={L('/evidence/#photos', lang)}>{en ? 'View all evidence' : '查看现场与凭证核验'} →</a>
+    </div>
+
+    <div class="summit-proof-grid">
+      <figure class="summit-proof-hero">
+        <img src={asset('/images/summit-stage.webp')} alt={en ? 'Eric and guests at the 4th R&D Cost-Reduction Summit in Shenzhen' : '第四届研发降本峰会，郭玉铜与嘉宾在舞台现场'} width="1200" height="800" loading="lazy" decoding="async" />
+        <figcaption>{en ? 'Dec 26, 2026 · Shenzhen · 4th R&D Cost-Reduction Summit — live requirements-to-CAD demo.' : '2026.12.26 · 深圳 · 第四届研发降本峰会：把企业降本战略与工程师能力进化放进同一场现场演示。'}</figcaption>
+      </figure>
+      <div class="summit-proof-copy">
+        <p>{en ? 'Management needs the business case. R&D teams need the method. On stage I walked a requirements doc through 3D CAD, 2D drawings and CAE checks, making AI boundaries and human sign-off explicit.' : '管理层需要听懂业务价值，研发团队需要看到可复用的方法。我在台上用一份需求文档走通 3D 建模、2D 出图与 CAE 复核，把 AI 边界和人工签字责任讲清楚。'}</p>
+        <ul>
+          <li>{en ? 'From business pain to the exact step where AI contributes' : '从业务痛点定位到 AI 真正能切入的具体环节'}</li>
+          <li>{en ? 'From live demonstration to an acceptance checklist teams reuse' : '从现场演示落到团队可带走的复核清单与 RunBook'}</li>
+          <li>{en ? 'Available for keynotes, enterprise training and R&D AI pilots' : '可按场景定制主题演讲、企业内训或研发 AI 试点'}</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn-primary" href={`mailto:${SITE.contacts.businessEmail}?subject=${encodeURIComponent(en ? 'Invite Eric to speak' : '邀请主题演讲')}`} data-open-contact="speaking" aria-haspopup="dialog">{en ? 'Invite a talk' : '邀请主题演讲'} →</a>
+          <a class="btn btn-ghost" href={L('/talks/2026-12-26-cost-reduction-summit/', lang)}>{H.talkLink} →</a>
+        </div>
+        <div class="intro-links summit-sub-links">
+          <a href={SITE.evidenceUrl} target="_blank" rel="noopener">{H.evidence} ↗</a>
+          <a href={L('/talks/#speaker-kit', lang)}>{en ? 'Organizer speaker kit' : '下载主办方资料包'} ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="summit-proof-gallery" aria-label={en ? 'Industry summit photo gallery' : '行业峰会现场照片'}>
+      <figure><img src={asset('/images/summit-speaker.webp')} alt={en ? 'Eric speaking at the industry summit' : 'Eric 在行业峰会现场演讲'} width="1200" height="800" loading="lazy" decoding="async" /><figcaption>{en ? 'Live explanation' : '现场讲解'}</figcaption></figure>
+      <figure><img src={asset('/images/summit-work.webp')} alt={en ? 'Eric listening at the industry summit venue' : 'Eric 在行业峰会会场交流'} width="900" height="1350" loading="lazy" decoding="async" /><figcaption>{en ? 'In the room' : '会场交流'}</figcaption></figure>
+      <figure><img src={asset('/images/summit-duo.webp')} alt={en ? 'Eric with a summit guest' : 'Eric 与峰会嘉宾合影'} width="1200" height="800" loading="lazy" decoding="async" /><figcaption>{en ? 'Peer connection' : '同行连接'}</figcaption></figure>
+    </div>
+
+    <div class="proof-cases" id="work">
+      <div class="proof-cases-head">
+        <h3>{en ? 'Selected anonymized cases' : '代表脱敏落地案例'}</h3>
+        <a class="more-link" href={L('/works/', lang)}>{H.all} ({works.length}) →</a>
+      </div>
+      <div class="case-list case-list-3">
+        {H.cases.map(([slug, category, title, summary]) => (
+          <a class="case-row" href={L(`/works/${slug}/`, lang)}>
+            <span>{category}</span>
+            <h4>{title}</h4>
+            <p>{summary}</p>
+            <span class="case-arrow" aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+      <div class="intro-links proof-links">
+        <a href={L('/annual-2026/', lang)}>{en ? '2026 AI application report' : '2026 AI 应用总结'} ↗</a>
+        <a href={L('/evidence/#openai', lang)}>OpenAI Academy · {en ? '3 certificates & 14 badges' : '3 张结业证书与 14 枚徽章'} ↗</a>
+        <a href={L('/evidence/#academy', lang)}>Claude Academy · {en ? '12 badges' : '12 枚徽章'} ↗</a>
+        <a href="#models">{en ? 'Three CAD assemblies & exploded views' : '三组整机与爆炸图'} ↓</a>
+      </div>
+    </div>
+  </div>
+</section>

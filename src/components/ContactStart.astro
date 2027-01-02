@@ -1,49 +1,60 @@
 ---
 import { L, type Lang } from '../lib/url';
-interface Props {lang: Lang}
-const {lang}=Astro.props;
-const en=lang==='en';
-const prompts=en?[
- ['Choose an AI pilot','We enter the same information in several tables. Can we start with a small pilot and agree on acceptance criteria?','consulting'],
- ['Plan a workshop','We want to train our team on one task. How can we check whether a colleague can repeat it independently afterwards?','training'],
- ['Build my tool','I want to turn a calculation I use into a tool. Can we start by checking the rules and a few reference cases?','coaching'],
- ['Invite a speaker','I am planning a talk for a manufacturing audience. Could we discuss the topic, a live demo and available dates?','speaking']
-]:[
- ['选一个 AI 试点','我们团队经常在不同表格里重复录入同一批数据，想先做个小试点。要准备什么样例，怎么验收？','consulting'],
- ['定制团队内训','想让团队带着一项日常工作来练习。能否设计一堂实战课，课后再让同事独立复做？','training'],
- ['开发自己的工具','我有一套反复使用的计算方法，想做成自己的工具。能从梳理规则和核对算例开始吗？','coaching'],
- ['邀请主题演讲','我们在筹备一场面向制造业的活动，想请你做一次有现场演示的分享。方便聊聊选题和档期吗？','speaking'],
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const en = lang === 'en';
+
+const prompts = en ? [
+  ['Book 1:1 coaching', 'Hi Eric, I have a domain method I use repeatedly and want to turn it into a reusable AI tool via 1:1 coaching. Could we start by checking the rules and test cases?', 'coaching'],
+  ['Join community / pack', 'Hi Eric, I saw your Automotive R&D Agent community and free AI practice pack. I would like to join the group and exchange real AI workflows.', 'community'],
+  ['Start an AI pilot', 'Hi Eric, our team spends hours updating the same data across tables. Can we start with a small pilot and agree on pass criteria first?', 'consulting'],
+  ['2-day enterprise course', 'Hi Eric, we are interested in the 2-day workshop on AI from product R&D to technical service. Could we discuss our team roles and outline?', 'training'],
+  ['Invite a speaker', 'Hi Eric, I am organizing an event for a manufacturing audience and would like to discuss a talk with a live demo and dates.', 'speaking'],
+] : [
+  ['预约 1 对 1 辅导', 'Eric 你好，我有一套反复使用的业务方法或计算逻辑，想通过 1 对 1 辅导做成自己和团队能复用的 AI 工具。能从梳理规则和算例开始吗？', 'coaching'],
+  ['加入社群 / 领资料', 'Eric 你好，看到你是汽研 Agent 中文社区主理人，想加入你的 AI 实战社群，交流一线研发和业务里的 AI 工具应用。', 'community'],
+  ['选一个企业 AI 试点', 'Eric 你好，我们团队经常在不同表格和报告里重复核对数据，想先做一个小范围可验收的 AI 试点。要准备什么样例，怎么验收？', 'consulting'],
+  ['咨询 2 天实战课 / 内训', 'Eric 你好，关注到你的 2 天企业实战课《从产品研发到技术服务的 AI 落地实战》，想结合我们团队岗位聊聊课程安排。', 'training'],
+  ['邀请主题演讲', 'Eric 你好，我们在筹备一场面向制造业或研发团队的活动，想请你做一次带现场演示的分享，方便聊聊选题和档期吗？', 'speaking'],
 ];
 ---
 <div class="contact-start">
- <h2>{en?'What do you want to try?':'你想先解决哪件事？'}</h2>
- <p>{en?'Choose a starting point. Edit the message before you send it.':'选个最接近的需求，开场白可以直接改。说清楚哪一步最费时间就够了。'}</p>
- <div class="choose-message" role="group" aria-label={en?'Choose a topic':'选择咨询方向'}>
-  {prompts.map(([label,body,intent],i)=><a href={L('/about/#wechat',lang)} data-reason={intent} data-sample={body} data-active={i===0?'true':'false'}>{label}</a>)}
- </div>
- <p class="outreach" aria-live="polite">{prompts[0][1]}</p>
- <div class="btn-row">
-  <a class="btn btn-primary" id="start-message" href={L('/about/#wechat',lang)} data-open-contact="consulting" data-draft={prompts[0][1]} aria-haspopup="dialog">{en?'Edit and contact me':'编辑开场白，联系我'} →</a>
-  <a class="text-action" href={L('/about/',lang)}>{en?'About Eric':'了解我的经历'} ↗</a>
- </div>
- <div class="intro-links">
-   <a href={L('/cards/',lang)}>{en?'Download & share cards':'下载与转发服务卡'} ↗</a>
-   <a href={L('/talks/#speaker-kit',lang)}>{en?'Speaker kit':'讲师资料包'} ↗</a>
-   <a href={L('/courses/',lang)}>{en?'Course catalog':'完整课程目录'} ↗</a>
- </div>
+  <span class="kicker">{en ? 'DIRECT CONTACT' : '一键发起沟通'}</span>
+  <h2>{en ? 'Pick your goal, edit one line and message Eric' : '选一个最接近的目标，复制开场白直接发我'}</h2>
+  <p>{en ? 'No formal RFP needed. Pick a topic below, adjust one sentence if you like, and copy it straight into WeChat.' : '不用写完整需求书。点选下面任一方向，按需改一句，就能直接复制到微信发给我。'}</p>
+  <div class="choose-message" role="group" aria-label={en ? 'Choose a topic' : '选择咨询方向'}>
+    {prompts.map(([label, body, intent], i) => (
+      <a href={L('/about/#wechat', lang)} data-reason={intent} data-sample={body} data-active={i === 0 ? 'true' : 'false'}>{label}</a>
+    ))}
+  </div>
+  <p class="outreach" aria-live="polite">{prompts[0][1]}</p>
+  <div class="btn-row">
+    <a class="btn btn-primary" id="start-message" href={L('/about/#wechat', lang)} data-open-contact="coaching" data-draft={prompts[0][1]} aria-haspopup="dialog">
+      {en ? 'Copy opener & add WeChat' : '编辑开场白 · 加微信联系'} →
+    </a>
+    <a class="text-action" href={L('/about/', lang)}>{en ? 'About Eric' : '了解我的经历'} ↗</a>
+  </div>
+  <div class="intro-links">
+    <a href={L('/cards/', lang)}>{en ? 'Download & share cards' : '下载与转发服务卡'} ↗</a>
+    <a href={L('/talks/#speaker-kit', lang)}>{en ? 'Speaker kit' : '主办方资料包'} ↗</a>
+    <a href={L('/courses/', lang)}>{en ? 'Full course catalog' : '完整课程目录'} ↗</a>
+  </div>
 </div>
 <script>
- const chooser=document.querySelector<HTMLElement>('.choose-message')!;
- const output=document.querySelector<HTMLElement>('.outreach')!;
- const target=document.querySelector<HTMLElement>('#start-message')!;
- for(const a of chooser.querySelectorAll<HTMLAnchorElement>('a')){
-   const b=document.createElement('button');
-   b.type='button'; b.textContent=a.textContent;b.setAttribute('aria-pressed',a.dataset.active!);
-   b.addEventListener('click',()=>{
-     chooser.querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',String(b===o)));
-     target.dataset.openContact=a.dataset.reason; target.dataset.draft=a.dataset.sample;
-     output.textContent=a.dataset.sample!;
-   });
-   a.replaceWith(b);
- }
+  const chooser = document.querySelector<HTMLElement>('.choose-message')!;
+  const output = document.querySelector<HTMLElement>('.outreach')!;
+  const target = document.querySelector<HTMLElement>('#start-message')!;
+  for (const a of chooser.querySelectorAll<HTMLAnchorElement>('a')) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = a.textContent;
+    b.setAttribute('aria-pressed', a.dataset.active!);
+    b.addEventListener('click', () => {
+      chooser.querySelectorAll('button').forEach(o => o.setAttribute('aria-pressed', String(b === o)));
+      target.dataset.openContact = a.dataset.reason;
+      target.dataset.draft = a.dataset.sample;
+      output.textContent = a.dataset.sample!;
+    });
+    a.replaceWith(b);
+  }
 </script>

@@ -5,59 +5,231 @@ import { L, type Lang } from '../lib/url';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const en = lang === 'en';
-const services = [
-  {
-    intent:'consulting', href:'/practice/enterprise/',
-    zh:['企业 AI 咨询','哪件事值得先做？','选一项反复填表、核对或返工的任务，做出可试用的原型，和团队定好谁来复核、怎样验收。','看落地成果','聊聊试点'],
-    en:['AI consulting','Which task is worth a pilot?','Build a prototype for one recurring job. Agree who will verify the output and what counts as a pass.','See outcomes','Discuss a pilot'],
-  },
-  {
-    intent:'training', href:'/practice/executive/',
-    zh:['管理层实战','AI 给出结论，管理者怎么判断？','用三份模拟周报练习写简报、查证据、评估试点。带走简报模板、复核清单和验收表。','先试一节课','咨询管理层内训'],
-    en:['For leaders','Can you act on an AI summary?','Draft a brief, verify a claim and decide whether to scale a pilot. Take away a brief template and a pilot worksheet.','Try the lesson','Plan a workshop'],
-  },
-  {
-    intent:'training', href:'/practice/8d/',
-    zh:['研发团队内训','学完之后，同事能独立再做一次吗？','用脱敏报告、图纸或试验记录做实操。让学员换一份材料复做，留下操作指令和复核记录。','试做 8D 复核','定制团队内训'],
-    en:['Team training','Can colleagues repeat the task?','Practice on anonymized reports, drawings or test records. Repeat with new inputs and keep the prompts and review notes.','Try an 8D task','Plan training'],
-  },
-  {
-    intent:'coaching', href:'/practice/coaching/',
-    zh:['专家一对一','把多年的专业判断做成工具','从你熟悉的一条规则开始，学会让 AI 澄清需求、分步开发，再用自己的算例核对结果。','试写需求单','预约一对一'],
-    en:['1:1 coaching','Turn a decision rule into a tool','Use AI to clarify requirements and build a tool in stages. Test each step against your own reference cases.','Try a brief','Ask about coaching'],
-  },
-  {
-    intent:'training', href:'/courses/#engineering',
-    zh:['专业工程课','解决设计与试验中的具体难题','可独立讲授汽车智能执行器、电机研发和电动传动声学。结合岗位选择计算、设计复核或听音练习。','看专业选题','咨询工程课'],
-    en:['Engineering','Work through a design or test issue','Choose a course on smart actuators, motors or drivetrain acoustics. Practice calculations, design checks or listening tests.','Course topics','Discuss a course'],
-  },
-  {
-    intent:'speaking', href:'/talks/#speaker-kit',
-    zh:['主题演讲','让听众看到 AI 怎样参与真实研发','面向管理层、技术团队和行业活动，按听众的工作选题，配合现场演示。','讲师资料包','邀请演讲'],
-    en:['Speaking','Show AI at work in R&D','Choose a talk and live demonstration for executives, technical teams or an industry event.','Speaker kit','Invite Eric'],
-  },
-] as const;
 
+const flagships = en ? [
+  {
+    badge: 'FLAGSHIP · ENTERPRISE PILOT',
+    duration: '1 Pilot',
+    title: 'Enterprise AI pilot consulting',
+    hook: 'Pick one high-friction workflow and build an accepted prototype first',
+    audience: 'For company owners, R&D leads and digital heads.',
+    points: [
+      'Select one repeated, verifiable task (config tables, reports, checks)',
+      'Build a testable prototype with explicit human review points',
+      'Leave with a pilot checklist, pass criteria and team rollout path',
+    ],
+    proof: 'Guided R&D AI rollout for a RMB 20B+ manufacturer · 10+ projects using config tool',
+    cta: 'Discuss a pilot',
+    intent: 'consulting',
+    topic: 'Enterprise AI pilot consulting',
+    secondaryLabel: 'See enterprise case',
+    secondaryHref: L('/practice/enterprise/', lang),
+  },
+  {
+    badge: 'FLAGSHIP · 2-DAY WORKSHOP',
+    duration: '2 Days',
+    title: 'AI in product R&D and technical service',
+    hook: 'Connect PLM engineering workflows and service agents in a 2-day hands-on workshop',
+    audience: 'For manufacturing leadership, R&D, PLM and technical service teams.',
+    points: [
+      'From digitalization to intelligent operations',
+      'AI + PLM workflow from parts and drawings to engineering changes',
+      'Knowledge base to service agents, AI-era CRM and service cases',
+      'How to launch and govern an enterprise AI change project',
+    ],
+    proof: 'Hands-on with anonymized workflows · leave with reusable prompts, checklists and launch plan',
+    cta: 'Inquire 2-day workshop',
+    intent: 'training',
+    topic: 'AI in product R&D and technical service',
+    secondaryLabel: 'Full course syllabus',
+    secondaryHref: L('/courses/#enterprise-ai-lifecycle', lang),
+  },
+] : [
+  {
+    badge: '企业主推 · 从 1 个试点起',
+    duration: '试点咨询',
+    title: '企业 AI 试点咨询与落地陪跑',
+    hook: '先挑一件最费时的事做成可试用原型，再决定要不要扩大投入',
+    audience: '适合企业负责人、研发总监、数字化与质量负责人。',
+    points: [
+      '锁定一项反复填表、核对或返工的高频真实任务',
+      '交付可试用原型，明确每一处人工复核边界',
+      '带走试点清单、验收标准和后续团队推广路径',
+    ],
+    proof: '辅导 200 亿+制造企业完成研发 AI 化落地 · 团队填报 10+ 项目用上配置表工具',
+    cta: '预约试点咨询',
+    intent: 'consulting',
+    topic: '企业 AI 试点咨询与落地陪跑',
+    secondaryLabel: '看脱敏落地案例',
+    secondaryHref: L('/practice/enterprise/', lang),
+  },
+  {
+    badge: '企业内训主推 · 2 天实战课',
+    duration: '2 天实战',
+    title: '从产品研发到技术服务的 AI 落地实战',
+    hook: '打通 PLM 研发流与技术服务智能体，带着方案和工具回岗位',
+    audience: '适合制造业管理层、研发、PLM 与技术服务核心骨干。',
+    points: [
+      '从数字化到智能化：看清企业 AI 投入的先后顺序',
+      'AI + PLM：从部件、图纸、文档到产品，拆解工程变更案例',
+      '从知识库到服务智能体、AI 时代 CRM 与技术服务流程案例',
+      '企业 AI 变革项目启动路线与验收机制',
+    ],
+    proof: '全程结合真实制造业脱敏流实战 · 带走工作流模板、验收清单与项目启动计划',
+    cta: '咨询 2 天实战课',
+    intent: 'training',
+    topic: '从产品研发到技术服务的 AI 落地实战',
+    secondaryLabel: '查看完整课程大纲',
+    secondaryHref: L('/courses/#enterprise-ai-lifecycle', lang),
+  },
+];
+
+const secondaryServices = en ? [
+  {
+    intent: 'training',
+    href: '/practice/executive/',
+    name: 'Executive AI workshop',
+    headline: 'Can you sign off on an AI brief?',
+    body: 'For owners and GMs. Practice drafting briefs, auditing numbers and deciding whether a pilot scales.',
+    proof: 'Try the lesson',
+    action: 'Plan workshop',
+  },
+  {
+    intent: 'training',
+    href: '/practice/8d/',
+    name: 'R&D & quality team training',
+    headline: 'Can colleagues repeat the task independently?',
+    body: 'For R&D, test and quality teams. Practice on sanitized files and leave with prompts, review sheets and a runbook.',
+    proof: 'Try 8D review',
+    action: 'Customize training',
+  },
+  {
+    intent: 'training',
+    href: '/courses/#engineering',
+    name: 'Engineering courses',
+    headline: 'Solve concrete actuator, motor and NVH issues',
+    body: 'Standalone courses on smart actuators, micro-motors and drivetrain acoustics with calculations and listening checks.',
+    proof: 'Course topics',
+    action: 'Discuss a course',
+  },
+  {
+    intent: 'speaking',
+    href: '/talks/#speaker-kit',
+    name: 'Keynotes & summit talks',
+    headline: 'Show live AI in real manufacturing R&D',
+    body: 'Tailored talks with live requirements-to-CAD demos for leadership summits, technical forums and universities.',
+    proof: 'Speaker kit',
+    action: 'Invite Eric',
+  },
+] : [
+  {
+    intent: 'training',
+    href: '/practice/executive/',
+    name: '管理层 AI 实战',
+    headline: 'AI 给出结论，管理者怎么判断敢不敢签字？',
+    body: '面向企业主、总经理和业务负责人。练写决策简报、核查证据、定试点验收标准，带走简报模板与验收表。',
+    proof: '先试一节课',
+    action: '咨询管理层课',
+  },
+  {
+    intent: 'training',
+    href: '/practice/8d/',
+    name: '研发与质量团队内训',
+    headline: '学完之后，同事换份材料能独立复做吗？',
+    body: '面向研发、测试、质量和技术服务团队。用脱敏样本实操，带走操作指令、复核清单和团队 RunBook。',
+    proof: '试做 8D 复核',
+    action: '定制团队内训',
+  },
+  {
+    intent: 'training',
+    href: '/courses/#engineering',
+    name: '专业工程课程',
+    headline: '直面传动、电机与声学里的硬核设计难题',
+    body: '独立讲授汽车智能执行器、微电机研发与电动传动声学，结合岗位做参数计算、设计复核与听音练习。',
+    proof: '看工程选题',
+    action: '咨询工程课',
+  },
+  {
+    intent: 'speaking',
+    href: '/talks/#speaker-kit',
+    name: '主题演讲与公开分享',
+    headline: '让全场看到 AI 怎样真正参与一线研发',
+    body: '面向管理层论坛、行业峰会和高校课堂，按听众背景定制讲题，可带现场研发工作台实时演示。',
+    proof: '主办方资料包',
+    action: '邀请演讲',
+  },
+];
 ---
 <section class="section service-section" id="services" aria-labelledby="services-title">
   <div class="wrap">
-    <div class="section-head"><h2 id="services-title">{en ? 'Choose how we work together' : '按你的目标选合作方式'}</h2><a class="pilot-jump" href="#pilot">{en?"Get a pilot checklist":"三问选试点，生成清单"} ↓</a></div>
-    <p class="section-lead">{en?'Start with a task, the people doing it and one test for success.':'选一项正在做的工作，讲清谁在做、卡在哪里、怎样才算做对。'}</p>
-    <div class="service-list">
-      {services.map(service => {
-        const [name, headline, body, proof, action] = service[lang];
-        return (
-          <article class="service-row">
-            <h3>{name}</h3>
-            <div class="service-copy"><strong>{headline}</strong><p>{body}</p></div>
-            <div class="service-actions">
-              <a href={L(service.href,lang)}>{proof} ↗</a>
-              <a class="btn btn-ghost" data-open-contact={service.intent} data-topic-label={name} aria-haspopup="dialog"
-                href={`mailto:${SITE.contacts.businessEmail}?subject=${encodeURIComponent(name)}`}>{action} →</a>
-            </div>
-          </article>
-        );
-      })}
+    <div class="section-head">
+      <div>
+        <span class="kicker">{en ? 'ENTERPRISE PILOTS & WORKSHOPS' : '企业合作与实战课程矩阵'}</span>
+        <h2 id="services-title">{en ? 'Enterprise pilots, 2-day flagship course and training' : '企业如何落地？两大主推方案与完整服务'}</h2>
+      </div>
+      <div class="service-head-links">
+        <a class="text-action" href="#quadrant">{en ? 'Looking for 1:1 coaching?' : '个人想做工具？看 1 对 1 辅导'} ↑</a>
+        <a class="pilot-jump" href="#pilot">{en ? '3-question pilot checklist' : '三问生成试点清单'} ↓</a>
+      </div>
+    </div>
+    <p class="section-lead">
+      {en
+        ? 'Start with one concrete workflow, clear reviewers and a measurable pass condition. Both consulting and training can be combined.'
+        : '选一项正在发生的工作，说清谁在做、卡在哪里、怎样算通过。咨询、内训和陪跑可按阶段组合。'}
+    </p>
+
+    <div class="service-flagship-grid">
+      {flagships.map(item => (
+        <article class="service-flagship-card">
+          <div class="flagship-meta">
+            <span class="flagship-badge">{item.badge}</span>
+            <span class="flagship-duration">{item.duration}</span>
+          </div>
+          <h3>{item.title}</h3>
+          <p class="flagship-hook">{item.hook}</p>
+          <p class="flagship-audience">{item.audience}</p>
+          <ol class="flagship-points">
+            {item.points.map(pt => <li>{pt}</li>)}
+          </ol>
+          <p class="flagship-proof">{item.proof}</p>
+          <div class="btn-row flagship-actions">
+            <a
+              class="btn btn-primary"
+              href={`mailto:${SITE.contacts.businessEmail}?subject=${encodeURIComponent(item.topic)}`}
+              data-open-contact={item.intent}
+              data-topic-label={item.topic}
+              aria-haspopup="dialog"
+            >
+              {item.cta} →
+            </a>
+            <a class="text-action" href={item.secondaryHref}>{item.secondaryLabel} ↗</a>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="service-secondary-grid">
+      {secondaryServices.map(service => (
+        <article class="service-mini-card">
+          <div class="service-mini-head">
+            <h3>{service.name}</h3>
+            <a class="service-mini-proof" href={L(service.href, lang)}>{service.proof} ↗</a>
+          </div>
+          <strong>{service.headline}</strong>
+          <p>{service.body}</p>
+          <div class="service-mini-foot">
+            <a
+              class="btn btn-ghost"
+              data-open-contact={service.intent}
+              data-topic-label={service.name}
+              aria-haspopup="dialog"
+              href={`mailto:${SITE.contacts.businessEmail}?subject=${encodeURIComponent(service.name)}`}
+            >
+              {service.action} →
+            </a>
+          </div>
+        </article>
+      ))}
     </div>
   </div>
 </section>
